@@ -1,0 +1,75 @@
+<?php
+// includes/audit_logger.php
+// Helper append-only untuk activity_logs (SR-06, AR-05)
+
+declare(strict_types=1);
+
+/**
+ * Catat aktivitas ke activity_logs. TIDAK PERNAH menyimpan password.
+ *
+ * @param PDO         $pdo
+ * @param int|null    $userId        null jika guest / email tak terdaftar
+ * @param string      $userRole      'penjual' | 'pembeli' | 'guest'
+ * @param string      $actionType    LOGIN_SUCCESS|LOGIN_FAILED|ACCESS_DENIED|
+ *                                   CREATE_PRODUCT|UPDATE_PRODUCT|DELETE_PRODUCT|
+ *                                   UPDATE_ORDER_STATUS
+ * @param string|null $targetTable   'users'|'products'|'orders'|null
+ * @param int|null    $targetId
+ * @param array|null  $oldValue      snapshot lama (akan di-JSON-kan)
+ * @param array|null  $newValue      snapshot baru (akan di-JSON-kan)
+ * @param string      $resultStatus  'ALLOWED'|'DENIED'
+ */
+function catatLogAktivitas(
+    PDO $pdo,
+    ?int $userId,
+    string $userRole,
+    string $actionType,
+    ?string $targetTable = null,
+    ?int $targetId = null,
+    ?array $oldValue = null,
+    ?array $newValue = null,
+    string $resultStatus = 'ALLOWED'
+): void {
+    // Sanitasi: pastikan tidak ada field password yang bocor
+    $oldValue = _sanitizeLogPayload($oldValue);
+    $newValue = _sanitizeLogPayload($newValue);
+
+    $sql = "INSERT INTO activity_logs
+              (user_id, user_role, action_type, target_table, target_id,
+               old_value, new_value, result_status)
+            VALUES
+              (:user_id, :user_role, :action_type, :target_table, :target_id,
+               :old_value, :new_value, :result_status)";
+
+    try {
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            ':user_id'      => $userId,
+            ':user_role'    => $userRole,
+            ':action_type'  => $actionType,
+            ':target_table' => $targetTable,
+            ':target_id'    => $targetId,
+            ':old_value'    => $oldValue ? json_encode($oldValue, JSON_UNESCAPED_UNICODE) : null,
+            ':new_value'    => $newValue ? json_encode($newValue, JSON_UNESCAPED_UNICODE) : null,
+            ':result_status'=> $resultStatus,
+        ]);
+    } catch (PDOException $e) {
+        // Audit log gagal TIDAK boleh menggagalkan operasi utama,
+        // tapi WAJIB dicatat di error_log server
+        error_log('Audit log failed: ' . $e->getMessage());
+    }
+}
+
+/**
+ * Hapus field sensitif dari payload sebelum disimpan (SR-06: tanpa password).
+ */
+function _sanitizeLogPayload(?array $payload): ?array
+{
+    if ($payload === null) return null;
+
+    $forbidden = ['password', 'password_hash', 'confirm_password', 'csrf_token'];
+    foreach ($forbidden as $key) {
+        unset($payload[$key]);
+    }
+    return $payload;
+}
