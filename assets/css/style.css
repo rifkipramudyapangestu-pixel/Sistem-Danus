@@ -1,0 +1,882 @@
+/* ==========================================================================
+   DanusHub — Stylesheet Utama Web Dashboard Penjual
+   Mengimplementasikan Box Model, Flexbox, CSS Grid, :valid/:invalid,
+   Badge Status, Empty State (AC-06), & Non-Wrap Action Table (AC-07).
+   ========================================================================== */
+
+:root {
+    --color-bg: #f4f6f9;
+    --color-surface: #ffffff;
+    --color-surface-muted: #f8fafc;
+    --color-border: #dce3ec;
+    --color-text: #1e293b;
+    --color-text-muted: #64748b;
+
+    --color-primary: #0f766e;
+    --color-primary-hover: #0d625b;
+    --color-primary-soft: #ccfbf1;
+
+    --color-success: #15803d;
+    --color-success-soft: #dcfce7;
+    --color-warning: #b45309;
+    --color-warning-soft: #fef3c7;
+    --color-info: #1d4ed8;
+    --color-info-soft: #dbeafe;
+    --color-danger: #b91c1c;
+    --color-danger-hover: #991b1b;
+    --color-danger-soft: #fee2e2;
+
+    --sidebar-width: 240px;
+    --topbar-height: 64px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Aksesibilitas Skip Link */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 1000;
+    padding: 8px 14px;
+    background: var(--color-primary);
+    color: #ffffff;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    left: 12px;
+}
+
+/* ==========================================================================
+   Brand / Logo
+   ========================================================================== */
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.brand:hover {
+    text-decoration: none;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.brand-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.brand-subtitle {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Layout Autentikasi (Flexbox — login.php & register.php)
+   ========================================================================== */
+.auth-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 16px;
+}
+
+.auth-header {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 12px;
+}
+
+.auth-main {
+    width: 100%;
+    max-width: 460px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 0;
+}
+
+.auth-card {
+    width: 100%;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+}
+
+.auth-card-title {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.auth-card-desc {
+    margin: 0 0 20px;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.auth-footer {
+    width: 100%;
+    text-align: center;
+    padding-top: 12px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+.auth-footer p {
+    margin: 0;
+}
+
+/* ==========================================================================
+   Layout Dashboard (Topbar + CSS Grid Sidebar & Konten)
+   ========================================================================== */
+.app-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: var(--topbar-height);
+    padding: 0 24px;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.topbar-left,
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.seller-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.25;
+}
+
+.seller-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.seller-org {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+/* Tombol Hamburger Mobile */
+.sidebar-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    cursor: pointer;
+}
+
+.hamburger-icon,
+.hamburger-icon::before,
+.hamburger-icon::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background-color: var(--color-text);
+    border-radius: 2px;
+    position: relative;
+}
+
+.hamburger-icon::before,
+.hamburger-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.hamburger-icon::before {
+    top: -6px;
+}
+
+.hamburger-icon::after {
+    top: 6px;
+}
+
+/* Grid Utama: Sidebar 240px + Konten fleksibel anti-overflow */
+.app-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+}
+
+.sidebar {
+    background-color: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font-weight: 500;
+    font-size: 14px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+    background-color: var(--color-surface-muted);
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.nav-link.is-active {
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+/* R-08: Lencana jumlah pesanan 'Menunggu' */
+.nav-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background-color: var(--color-warning);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sidebar-footer {
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+}
+
+.sidebar-note {
+    margin: 0;
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background-color: rgba(15, 23, 42, 0.45);
+}
+
+.content-shell {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+    padding: 24px;
+}
+
+.site-footer {
+    padding: 16px 24px;
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* ==========================================================================
+   Header Halaman, Kartu, & Stat Cards Grid
+   ========================================================================== */
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.page-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.page-subtitle {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+.card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.card+.card {
+    margin-top: 20px;
+}
+
+.card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.card-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* 4 Stat Cards Dashboard (CSS Grid) */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-label {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.stat-value {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+/* ==========================================================================
+   Tombol (Buttons)
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+    text-decoration: none;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+    background-color: var(--color-surface-muted);
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.btn-secondary:hover {
+    background-color: #e2e8f0;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.btn-outline:hover {
+    background-color: var(--color-surface-muted);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.btn-warning {
+    background-color: var(--color-warning-soft);
+    border-color: #fcd34d;
+    color: var(--color-warning);
+}
+
+.btn-warning:hover {
+    background-color: #fde68a;
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    background-color: var(--color-danger-hover);
+}
+
+/* ==========================================================================
+   Formulir & Pseudo-class :valid / :invalid (PRD Bab 5)
+   ========================================================================== */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.form-grid .form-group {
+    margin-bottom: 0;
+}
+
+.form-group-full {
+    grid-column: 1 / -1;
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+}
+
+textarea.form-control {
+    min-height: 96px;
+    resize: vertical;
+}
+
+/* Umpan balik validasi CSS :valid / :invalid */
+.form-control:not(:placeholder-shown):valid {
+    border-color: var(--color-success);
+}
+
+.form-control:not(:placeholder-shown):invalid,
+.was-validated .form-control:invalid {
+    border-color: var(--color-danger);
+}
+
+.form-control:not(:placeholder-shown):invalid:focus,
+.was-validated .form-control:invalid:focus {
+    box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.15);
+}
+
+.form-hint {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.field-error {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-danger);
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Bar Filter Katalog */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.filter-bar .form-group {
+    margin-bottom: 0;
+    min-width: 170px;
+    flex: 1 1 180px;
+}
+
+/* ==========================================================================
+   Alert / Pesan Status
+   ========================================================================== */
+.alert {
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.alert-success {
+    background-color: var(--color-success-soft);
+    border-color: #86efac;
+    color: var(--color-success);
+}
+
+.alert-error {
+    background-color: var(--color-danger-soft);
+    border-color: #fca5a5;
+    color: var(--color-danger);
+}
+
+.alert-warning {
+    background-color: var(--color-warning-soft);
+    border-color: #fcd34d;
+    color: var(--color-warning);
+}
+
+.alert-info {
+    background-color: var(--color-info-soft);
+    border-color: #93c5fd;
+    color: var(--color-info);
+}
+
+/* ==========================================================================
+   Tabel Data & Kriteria AC-07 (Non-Wrap Action pada 1366x768 px)
+   ========================================================================== */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.data-table thead th {
+    background-color: var(--color-surface-muted);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+
+.data-table tbody tr:hover {
+    background-color: var(--color-surface-muted);
+}
+
+.product-thumb {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-muted);
+}
+
+/* Wajib AC-07: Tombol Edit dan Hapus tetap sejajar horizontal tanpa wrapping */
+.col-actions {
+    white-space: nowrap;
+    width: 1%;
+}
+
+.action-group {
+    white-space: nowrap;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ==========================================================================
+   Status Badge (Produk, Pesanan COD, & Audit Log)
+   ========================================================================== */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge-ready,
+.badge-selesai,
+.badge-allowed {
+    background-color: var(--color-success-soft);
+    color: var(--color-success);
+}
+
+.badge-po,
+.badge-menunggu {
+    background-color: var(--color-warning-soft);
+    color: var(--color-warning);
+}
+
+.badge-diproses {
+    background-color: var(--color-info-soft);
+    color: var(--color-info);
+}
+
+.badge-denied {
+    background-color: var(--color-danger-soft);
+    color: var(--color-danger);
+}
+
+/* ==========================================================================
+   Empty State (AC-06) & Konfirmasi Hapus
+   ========================================================================== */
+.empty-state {
+    text-align: center;
+    padding: 44px 20px;
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-muted);
+}
+
+.empty-state-title {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.empty-state-desc {
+    max-width: 480px;
+    margin: 0 auto 20px;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.confirm-card {
+    max-width: 540px;
+}
+
+.log-json {
+    margin: 0;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 12px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Responsif (Tablet & Mobile; Desktop 1366x768 tetap penuh & rapi)
+   ========================================================================== */
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991px) {
+    .sidebar-toggle {
+        display: inline-flex;
+    }
+
+    .app-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sidebar {
+        position: fixed;
+        top: var(--topbar-height);
+        left: 0;
+        bottom: 0;
+        width: var(--sidebar-width);
+        z-index: 50;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+    }
+
+    .sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .topbar {
+        padding: 0 14px;
+    }
+
+    .seller-profile {
+        display: none;
+    }
+
+    .main-content {
+        padding: 16px;
+    }
+
+    .stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
