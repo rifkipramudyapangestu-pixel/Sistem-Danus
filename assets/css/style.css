@@ -589,6 +589,11 @@ textarea {
     color: var(--color-primary);
 }
 
+.alert-list {
+    margin: 0;
+    padding-left: 18px;
+}
+
 /* ==========================================================================
    3. BUTTONS (Tombol Link & Form)
    ========================================================================== */
@@ -1310,6 +1315,11 @@ textarea {
     font-size: 12px;
     font-weight: 600;
     color: var(--color-danger);
+}
+
+.field-error[hidden],
+.field-error:empty {
+    display: none;
 }
 
 .password-field {

@@ -266,7 +266,7 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
             <?php endif; ?>
 
-            <form method="POST" action="login.php" class="auth-form" data-validate-form novalidate>
+            <form method="POST" action="login.php" class="auth-form" data-validate-form>
                 <input type="hidden" name="csrf_token" value="<?php echo danusEscape($csrfToken); ?>">
 
                 <div class="form-group">
@@ -282,6 +282,7 @@ require_once __DIR__ . '/includes/header.php';
                         required
                         autocomplete="email"
                     >
+                    <span class="field-error" data-error-for="email" hidden></span>
                 </div>
 
                 <div class="form-group">
@@ -300,7 +301,8 @@ require_once __DIR__ . '/includes/header.php';
                             type="button"
                             class="password-toggle"
                             data-toggle-password="password"
-                            aria-label="Tampilkan atau sembunyikan kata sandi"
+                            aria-label="Tampilkan kata sandi"
+                            aria-pressed="false"
                         >
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -308,6 +310,7 @@ require_once __DIR__ . '/includes/header.php';
                             </svg>
                         </button>
                     </div>
+                    <span class="field-error" data-error-for="password" hidden></span>
                 </div>
 
                 <button type="submit" class="btn btn--primary btn--full">Masuk ke Dashboard</button>
