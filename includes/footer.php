@@ -1,11 +1,12 @@
 <?php
 // includes/footer.php
-// Template semantik <footer> dan penutup dokumen HTML5 untuk DanusHub
+// Template semantik <footer> dan penutup dokumen HTML5 bergaya Stitch untuk DanusHub
 
 declare(strict_types=1);
 
-$isAuthPage = isset($isAuthPage) && (bool) $isAuthPage;
-$extraScripts = isset($extraScripts) && is_array($extraScripts) ? $extraScripts : [];
+$isAuthPage     = isset($isAuthPage) && (bool) $isAuthPage;
+$authLayoutMode = $authLayoutMode ?? 'split';
+$extraScripts   = isset($extraScripts) && is_array($extraScripts) ? $extraScripts : [];
 
 if (!function_exists('danusEscape')) {
     function danusEscape(mixed $value): string
@@ -14,27 +15,34 @@ if (!function_exists('danusEscape')) {
     }
 }
 ?>
-<?php if ($isAuthPage): ?>
-    </main>
-    <footer class="auth-footer">
-        <p>&copy; <?php echo date('Y'); ?> DanusHub &mdash; Kelompok 4 D4 TRPL Politeknik Negeri Cilacap</p>
-    </footer>
+<?php if ($isAuthPage && $authLayoutMode === 'centered'): ?>
+            <footer class="auth-footer">
+                <p>&copy; <?php echo date('Y'); ?> DanusHub &mdash; Kelompok 4 D4 TRPL Politeknik Negeri Cilacap</p>
+            </footer>
+        </main>
     </div>
+<?php elseif ($isAuthPage): ?>
+            </div>
+            <footer class="auth-footer-bar">
+                <p>&copy; <?php echo date('Y'); ?> DanusHub &mdash; Kelompok 4 D4 TRPL Politeknik Negeri Cilacap</p>
+            </footer>
+        </section>
+    </main>
 <?php else: ?>
-    </main>
-    <footer class="site-footer">
-        <p>&copy; <?php echo date('Y'); ?> DanusHub &mdash; Platform Digital Sentralisasi Pemasaran Danus Kemahasiswaan</p>
-        <p class="footer-meta">Kelompok 4 &bull; D4 TRPL Politeknik Negeri Cilacap</p>
-    </footer>
-    </div>
-    </div>
+            </main>
+
+            <footer class="site-footer">
+                <p>&copy; <?php echo date('Y'); ?> DanusHub &mdash; Platform Digital Sentralisasi Pemasaran Danus Kemahasiswaan</p>
+                <p class="footer-meta">Kelompok 4 &bull; D4 TRPL Politeknik Negeri Cilacap</p>
+            </footer>
+        </div>
     </div>
 
     <script>
         (function () {
             var toggleBtn = document.getElementById('sidebarToggle');
-            var sidebar = document.getElementById('sidebarNav');
-            var backdrop = document.getElementById('sidebarBackdrop');
+            var sidebar   = document.getElementById('sidebarNav');
+            var backdrop  = document.getElementById('sidebarBackdrop');
 
             if (!toggleBtn || !sidebar || !backdrop) {
                 return;
@@ -47,8 +55,7 @@ if (!function_exists('danusEscape')) {
             }
 
             toggleBtn.addEventListener('click', function () {
-                var willOpen = !sidebar.classList.contains('is-open');
-                setSidebarOpen(willOpen);
+                setSidebarOpen(!sidebar.classList.contains('is-open'));
             });
 
             backdrop.addEventListener('click', function () {
@@ -71,5 +78,4 @@ if (!function_exists('danusEscape')) {
     <?php endif; ?>
 <?php endforeach; ?>
 </body>
-
 </html>
