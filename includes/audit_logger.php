@@ -33,6 +33,7 @@ function catatLogAktivitas(
     // Sanitasi: pastikan tidak ada field password yang bocor
     $oldValue = _sanitizeLogPayload($oldValue);
     $newValue = _sanitizeLogPayload($newValue);
+    $resultStatus = _normalizeResultStatus($resultStatus);
 
     $sql = "INSERT INTO activity_logs
               (user_id, user_role, action_type, target_table, target_id,
@@ -72,4 +73,20 @@ function _sanitizeLogPayload(?array $payload): ?array
         unset($payload[$key]);
     }
     return $payload;
+}
+
+/**
+ * Normalisasi result_status agar kompatibel dengan ENUM('ALLOWED','DENIED') di database.
+ */
+function _normalizeResultStatus(string $status): string
+{
+    $normalized = strtoupper(trim($status));
+    $map = [
+        'BERHASIL' => 'ALLOWED',
+        'ALLOWED'  => 'ALLOWED',
+        'DITOLAK'  => 'DENIED',
+        'DENIED'   => 'DENIED',
+    ];
+
+    return $map[$normalized] ?? 'DENIED';
 }
