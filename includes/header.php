@@ -91,9 +91,9 @@ $defaultHeaderTitles = [
 
 $headerTitle = $headerTitle ?? ($defaultHeaderTitles[$currentScript] ?? 'Dashboard Penjual');
 
-// Identitas penjual dari sesi (fallback aman untuk pratinjau UI)
-$sellerName     = (string) ($_SESSION['nama_lengkap'] ?? 'Penjual Danus');
-$sellerOrg      = (string) ($_SESSION['nama_organisasi'] ?? 'ORMAWA / UKM');
+// Identitas penjual dari sesi (fallback aman untuk pratinjau UI maupun nilai kosong)
+$sellerName     = trim((string) ($_SESSION['nama_lengkap'] ?? '')) ?: 'Penjual Danus';
+$sellerOrg      = trim((string) ($_SESSION['nama_organisasi'] ?? '')) ?: 'ORMAWA / UKM';
 $sellerInitials = danusInitials($sellerName);
 
 // R-08: Hitung lencana jumlah pesanan berstatus 'Menunggu' milik penjual yang login
