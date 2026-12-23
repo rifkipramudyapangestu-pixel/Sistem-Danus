@@ -5,6 +5,7 @@ config/database.php
 # File unggahan foto produk hasil uji coba lokal
 uploads/products/*
 !uploads/products/.gitkeep
+!uploads/products/.htaccess
 
 # File log error lokal
 *.log

@@ -1,0 +1,14 @@
+# Blokir eksekusi skrip PHP dan CGI di direktori unggahan produk (SR-05)
+<FilesMatch "\.(?i:php|php[0-9]|phtml|phar|pl|py|cgi|asp|aspx|jsp|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>
