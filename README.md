@@ -20,5 +20,11 @@ Seluruh akun uji menggunakan kata sandi `Danus#2026`:
 - `uji_penjual2@danusgo.ac.id` (`role: penjual`, tanpa produk untuk uji *empty state*)
 - `uji_pembeli1@danusgo.ac.id` (`role: pembeli`, untuk uji penolakan akses Web Dashboard)
 
+## Aset Brand & Logo Resmi DanusGo (Konsep 3 — `dG` Smile Monogram)
+Tersedia dalam format vektor SVG tajam di `assets/img/` untuk Web Dashboard maupun Mobile App:
+- `assets/img/logo-danusgo.svg` & `assets/img/logo-danusgo-light.svg` (Logo horizontal Web/Header)
+- `assets/img/icon-danusgo-dark.svg` & `assets/img/icon-danusgo-light.svg` (Favicon & Launcher Icon Mobile App)
+- Tipografi resmi: **DM Sans** (judul & isi) + **DM Mono** (kode pesanan & angka), dimuat dari Google Fonts.
+
 ## Dokumentasi
 - Spesifikasi lengkap (PRD) tersedia di `docs/PRD_Web_Dashboard_Penjual_Danus.md`.

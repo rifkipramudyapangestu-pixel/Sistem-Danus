@@ -1,6 +1,6 @@
 <?php
 // includes/header.php
-// Template semantik HTML5 bergaya Stitch untuk DanusGo (sesuai PRD v2.0)
+// Template semantik HTML5 bergaya Cococart + Logo Konsep 3 (dG Smile Monogram) untuk DanusGo (sesuai PRD v2.0)
 
 declare(strict_types=1);
 
@@ -16,7 +16,7 @@ if (!function_exists('danusEscape')) {
 
 if (!function_exists('danusInitials')) {
     /**
-     * Ambil maksimal 2 huruf inisial nama penjual untuk avatar topbar.
+     * Ambil maksimal 2 huruf inisial nama penjual untuk avatar.
      */
     function danusInitials(string $name): string
     {
@@ -41,6 +41,28 @@ if (!function_exists('danusInitials')) {
     }
 }
 
+if (!function_exists('danusLogoMark')) {
+    /**
+     * Kembalikan SVG inline Logo DanusGo Konsep 3 (Modern dG Smile Monogram).
+     *
+     * @param string $variant 'dark' (tinta #111111) | 'light' (tinta #FFFFFF)
+     */
+    function danusLogoMark(string $variant = 'dark'): string
+    {
+        $stroke = ($variant === 'light') ? '#FFFFFF' : '#111111';
+
+        return '<svg class="dg-monogram" viewBox="0 0 54 48" fill="none" aria-hidden="true">'
+            . '<g stroke-linecap="round" stroke-linejoin="round">'
+            . '<circle cx="14.5" cy="22" r="6.8" stroke="' . $stroke . '" stroke-width="3.6"></circle>'
+            . '<path d="M21.3 7.5V28.8" stroke="' . $stroke . '" stroke-width="3.6"></path>'
+            . '<path d="M42.2 13.2A9.8 9.8 0 1 0 43.2 25.6H35.6" stroke="' . $stroke . '" stroke-width="3.6"></path>'
+            . '<circle cx="43.5" cy="18.4" r="2.8" fill="#F59E0B"></circle>'
+            . '<path d="M12.5 34.2C17.8 41.8 34.4 41.8 41.2 32.4" stroke="' . $stroke . '" stroke-width="3.6"></path>'
+            . '</g>'
+            . '</svg>';
+    }
+}
+
 if (!function_exists('danusNavIcon')) {
     /**
      * Kembalikan ikon SVG inline untuk item navigasi sidebar.
@@ -48,11 +70,11 @@ if (!function_exists('danusNavIcon')) {
     function danusNavIcon(string $key): string
     {
         $icons = [
-            'dashboard' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>',
-            'katalog' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>',
-            'tambah_produk' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>',
-            'pesanan' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>',
-            'log_aktivitas' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>',
+            'dashboard' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1V9.5z"></path></svg>',
+            'katalog' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>',
+            'tambah_produk' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>',
+            'pesanan' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>',
+            'log_aktivitas' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>',
         ];
 
         return $icons[$key] ?? '';
@@ -91,7 +113,7 @@ $defaultHeaderTitles = [
 
 $headerTitle = $headerTitle ?? ($defaultHeaderTitles[$currentScript] ?? 'Dashboard Penjual');
 
-// Identitas penjual dari sesi (fallback aman untuk pratinjau UI maupun nilai kosong)
+// Identitas penjual dari sesi
 $sellerName     = trim((string) ($_SESSION['nama_lengkap'] ?? '')) ?: 'Penjual Danus';
 $sellerOrg      = trim((string) ($_SESSION['nama_organisasi'] ?? '')) ?: 'ORMAWA / UKM';
 $sellerInitials = danusInitials($sellerName);
@@ -122,6 +144,9 @@ $navItems = [
     ['key' => 'pesanan',       'href' => 'pesanan.php',       'label' => 'Pesanan COD', 'badge' => $pendingOrdersCount],
     ['key' => 'log_aktivitas', 'href' => 'log_aktivitas.php', 'label' => 'Log Aktivitas'],
 ];
+
+$bulanIndonesia = [1 => 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+$todayLabel     = date('j') . ' ' . $bulanIndonesia[(int) date('n')] . ' ' . date('Y');
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -129,9 +154,10 @@ $navItems = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo danusEscape($pageTitle); ?></title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/icon-danusgo-dark.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="<?php echo $isAuthPage ? 'page-auth' : 'page-dashboard'; ?>">
@@ -142,11 +168,7 @@ $navItems = [
         <main id="main-content" class="auth-card" tabindex="-1">
             <header class="auth-header">
                 <div class="auth-logo" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <path d="M16 10a4 4 0 0 1-8 0"></path>
-                    </svg>
+                    <?php echo danusLogoMark('dark'); ?>
                 </div>
                 <strong class="auth-brand">DanusGo</strong>
                 <p class="auth-subtitle">Portal Penjual Dana Usaha Kemahasiswaan</p>
@@ -157,11 +179,7 @@ $navItems = [
             <div class="auth-brand-top">
                 <div class="auth-brand-lockup">
                     <div class="auth-brand-mark" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                            <line x1="3" y1="6" x2="21" y2="6"></line>
-                            <path d="M16 10a4 4 0 0 1-8 0"></path>
-                        </svg>
+                        <?php echo danusLogoMark('light'); ?>
                     </div>
                     <div>
                         <div class="auth-brand-title">DanusGo</div>
@@ -169,7 +187,7 @@ $navItems = [
                     </div>
                 </div>
 
-                <h1 class="auth-tagline">Kelola Katalog &amp; Rekap Pesanan Danus Kampus dalam Satu Dasbor</h1>
+                <h1 class="auth-tagline">Kelola Katalog &amp; Rekap Pesanan Danus Kampus dalam Satu Ruang Kerja</h1>
 
                 <ul class="auth-feature-list">
                     <li class="auth-feature-item">
@@ -177,33 +195,31 @@ $navItems = [
                             <?php echo danusNavIcon('katalog'); ?>
                         </span>
                         <div>
-                            <div class="auth-feature-title">Katalog Terpusat</div>
-                            <p class="auth-feature-desc">Atur menu Ready dan Pre-Order ORMAWA/UKM secara terstruktur.</p>
+                            <div class="auth-feature-title">Etalase Ready &amp; Pre-Order</div>
+                            <p class="auth-feature-desc">Atur menu makanan, camilan, minuman, dan merchandise ORMAWA/UKM tanpa spam grup chat.</p>
                         </div>
                     </li>
                     <li class="auth-feature-item">
                         <span class="auth-feature-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                                 <circle cx="12" cy="10" r="3"></circle>
                             </svg>
                         </span>
                         <div>
-                            <div class="auth-feature-title">Pemantauan Pesanan COD</div>
-                            <p class="auth-feature-desc">Pantau titik pengantaran gedung kampus dan perbarui status pesanan.</p>
+                            <div class="auth-feature-title">Antrean Pesanan COD Gedung</div>
+                            <p class="auth-feature-desc">Pantau titik pengantaran kampus, hubungi WhatsApp pembeli, dan perbarui status pesanan.</p>
                         </div>
                     </li>
                     <li class="auth-feature-item">
                         <span class="auth-feature-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="18" y1="20" x2="18" y2="10"></line>
-                                <line x1="12" y1="20" x2="12" y2="4"></line>
-                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                             </svg>
                         </span>
                         <div>
-                            <div class="auth-feature-title">Rekap Otomatis &amp; Audit Aman</div>
-                            <p class="auth-feature-desc">Ringkasan omzet harian dan jejak audit aktivitas tercatat otomatis.</p>
+                            <div class="auth-feature-title">Rekap Otomatis &amp; Jejak Audit</div>
+                            <p class="auth-feature-desc">Ringkasan porsi terjual, omzet harian, serta catatan audit aktivitas tersimpan aman.</p>
                         </div>
                     </li>
                 </ul>
@@ -219,11 +235,7 @@ $navItems = [
         <aside class="sidebar" id="sidebarNav" aria-label="Navigasi Utama">
             <a class="sidebar-brand" href="<?php echo is_file(dirname(__DIR__) . '/dashboard.php') ? 'dashboard.php' : 'index.php'; ?>">
                 <div class="brand-mark" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <path d="M16 10a4 4 0 0 1-8 0"></path>
-                    </svg>
+                    <?php echo danusLogoMark('dark'); ?>
                 </div>
                 <div class="brand-text">
                     <span class="brand-name">DanusGo</span>
@@ -258,8 +270,19 @@ $navItems = [
             </nav>
 
             <div class="sidebar-footer">
+                <div class="sidebar-seller-card">
+                    <span class="seller-avatar" aria-hidden="true"><?php echo danusEscape($sellerInitials); ?></span>
+                    <div class="sidebar-seller-meta">
+                        <span class="sidebar-seller-org"><?php echo danusEscape($sellerOrg); ?></span>
+                        <span class="sidebar-seller-status">
+                            <span class="live-dot" aria-hidden="true"></span>
+                            <?php echo danusEscape($sellerName); ?>
+                        </span>
+                    </div>
+                </div>
+
                 <a href="logout.php" class="nav-link nav-link--logout">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
                         <polyline points="16 17 21 12 16 7"></polyline>
                         <line x1="21" y1="12" x2="9" y2="12"></line>
@@ -293,6 +316,15 @@ $navItems = [
                 </div>
 
                 <div class="topbar-right">
+                    <span class="date-pill" aria-label="Tanggal hari ini">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <span><?php echo danusEscape($todayLabel); ?></span>
+                    </span>
                     <span class="org-badge"><?php echo danusEscape($sellerOrg); ?></span>
                     <div class="seller-pill">
                         <span class="seller-avatar" aria-hidden="true"><?php echo danusEscape($sellerInitials); ?></span>

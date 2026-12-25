@@ -83,13 +83,6 @@ require_once __DIR__ . '/includes/header.php';
             Total terdaftar: <strong><?php echo danusEscape($totalSellerProducts); ?></strong> produk.
         </p>
     </div>
-    <a href="tambah_produk.php" class="btn btn--primary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-        </svg>
-        <span>Tambah Produk</span>
-    </a>
 </section>
 
 <?php if ($flash !== null && $flash['message'] !== ''): ?>
@@ -164,10 +157,6 @@ require_once __DIR__ . '/includes/header.php';
                 </svg>
             </div>
             <h3 class="empty-state-title">Katalog Masih Kosong</h3>
-            <p class="empty-state-desc">
-                Belum ada produk Danus di katalog Anda. Yuk, tambahkan produk pertama agar mahasiswa dapat mulai memesan!
-            </p>
-            <a href="tambah_produk.php" class="btn btn--primary">Tambah Produk Pertama</a>
         </div>
     <?php elseif (empty($products) && $loadError === ''): ?>
         <div class="empty-state" role="status">
@@ -220,6 +209,7 @@ require_once __DIR__ . '/includes/header.php';
                             <td><?php echo danusEscape($product['lokasi_gedung']); ?></td>
                             <td>
                                 <span class="status-badge <?php echo danusEscape($statusClass); ?>">
+                                    <span class="status-dot <?php echo $isReady ? 'status-dot--ready' : 'status-dot--po'; ?>" aria-hidden="true"></span>
                                     <?php echo danusEscape($product['status_ketersediaan']); ?>
                                 </span>
                             </td>

@@ -1,61 +1,67 @@
 /* ==========================================================================
    DanusGo — Stylesheet Utama Web Dashboard Penjual
-   Mengadopsi desain Stitch (Deep Navy #1E3A8A + Inter) dan mematuhi PRD v2.0:
-   Box Model, Flexbox, CSS Grid, :valid/:invalid, Empty State (AC-06),
-   dan Non-Wrap Action Table pada layar 1366x768 px (AC-07).
+   Mengadopsi gaya Cococart (Warm Stone #F7F7F5 + Pitch Black #111111 +
+   Logo Konsep 3 dG Smile Monogram + tipografi DM Sans & DM Mono +
+   sentuhan pill status/WA Take App)
+   dan mematuhi PRD v2.0: Box Model, Flexbox, CSS Grid, :valid/:invalid,
+   Empty State, serta Non-Wrap Action Table pada layar 1366x768 px (AC-07).
    ========================================================================== */
 
 :root {
-    /* Color Tokens */
-    --color-primary: #1E3A8A;
-    --color-primary-hover: #172554;
-    --color-primary-soft: #EFF6FF;
-    --color-primary-border: #BFDBFE;
+    /* Warm Minimalist Cococart Color Tokens */
+    --color-primary: #111111;
+    --color-primary-hover: #27272A;
+    --color-primary-soft: #F3F2EE;
+    --color-primary-border: #D6D3CD;
 
-    --color-bg: #F8FAFC;
+    --color-accent: #F59E0B;
+    --color-accent-soft: #FEF3C7;
+
+    --color-bg: #F7F7F5;
+    --color-sidebar-bg: #F2F1ED;
     --color-surface: #FFFFFF;
-    --color-surface-subtle: #F1F5F9;
-    --color-border: #E2E8F0;
-    --color-border-strong: #CBD5E1;
+    --color-surface-subtle: #F5F4F0;
+    --color-border: #E7E5E0;
+    --color-border-strong: #D6D3CD;
 
-    --color-text: #0F172A;
-    --color-text-secondary: #475569;
-    --color-text-muted: #64748B;
+    --color-text: #111111;
+    --color-text-secondary: #57534E;
+    --color-text-muted: #78716C;
 
-    --color-nav-text: #CBD5E1;
-    --color-nav-active-bg: rgba(255, 255, 255, 0.14);
-    --color-nav-hover-bg: rgba(255, 255, 255, 0.08);
-
-    --color-success: #166534;
-    --color-success-bg: #DCFCE7;
-    --color-success-border: #86EFAC;
-    --color-warning: #92400E;
+    /* Semantic Status Colors */
+    --color-success: #047857;
+    --color-success-bg: #ECFDF5;
+    --color-success-border: #A7F3D0;
+    --color-warning: #B45309;
     --color-warning-bg: #FEF3C7;
-    --color-warning-border: #FCD34D;
-    --color-info: #1E40AF;
-    --color-info-bg: #DBEAFE;
-    --color-info-border: #93C5FD;
+    --color-warning-border: #FDE68A;
+    --color-info: #1D4ED8;
+    --color-info-bg: #EFF6FF;
+    --color-info-border: #BFDBFE;
     --color-danger: #DC2626;
     --color-danger-hover: #B91C1C;
     --color-danger-bg: #FEF2F2;
     --color-danger-border: #FECACA;
 
     /* Typography */
-    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-    /* Radii & Shadows */
-    --radius-sm: 6px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
+    /* Radii & Warm Soft Shadows */
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
     --radius-full: 9999px;
 
-    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-    --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.08);
+    --shadow-xs: 0 1px 2px rgba(17, 17, 17, 0.04);
+    --shadow-sm: 0 2px 8px rgba(17, 17, 17, 0.05), 0 1px 2px rgba(17, 17, 17, 0.03);
+    --shadow-md: 0 8px 24px -6px rgba(17, 17, 17, 0.08), 0 2px 6px rgba(17, 17, 17, 0.04);
+    --shadow-lg: 0 20px 44px -12px rgba(17, 17, 17, 0.16), 0 4px 12px rgba(17, 17, 17, 0.06);
 
     /* Layout */
-    --sidebar-width: 240px;
-    --header-height: 68px;
+    --sidebar-width: 248px;
+    --header-height: 70px;
 }
 
 /* Reset & Base (Box Model) */
@@ -117,8 +123,16 @@ textarea {
     left: 12px;
 }
 
+/* Brand Monogram SVG */
+.dg-monogram {
+    width: 36px;
+    height: 32px;
+    display: block;
+    flex-shrink: 0;
+}
+
 /* ==========================================================================
-   1. DASHBOARD SHELL LAYOUT (CSS Grid — 100vh responsif 1366x768)
+   1. DASHBOARD SHELL LAYOUT (CSS Grid — Cococart Warm Sidebar + Canvas)
    ========================================================================== */
 .dashboard-shell {
     display: grid;
@@ -127,39 +141,35 @@ textarea {
     background-color: var(--color-bg);
 }
 
-/* Sidebar Kiri Deep Navy */
+/* Sidebar Kiri Warm Light Stone (#F2F1ED) dengan Active Pill Hitam Pekat */
 .sidebar {
     position: sticky;
     top: 0;
     height: 100vh;
     overflow-y: auto;
-    background-color: var(--color-primary);
-    color: #FFFFFF;
+    background-color: var(--color-sidebar-bg);
+    color: var(--color-text);
+    border-right: 1px solid var(--color-border);
     display: flex;
     flex-direction: column;
-    padding: 24px 16px;
+    padding: 22px 16px 18px;
     z-index: 50;
 }
 
 .sidebar-brand {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 4px 10px 22px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    margin-bottom: 20px;
+    gap: 10px;
+    padding: 4px 8px 20px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--color-border);
 }
 
 .brand-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: var(--radius-md);
-    background-color: rgba(255, 255, 255, 0.16);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    color: #FFFFFF;
 }
 
 .brand-text {
@@ -168,49 +178,51 @@ textarea {
 }
 
 .brand-name {
-    font-size: 18px;
+    font-size: 19px;
     font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-    color: #FFFFFF;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--color-text);
 }
 
 .brand-sub {
     font-size: 11px;
-    font-weight: 500;
-    color: var(--color-nav-text);
-    letter-spacing: 0.02em;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    letter-spacing: 0.01em;
 }
 
 .sidebar-nav {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
     flex: 1;
 }
 
 .nav-link {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 10px 12px;
+    gap: 11px;
+    padding: 10px 13px;
     border-radius: var(--radius-md);
-    color: var(--color-nav-text);
-    font-weight: 500;
-    font-size: 14px;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    font-size: 13.5px;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     white-space: nowrap;
 }
 
 .nav-link:hover {
-    background-color: var(--color-nav-hover-bg);
-    color: #FFFFFF;
+    background-color: rgba(17, 17, 17, 0.055);
+    color: var(--color-text);
 }
 
+/* Cococart Signature: Active Navigation Pitch-Black Pill */
 .nav-link.is-active {
-    background-color: var(--color-nav-active-bg);
+    background-color: var(--color-primary);
     color: #FFFFFF;
     font-weight: 600;
+    box-shadow: 0 2px 8px rgba(17, 17, 17, 0.16);
 }
 
 .nav-link svg {
@@ -222,36 +234,94 @@ textarea {
 /* R-08: Lencana Jumlah Pesanan 'Menunggu' */
 .nav-badge {
     margin-left: auto;
-    background-color: #F59E0B;
-    color: #0F172A;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 1px 7px;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 6px;
     border-radius: var(--radius-full);
-    font-variant-numeric: tabular-nums;
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-link.is-active .nav-badge {
+    background-color: var(--color-accent);
+    color: #111111;
 }
 
 .sidebar-footer {
-    padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border);
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
+.sidebar-seller-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-xs);
+}
+
+.sidebar-seller-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+}
+
+.sidebar-seller-org {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-seller-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--radius-full);
+    background-color: #10B981;
+    flex-shrink: 0;
+}
+
 .nav-link--logout {
-    color: #FCA5A5;
+    color: var(--color-text-secondary);
+    padding: 8px 12px;
+    font-size: 13px;
 }
 
 .nav-link--logout:hover {
-    background-color: rgba(239, 68, 68, 0.18);
-    color: #FFFFFF;
+    background-color: var(--color-danger-bg);
+    color: var(--color-danger);
 }
 
 .sidebar-note {
     font-size: 11px;
-    color: var(--color-nav-text);
-    opacity: 0.85;
+    color: var(--color-text-muted);
     padding: 0 12px;
 }
 
@@ -259,10 +329,11 @@ textarea {
     position: fixed;
     inset: 0;
     z-index: 45;
-    background-color: rgba(15, 23, 42, 0.45);
+    background-color: rgba(17, 17, 17, 0.42);
+    backdrop-filter: blur(2px);
 }
 
-/* Area Konten Utama + Sticky Topbar + Footer */
+/* Area Konten Utama + Clean Translucent Topbar + Footer */
 .workspace-area {
     display: flex;
     flex-direction: column;
@@ -274,9 +345,10 @@ textarea {
     top: 0;
     z-index: 30;
     height: var(--header-height);
-    background-color: var(--color-surface);
+    background-color: rgba(247, 247, 245, 0.9);
+    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--color-border);
-    padding: 0 28px;
+    padding: 0 30px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -296,7 +368,7 @@ textarea {
     justify-content: center;
     width: 36px;
     height: 36px;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-md);
     background-color: var(--color-surface);
     color: var(--color-text);
@@ -304,9 +376,9 @@ textarea {
 }
 
 .page-title {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 700;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.025em;
     color: var(--color-text);
     white-space: nowrap;
     overflow: hidden;
@@ -317,19 +389,35 @@ textarea {
 .topbar-right {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+}
+
+.date-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
 .org-badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 5px 12px;
-    border-radius: var(--radius-full);
-    background-color: var(--color-primary-soft);
-    border: 1px solid var(--color-primary-border);
-    color: var(--color-primary);
-    font-size: 12px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: 12.5px;
     font-weight: 600;
     white-space: nowrap;
 }
@@ -337,10 +425,10 @@ textarea {
 .seller-pill {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 4px 12px 4px 4px;
+    gap: 9px;
+    padding: 3px 12px 3px 4px;
     border-radius: var(--radius-full);
-    background-color: var(--color-bg);
+    background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     white-space: nowrap;
 }
@@ -351,8 +439,8 @@ textarea {
     border-radius: var(--radius-full);
     background-color: var(--color-primary);
     color: #FFFFFF;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 11.5px;
+    font-weight: 700;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -366,8 +454,8 @@ textarea {
 }
 
 .seller-name {
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 12.5px;
+    font-weight: 700;
     color: var(--color-text);
 }
 
@@ -378,15 +466,15 @@ textarea {
 
 .main-content {
     flex: 1;
-    padding: 24px 28px;
+    padding: 24px 30px 32px;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 22px;
 }
 
 .site-footer {
-    padding: 14px 28px;
-    background-color: var(--color-surface);
+    padding: 14px 30px;
+    background-color: var(--color-bg);
     border-top: 1px solid var(--color-border);
     display: flex;
     flex-wrap: wrap;
@@ -399,11 +487,11 @@ textarea {
 
 .footer-meta {
     color: var(--color-text-secondary);
-    font-weight: 500;
+    font-weight: 600;
 }
 
 /* ==========================================================================
-   2. KARTU KPI, PANEL DASHBOARD, & ALERT PESAN
+   2. KARTU KPI COCOCART (Tanpa Kotak Ikon AI Klise), PANEL, & ALERT
    ========================================================================== */
 .page-header {
     display: flex;
@@ -414,12 +502,11 @@ textarea {
 }
 
 .page-subtitle {
-    margin-top: 4px;
-    font-size: 13px;
+    font-size: 13.5px;
     color: var(--color-text-secondary);
 }
 
-/* 4-Column CSS Grid KPI Row (dashboard.php) */
+/* 4-Column CSS Grid KPI Row (dashboard.php — Cococart Minimalist Cards) */
 .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -430,65 +517,307 @@ textarea {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-    padding: 20px;
+    padding: 20px 22px;
     box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kpi-card:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-sm);
+}
+
+.kpi-card--hero {
+    border-color: #D6D3CD;
+}
+
+.kpi-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.kpi-value {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.18;
+}
+
+.kpi-value--mono {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+}
+
+.kpi-caption {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+.kpi-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.kpi-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--radius-full);
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.kpi-dot--amber {
+    background-color: #F59E0B;
+}
+
+.kpi-dot--emerald {
+    background-color: #10B981;
+}
+
+/* Panel Grid Dashboard (58% Rekap Menu Visual / 42% Floating COD Orders) */
+.dashboard-split {
+    display: grid;
+    grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.dashboard-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.section-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+}
+
+.section-subtitle {
+    font-size: 12.5px;
+    color: var(--color-text-muted);
+    margin-top: 2px;
+}
+
+/* Cococart Visual Food Recap Cards */
+.rekap-menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rekap-menu-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 18px 12px 12px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rekap-menu-card:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-sm);
+}
+
+.rekap-menu-thumb-wrap {
+    width: 84px;
+    height: 66px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.rekap-menu-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rekap-menu-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.rekap-menu-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--color-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rekap-menu-tags {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.rekap-menu-cat {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+.rekap-menu-metrics {
+    text-align: right;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.rekap-menu-qty {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.rekap-menu-omzet {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Cococart Floating Horizontal COD Order Cards */
+.cococart-order-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-.kpi-header {
+.cococart-order-card {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    gap: 14px;
+    padding: 14px 16px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.kpi-label {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--color-text-secondary);
+.cococart-order-card:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-sm);
 }
 
-.kpi-icon {
-    width: 32px;
-    height: 32px;
+.order-pin-badge {
+    width: 38px;
+    height: 38px;
     border-radius: var(--radius-md);
-    background-color: var(--color-primary-soft);
-    color: var(--color-primary);
+    background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
 }
 
-.kpi-icon svg {
+.order-pin-badge svg {
     width: 17px;
     height: 17px;
 }
 
-.kpi-value {
-    font-size: 24px;
+.order-card-mid {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.order-card-headline {
+    font-size: 13px;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    color: var(--color-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.order-card-code {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.order-card-buyer {
+    font-size: 12.5px;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.order-card-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.order-card-price {
+    font-size: 14px;
+    font-weight: 700;
     color: var(--color-text);
     font-variant-numeric: tabular-nums;
-    line-height: 1.2;
+    white-space: nowrap;
 }
 
-.kpi-caption {
-    font-size: 12px;
-    color: var(--color-text-muted);
-}
-
-/* Panel Grid Dashboard (65% / 35% atau Kartu Penuh) */
-.dashboard-split {
-    display: grid;
-    grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
-    gap: 20px;
-    align-items: stretch;
-}
-
+/* Standard Cards & Panels */
 .panel-card,
 .table-card {
     background-color: var(--color-surface);
@@ -502,7 +831,7 @@ textarea {
 
 .panel-card-header,
 .table-card-header {
-    padding: 18px 24px;
+    padding: 18px 22px;
     border-bottom: 1px solid var(--color-border);
     display: flex;
     align-items: center;
@@ -514,51 +843,55 @@ textarea {
 .panel-card-title,
 .table-card-title {
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: -0.015em;
     color: var(--color-text);
 }
 
 .panel-card-subtitle,
 .table-card-subtitle {
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--color-text-muted);
     margin-top: 2px;
 }
 
 .panel-card-body {
-    padding: 20px 24px;
+    padding: 20px 22px;
     flex: 1;
     display: flex;
     flex-direction: column;
 }
 
 .panel-card-footer {
-    padding: 14px 24px;
+    padding: 14px 22px;
     border-top: 1px solid var(--color-border);
-    background-color: var(--color-bg);
+    background-color: var(--color-surface-subtle);
 }
 
 .text-link {
     font-size: 13px;
-    font-weight: 600;
-    color: var(--color-primary);
+    font-weight: 700;
+    color: var(--color-text);
     display: inline-flex;
     align-items: center;
     gap: 4px;
+    opacity: 0.82;
+    transition: opacity 0.15s ease;
 }
 
 .text-link:hover {
+    opacity: 1;
     text-decoration: underline;
 }
 
-/* Alert Banners (Error generik login, Lockout, CSRF, Sukses CRUD) */
+/* Alert Banners */
 .alert {
     padding: 12px 16px;
     border-radius: var(--radius-md);
     border: 1px solid transparent;
     font-size: 13px;
     font-weight: 500;
-    line-height: 1.45;
+    line-height: 1.5;
 }
 
 .alert--success,
@@ -584,9 +917,9 @@ textarea {
 
 .alert--info,
 .alert-info {
-    background-color: var(--color-primary-soft);
-    border-color: var(--color-primary-border);
-    color: var(--color-primary);
+    background-color: var(--color-surface);
+    border-color: var(--color-border-strong);
+    color: var(--color-text-secondary);
 }
 
 .alert-list {
@@ -595,15 +928,15 @@ textarea {
 }
 
 /* ==========================================================================
-   3. BUTTONS (Tombol Link & Form)
+   3. BUTTONS (Cococart Pitch-Black Primary Pill & Crisp Outlines)
    ========================================================================== */
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 7px;
     height: 38px;
-    padding: 0 14px;
+    padding: 0 16px;
     border-radius: var(--radius-md);
     font-size: 13px;
     font-weight: 600;
@@ -612,11 +945,15 @@ textarea {
     white-space: nowrap;
     flex-shrink: 0;
     text-decoration: none;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
 }
 
 .btn:hover {
     text-decoration: none;
+}
+
+.btn:active {
+    transform: translateY(0.5px);
 }
 
 .btn--primary {
@@ -637,6 +974,7 @@ textarea {
 
 .btn--secondary:hover {
     background-color: var(--color-surface-subtle);
+    border-color: #BDB9B0;
 }
 
 .btn--danger {
@@ -661,73 +999,24 @@ textarea {
     color: var(--color-danger-hover);
 }
 
-.btn--emerald-outline {
-    background-color: var(--color-surface);
-    border-color: #10B981;
-    color: #047857;
-}
-
-.btn--emerald-outline:hover {
-    background-color: #ECFDF5;
-    border-color: #059669;
-    color: #065F46;
-}
-
 .btn--sm {
     height: 32px;
     padding: 0 12px;
     font-size: 12px;
+    border-radius: var(--radius-sm);
 }
 
 .btn--full {
     width: 100%;
-    height: 42px;
+    height: 44px;
     font-size: 14px;
-}
-
-.btn-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-border-strong);
-    background-color: var(--color-surface);
-    color: var(--color-text-secondary);
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.btn-icon svg {
-    width: 16px;
-    height: 16px;
-}
-
-.btn-icon:hover {
-    background-color: var(--color-surface-subtle);
-    color: var(--color-primary);
-    border-color: var(--color-primary-border);
-}
-
-.btn-icon--danger {
-    border-color: var(--color-danger-border);
-    color: var(--color-danger);
-}
-
-.btn-icon--danger:hover {
-    background-color: var(--color-danger-bg);
-    border-color: var(--color-danger);
-    color: var(--color-danger-hover);
 }
 
 /* ==========================================================================
    4. TABEL DATA, KATALOG, & SYARAT AC-07 (Non-Wrap Action 1366x768 px)
    ========================================================================== */
 .catalog-toolbar {
-    padding: 18px 24px;
+    padding: 18px 22px;
     border-bottom: 1px solid var(--color-border);
     display: flex;
     align-items: center;
@@ -753,18 +1042,18 @@ textarea {
 
 .search-input {
     height: 38px;
-    padding: 0 12px;
+    padding: 0 13px;
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-md);
     background-color: var(--color-surface);
     color: var(--color-text);
-    min-width: 200px;
+    min-width: 245px;
 }
 
 .search-input:focus {
     outline: none;
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.14);
+    box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
 }
 
 .filter-select {
@@ -782,7 +1071,7 @@ textarea {
 .filter-select:focus {
     outline: none;
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.14);
+    box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
 }
 
 .table-responsive {
@@ -797,19 +1086,19 @@ textarea {
 }
 
 .data-table th {
-    background-color: var(--color-bg);
-    color: var(--color-text-secondary);
-    font-size: 12px;
-    font-weight: 600;
+    background-color: var(--color-surface-subtle);
+    color: var(--color-text-muted);
+    font-size: 11.5px;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.045em;
     padding: 12px 16px;
     border-bottom: 1px solid var(--color-border);
     white-space: nowrap;
 }
 
 .data-table td {
-    padding: 13px 16px;
+    padding: 14px 16px;
     border-bottom: 1px solid var(--color-border);
     vertical-align: middle;
     color: var(--color-text);
@@ -820,7 +1109,7 @@ textarea {
 }
 
 .data-table tbody tr:hover {
-    background-color: #F8FAFC;
+    background-color: #FAFAF8;
 }
 
 .product-cell {
@@ -831,7 +1120,7 @@ textarea {
 }
 
 .product-thumb {
-    width: 48px;
+    width: 60px;
     height: 48px;
     border-radius: var(--radius-md);
     object-fit: cover;
@@ -841,7 +1130,7 @@ textarea {
 }
 
 .product-name {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--color-text);
 }
 
@@ -852,7 +1141,7 @@ textarea {
 }
 
 .price-cell {
-    font-weight: 600;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
@@ -870,14 +1159,15 @@ textarea {
     white-space: nowrap;
 }
 
-/* Status Badges (Produk Ready/PO, Pesanan COD, Audit ALLOWED/DENIED) */
+/* Status Badges (Soft Pastel Pills ala Cococart & Take App) */
 .status-badge {
     display: inline-flex;
     align-items: center;
-    padding: 3px 10px;
+    gap: 6px;
+    padding: 4px 10px;
     border-radius: var(--radius-full);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     white-space: nowrap;
 }
 
@@ -919,22 +1209,30 @@ textarea {
     white-space: nowrap;
 }
 
-/* Empty State (AC-06) */
+/* Empty State */
 .empty-state {
     padding: 48px 24px;
     text-align: center;
-    background-color: var(--color-bg);
-    border-top: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+}
+
+.table-card .empty-state {
+    border-radius: 0;
+}
+
+.empty-state--bordered {
+    border: 1px dashed var(--color-border-strong);
 }
 
 .empty-state-icon {
-    width: 48px;
-    height: 48px;
+    width: 50px;
+    height: 50px;
     margin: 0 auto 14px;
     border-radius: var(--radius-lg);
-    background-color: var(--color-primary-soft);
-    border: 1px solid var(--color-primary-border);
-    color: var(--color-primary);
+    background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -948,14 +1246,14 @@ textarea {
 }
 
 .empty-state-desc {
-    max-width: 460px;
-    margin: 0 auto 20px;
+    max-width: 440px;
+    margin: 0 auto 18px;
     font-size: 13px;
-    color: var(--color-text-secondary);
+    color: var(--color-text-muted);
 }
 
 /* ==========================================================================
-   5. PORTAL AUTENTIKASI (Flexbox & Split-Screen 45% / 55%)
+   5. PORTAL AUTENTIKASI (Flexbox & Warm Obsidian Split-Screen 45% / 55%)
    ========================================================================== */
 .auth-layout {
     min-height: 100vh;
@@ -971,7 +1269,7 @@ textarea {
     max-width: 440px;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     padding: 32px;
     box-shadow: var(--shadow-sm);
     display: flex;
@@ -988,22 +1286,14 @@ textarea {
 }
 
 .auth-logo {
-    width: 44px;
-    height: 44px;
-    border-radius: var(--radius-md);
-    background-color: var(--color-primary);
-    color: #FFFFFF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     margin-bottom: 4px;
 }
 
 .auth-brand {
     font-size: 22px;
     font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--color-primary);
+    letter-spacing: -0.03em;
+    color: var(--color-text);
 }
 
 .auth-subtitle {
@@ -1023,7 +1313,7 @@ textarea {
     border-top: 1px solid var(--color-border);
 }
 
-/* Split-Screen Portal (Stitch) */
+/* Split-Screen Portal (Warm Obsidian #141413 + Warm Stone #F7F7F5) */
 .auth-split {
     display: grid;
     grid-template-columns: 45% 55%;
@@ -1032,9 +1322,9 @@ textarea {
 }
 
 .auth-brand-panel {
-    background-color: var(--color-primary);
+    background: radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.14), transparent 46%), #141413;
     color: #FFFFFF;
-    padding: 40px 44px;
+    padding: 44px 48px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1044,7 +1334,7 @@ textarea {
 .auth-brand-top {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 26px;
 }
 
 .auth-brand-lockup {
@@ -1054,36 +1344,36 @@ textarea {
 }
 
 .auth-brand-mark {
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-md);
-    background-color: rgba(255, 255, 255, 0.16);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #FFFFFF;
     flex-shrink: 0;
 }
 
+.auth-brand-mark .dg-monogram {
+    width: 42px;
+    height: 36px;
+}
+
 .auth-brand-title {
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     color: #FFFFFF;
 }
 
 .auth-brand-portal {
     font-size: 12px;
-    color: var(--color-nav-text);
+    color: #A8A29E;
     font-weight: 500;
 }
 
 .auth-tagline {
-    font-size: 26px;
+    font-size: 27px;
     font-weight: 700;
-    line-height: 1.28;
-    letter-spacing: -0.025em;
-    color: #FFFFFF;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    color: #FAFAF9;
     text-wrap: balance;
 }
 
@@ -1093,25 +1383,25 @@ textarea {
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
 }
 
 .auth-feature-item {
     display: flex;
     align-items: flex-start;
     gap: 14px;
-    padding: 14px 16px;
+    padding: 15px 16px;
     border-radius: var(--radius-lg);
-    background-color: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .auth-feature-icon {
     width: 34px;
     height: 34px;
     border-radius: var(--radius-md);
-    background-color: rgba(255, 255, 255, 0.14);
-    color: #FFFFFF;
+    background-color: rgba(245, 158, 11, 0.14);
+    color: #FBBF24;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1119,26 +1409,26 @@ textarea {
 }
 
 .auth-feature-icon svg {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
 }
 
 .auth-feature-title {
     font-size: 14px;
-    font-weight: 600;
-    color: #FFFFFF;
+    font-weight: 700;
+    color: #FAFAF9;
 }
 
 .auth-feature-desc {
-    font-size: 13px;
-    color: var(--color-nav-text);
+    font-size: 12.5px;
+    color: #A8A29E;
     margin-top: 2px;
 }
 
 .auth-brand-foot {
     font-size: 12px;
-    color: var(--color-nav-text);
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    color: #A8A29E;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding-top: 18px;
 }
 
@@ -1156,8 +1446,8 @@ textarea {
     max-width: 460px;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: 28px 32px;
+    border-radius: var(--radius-xl);
+    padding: 30px 32px;
     box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
@@ -1196,8 +1486,8 @@ textarea {
 }
 
 .auth-tab.is-active {
-    background-color: var(--color-surface);
-    color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: #FFFFFF;
     box-shadow: var(--shadow-xs);
 }
 
@@ -1208,39 +1498,36 @@ textarea {
 }
 
 .auth-panel-title {
-    font-size: 20px;
+    font-size: 21px;
     font-weight: 700;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.025em;
     color: var(--color-text);
 }
 
 .auth-panel-desc {
     font-size: 13px;
-    color: var(--color-text-secondary);
-}
-
-.auth-tab-panel[hidden] {
-    display: none;
+    color: var(--color-text-muted);
 }
 
 .security-notice {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 10px 12px;
+    padding: 11px 13px;
     border-radius: var(--radius-md);
-    background-color: var(--color-primary-soft);
-    border: 1px solid var(--color-primary-border);
-    color: var(--color-primary);
+    background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
     font-size: 12px;
     font-weight: 500;
-    line-height: 1.4;
+    line-height: 1.45;
 }
 
 .security-notice svg {
     width: 16px;
     height: 16px;
     flex-shrink: 0;
+    color: var(--color-text);
 }
 
 /* ==========================================================================
@@ -1249,7 +1536,7 @@ textarea {
 .auth-form {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 15px;
 }
 
 .form-group {
@@ -1267,12 +1554,40 @@ textarea {
 .form-input {
     width: 100%;
     height: 42px;
-    padding: 0 12px;
+    padding: 0 13px;
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-md);
     background-color: var(--color-surface);
     color: var(--color-text);
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-input[type="file"] {
+    height: auto;
+    padding: 9px 12px;
+    background-color: var(--color-surface-subtle);
+    border-style: dashed;
+    cursor: pointer;
+}
+
+.form-input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 6px 12px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.form-input[type="file"]::file-selector-button:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #FFFFFF;
 }
 
 .form-input::placeholder,
@@ -1284,16 +1599,16 @@ textarea {
 .form-textarea:focus {
     outline: none;
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.14);
+    box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
 }
 
-/* Umpan balik validasi CSS :valid / :invalid */
-.form-input:not(:placeholder-shown):valid,
+/* Umpan balik validasi CSS :valid / :invalid (kecualikan input file agar tidak merah saat awal muat) */
+.form-input:not([type="file"]):not(:placeholder-shown):valid,
 .form-textarea:not(:placeholder-shown):valid {
     border-color: var(--color-success);
 }
 
-.form-input:not(:placeholder-shown):invalid,
+.form-input:not([type="file"]):not(:placeholder-shown):invalid,
 .form-textarea:not(:placeholder-shown):invalid,
 .was-validated .form-input:invalid,
 .was-validated .filter-select:invalid,
@@ -1301,7 +1616,7 @@ textarea {
     border-color: var(--color-danger);
 }
 
-.form-input:not(:placeholder-shown):invalid:focus,
+.form-input:not([type="file"]):not(:placeholder-shown):invalid:focus,
 .was-validated .form-input:invalid:focus {
     box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
 }
@@ -1356,13 +1671,13 @@ textarea {
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 18px;
 }
 
 .form-page-head {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
 }
 
 .back-link {
@@ -1371,11 +1686,12 @@ textarea {
     gap: 6px;
     font-size: 13px;
     font-weight: 600;
-    color: var(--color-primary);
+    color: var(--color-text-secondary);
     width: fit-content;
 }
 
 .back-link:hover {
+    color: var(--color-text);
     text-decoration: underline;
 }
 
@@ -1389,7 +1705,7 @@ textarea {
 .form-page-title {
     font-size: 22px;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     color: var(--color-text);
 }
 
@@ -1399,21 +1715,20 @@ textarea {
     padding: 3px 10px;
     border-radius: var(--radius-full);
     font-size: 12px;
-    font-weight: 600;
-    background-color: var(--color-primary-soft);
-    color: var(--color-primary);
-    border: 1px solid var(--color-primary-border);
+    font-weight: 700;
+    background-color: var(--color-accent-soft);
+    color: var(--color-warning);
 }
 
 .form-page-subtitle {
-    font-size: 14px;
-    color: var(--color-text-secondary);
+    font-size: 13.5px;
+    color: var(--color-text-muted);
 }
 
 .form-card {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     box-shadow: var(--shadow-xs);
     overflow: hidden;
 }
@@ -1441,7 +1756,7 @@ textarea {
 
 .input-prefix-group:focus-within {
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.14);
+    box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
 }
 
 .input-prefix-group:has(.form-input:not(:placeholder-shown):invalid),
@@ -1452,12 +1767,12 @@ textarea {
 .input-prefix {
     display: inline-flex;
     align-items: center;
-    padding: 0 12px;
-    background-color: var(--color-bg);
+    padding: 0 13px;
+    background-color: var(--color-surface-subtle);
     border-right: 1px solid var(--color-border);
     color: var(--color-text-secondary);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     user-select: none;
 }
 
@@ -1502,7 +1817,7 @@ textarea {
 
 .segmented-radio-card:has(input:checked) {
     border-color: var(--color-primary);
-    background-color: var(--color-primary-soft);
+    background-color: var(--color-surface-subtle);
 }
 
 .status-dot {
@@ -1520,100 +1835,21 @@ textarea {
     background-color: #F59E0B;
 }
 
-.upload-dropzone {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 16px 20px;
-    border: 1.5px dashed var(--color-border-strong);
-    border-radius: var(--radius-lg);
-    background-color: var(--color-bg);
-    cursor: pointer;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.upload-dropzone:hover {
-    border-color: var(--color-primary);
-    background-color: var(--color-primary-soft);
-}
-
-.upload-dropzone-left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.upload-icon-box {
-    width: 42px;
-    height: 42px;
-    border-radius: var(--radius-md);
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    color: var(--color-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.upload-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--color-text);
-}
-
-.upload-hint {
-    font-size: 12px;
-    color: var(--color-text-muted);
-    margin-top: 2px;
-}
-
-.upload-preview-slot {
-    width: 64px;
-    height: 64px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-border);
-    background-color: var(--color-surface);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: 11px;
-    color: var(--color-text-muted);
-}
-
-.upload-preview-slot img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.upload-input-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
-}
-
 .form-textarea {
     width: 100%;
-    min-height: 96px;
-    padding: 10px 12px;
+    min-height: 98px;
+    padding: 11px 13px;
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-md);
     background-color: var(--color-surface);
     color: var(--color-text);
-    font-size: 13px;
+    font-size: 13.5px;
     resize: vertical;
 }
 
 .form-card-footer {
     padding: 18px 28px;
-    background-color: var(--color-bg);
+    background-color: var(--color-surface-subtle);
     border-top: 1px solid var(--color-border);
     display: flex;
     align-items: center;
@@ -1630,67 +1866,10 @@ textarea {
 }
 
 /* ==========================================================================
-   7. PESANAN COD, REKAP HARIAN, & AUDIT LOG (Fase 2)
+   7. PESANAN COD (Sentuhan Pill Status & WA Take App) & AUDIT LOG
    ========================================================================== */
-.order-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-}
-
-.order-item {
-    padding: 16px 24px;
-    border-bottom: 1px solid var(--color-border);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.order-item:last-child {
-    border-bottom: none;
-}
-
-.order-item-top,
-.order-item-mid {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-}
-
-.order-code {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--color-primary);
-    font-variant-numeric: tabular-nums;
-}
-
-.order-buyer {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--color-text);
-}
-
-.order-price {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--color-text);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-.order-location {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: var(--color-text-secondary);
-}
-
 .orders-filter-bar {
-    padding: 18px 24px;
+    padding: 18px 22px;
     border-bottom: 1px solid var(--color-border);
     display: flex;
     flex-direction: column;
@@ -1706,6 +1885,10 @@ textarea {
     flex-wrap: wrap;
 }
 
+.orders-filter-controls .search-input {
+    min-width: 300px;
+}
+
 .status-tabs {
     display: inline-flex;
     align-items: center;
@@ -1714,13 +1897,16 @@ textarea {
 }
 
 .status-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     height: 34px;
-    padding: 0 12px;
+    padding: 0 13px;
     border-radius: var(--radius-full);
     border: 1px solid var(--color-border);
-    background-color: var(--color-bg);
+    background-color: var(--color-surface-subtle);
     color: var(--color-text-secondary);
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
@@ -1728,7 +1914,7 @@ textarea {
 }
 
 .status-tab:hover {
-    background-color: var(--color-surface-subtle);
+    background-color: var(--color-border);
     color: var(--color-text);
 }
 
@@ -1740,13 +1926,13 @@ textarea {
 
 .order-code-badge {
     display: inline-block;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
-    color: var(--color-primary);
-    background-color: var(--color-primary-soft);
-    border: 1px solid var(--color-primary-border);
-    padding: 4px 8px;
+    font-weight: 500;
+    color: var(--color-text);
+    background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
+    padding: 3px 8px;
     border-radius: var(--radius-sm);
     white-space: nowrap;
 }
@@ -1754,26 +1940,34 @@ textarea {
 .buyer-cell {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    align-items: flex-start;
+    gap: 5px;
 }
 
 .buyer-name {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--color-text);
 }
 
+/* Pill WhatsApp ala Take App */
 .wa-link {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 12px;
-    font-weight: 500;
-    color: #047857;
+    padding: 3px 9px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-success-bg);
+    border: 1px solid var(--color-success-border);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--color-success);
     white-space: nowrap;
+    transition: background-color 0.15s ease;
 }
 
 .wa-link:hover {
-    text-decoration: underline;
+    background-color: #D1FAE5;
+    text-decoration: none;
 }
 
 .total-cod-cell {
@@ -1786,13 +1980,14 @@ textarea {
     font-variant-numeric: tabular-nums;
 }
 
+/* Inline Pastel Dropdown Status ala Take App */
 .status-select {
     height: 32px;
     padding: 0 10px;
     border-radius: var(--radius-full);
     border: 1px solid transparent;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
 }
 
@@ -1805,7 +2000,7 @@ textarea {
 .status-select--process {
     background-color: var(--color-info-bg);
     color: var(--color-info);
-    border-color: var(--color-primary-border);
+    border-color: var(--color-info-border);
 }
 
 .status-select--done {
@@ -1814,92 +2009,27 @@ textarea {
     border-color: var(--color-success-border);
 }
 
-/* Modal Preview / Detail Drawer */
-.modal-preview-card {
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    width: min(420px, calc(100vw - 32px));
-    max-height: calc(100vh - 48px);
-    overflow-y: auto;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
-    z-index: 60;
-    display: flex;
-    flex-direction: column;
-}
-
-.modal-preview-card[hidden] {
-    display: none;
-}
-
-.modal-preview-header {
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--color-border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background-color: var(--color-bg);
-}
-
-.modal-preview-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--color-text);
-}
-
-.modal-close-btn {
-    width: 28px;
-    height: 28px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--color-border);
-    background-color: var(--color-surface);
-    color: var(--color-text-secondary);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-}
-
-.modal-preview-body {
-    padding: 18px 20px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
 /* Audit Log Styling (log_aktivitas.php) */
 .audit-time {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     color: var(--color-text-secondary);
-    white-space: nowrap;
-}
-
-.actor-cell {
-    display: flex;
-    align-items: center;
-    gap: 8px;
     white-space: nowrap;
 }
 
 .role-badge {
     display: inline-flex;
     align-items: center;
-    padding: 2px 8px;
+    padding: 3px 9px;
     border-radius: var(--radius-full);
     font-size: 11px;
-    font-weight: 600;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-weight: 500;
+    font-family: var(--font-mono);
 }
 
 .role-badge--seller {
-    background-color: var(--color-primary-soft);
-    color: var(--color-primary);
-    border: 1px solid var(--color-primary-border);
+    background-color: var(--color-primary);
+    color: #FFFFFF;
 }
 
 .role-badge--buyer,
@@ -1911,9 +2041,9 @@ textarea {
 
 .action-code-tag {
     display: inline-block;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--color-text);
     background-color: var(--color-surface-subtle);
     border: 1px solid var(--color-border);
@@ -1923,10 +2053,17 @@ textarea {
 }
 
 .target-code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     color: var(--color-text-secondary);
     white-space: nowrap;
+}
+
+.diff-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
 }
 
 .diff-pill {
@@ -1934,10 +2071,10 @@ textarea {
     align-items: center;
     gap: 6px;
     padding: 4px 10px;
-    border-radius: var(--radius-md);
-    background-color: var(--color-bg);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-subtle);
     border: 1px solid var(--color-border);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     max-width: 320px;
     word-break: break-word;
@@ -1953,7 +2090,7 @@ textarea {
 }
 
 .diff-new {
-    color: #047857;
+    color: var(--color-success);
     font-weight: 600;
 }
 
@@ -1966,13 +2103,17 @@ textarea {
 /* ==========================================================================
    8. RESPONSIVE BREAKPOINTS (1366x768 Desktop tetap lapang & anti-wrap)
    ========================================================================== */
-@media (max-width: 1100px) {
+@media (max-width: 1120px) {
     .kpi-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .dashboard-split {
         grid-template-columns: 1fr;
+    }
+
+    .date-pill {
+        display: none;
     }
 }
 
@@ -2026,7 +2167,7 @@ textarea {
     }
 
     .main-content {
-        padding: 16px;
+        padding: 18px 16px;
     }
 
     .site-footer {
@@ -2037,6 +2178,7 @@ textarea {
         grid-template-columns: 1fr;
     }
 
+    .org-badge,
     .seller-meta {
         display: none;
     }
@@ -2051,19 +2193,7 @@ textarea {
         gap: 16px;
     }
 
-    .upload-dropzone {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
     .form-card-footer {
         padding: 16px 20px;
-    }
-
-    .modal-preview-card {
-        position: static;
-        width: 100%;
-        max-height: none;
-        margin-top: 8px;
     }
 }

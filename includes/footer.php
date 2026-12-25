@@ -1,6 +1,6 @@
 <?php
 // includes/footer.php
-// Template semantik <footer> dan penutup dokumen HTML5 bergaya Stitch untuk DanusGo
+// Template semantik <footer> dan penutup dokumen HTML5 bergaya Cococart untuk DanusGo
 
 declare(strict_types=1);
 
