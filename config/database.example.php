@@ -1,12 +1,12 @@
 <?php
 // config/database.example.php
-// Template koneksi PDO DanusGo ke danushub_db — salin menjadi config/database.php
+// Template koneksi PDO DanusGo ke danusgo_db — salin menjadi config/database.php
 // TIDAK boleh ada output HTML di file ini
 
 declare(strict_types=1);
 
 $host    = getenv('DB_HOST') ?: '127.0.0.1';
-$dbname  = getenv('DB_NAME') ?: 'danushub_db';
+$dbname  = getenv('DB_NAME') ?: 'danusgo_db';
 $user    = getenv('DB_USER') ?: 'root';
 $pass    = getenv('DB_PASS') ?: '';          // XAMPP / Laragon default: kosong
 $charset = 'utf8mb4';

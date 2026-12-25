@@ -1,9 +1,9 @@
 -- ============================================================
--- DATABASE: danushub_db
+-- DATABASE: danusgo_db
 -- Deskripsi: Skema basis data relasional untuk platform DanusGo
 -- ============================================================
-CREATE DATABASE IF NOT EXISTS danushub_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE danushub_db;
+CREATE DATABASE IF NOT EXISTS danusgo_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE danusgo_db;
 -- ============================================================
 -- 8.1 TABEL users
 -- Diperluas untuk Lockout Keamanan (SR-02)
