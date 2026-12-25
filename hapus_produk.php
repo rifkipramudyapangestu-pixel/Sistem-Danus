@@ -210,7 +210,7 @@ require_once __DIR__ . '/includes/header.php';
                 <h3 id="deleteConfirmHeading" class="panel-card-title">Apakah Anda yakin ingin menghapus produk ini?</h3>
                 <p class="page-subtitle">Produk yang sudah dihapus tidak dapat dikembalikan.</p>
 
-                <div class="product-cell" style="margin-top: 16px;">
+                <div class="product-cell confirm-product-preview">
                     <img
                         src="<?php echo danusEscape($product['foto_path']); ?>"
                         alt="<?php echo danusEscape('Foto ' . $product['nama_produk']); ?>"

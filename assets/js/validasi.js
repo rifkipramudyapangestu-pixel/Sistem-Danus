@@ -8,6 +8,7 @@
     document.addEventListener('DOMContentLoaded', function () {
         initPasswordToggles();
         initFormValidation();
+        initProductFormValidation();
     });
 
     /**
@@ -172,6 +173,176 @@
                 fields.forEach(function (field) {
                     if (field.type !== 'hidden') {
                         validateField(field, form);
+                    }
+                });
+
+                form.classList.add('was-validated');
+
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+
+                    var firstInvalid = form.querySelector(':invalid');
+                    if (firstInvalid && typeof firstInvalid.focus === 'function') {
+                        firstInvalid.focus();
+                    }
+                }
+            });
+        });
+    }
+    /**
+     * Setel pesan galat untuk grup input (misalnya radio button status_ketersediaan).
+     */
+    function setGroupError(form, fieldName, firstInput, message) {
+        if (firstInput) {
+            firstInput.setCustomValidity(message);
+        }
+
+        var errorSlot = form.querySelector('[data-error-for="' + fieldName + '"]');
+        if (errorSlot) {
+            errorSlot.textContent = message;
+            errorSlot.hidden = (message === '');
+        }
+    }
+
+    /**
+     * Validasi satu field pada form tambah/ubah produk ([data-product-form]).
+     */
+    function validateProductField(input, form) {
+        var name = input.name;
+        var rawValue = input.value;
+        var trimmed = typeof rawValue === 'string' ? rawValue.trim() : '';
+
+        if (name === 'nama_produk') {
+            if (trimmed.length === 0) {
+                setFieldError(input, 'Nama produk wajib diisi.');
+            } else if (trimmed.length < 2 || trimmed.length > 120) {
+                setFieldError(input, 'Nama produk harus antara 2 sampai 120 karakter.');
+            } else {
+                setFieldError(input, '');
+            }
+            return;
+        }
+
+        if (name === 'kategori') {
+            var allowedCategories = ['Makanan Berat', 'Camilan', 'Minuman', 'Merchandise'];
+            if (allowedCategories.indexOf(trimmed) === -1) {
+                setFieldError(input, 'Pilih kategori produk yang valid.');
+            } else {
+                setFieldError(input, '');
+            }
+            return;
+        }
+
+        if (name === 'harga') {
+            if (trimmed.length === 0) {
+                setFieldError(input, 'Harga produk wajib diisi.');
+            } else if (!/^\d+$/.test(trimmed) || parseInt(trimmed, 10) <= 0) {
+                setFieldError(input, 'Harga harus berupa bilangan bulat lebih dari 0.');
+            } else if (parseInt(trimmed, 10) > 100000000) {
+                setFieldError(input, 'Harga melebihi batas maksimum yang diizinkan.');
+            } else {
+                setFieldError(input, '');
+            }
+            return;
+        }
+
+        if (name === 'lokasi_gedung') {
+            if (trimmed.length === 0) {
+                setFieldError(input, 'Lokasi gedung wajib diisi.');
+            } else if (trimmed.length > 80) {
+                setFieldError(input, 'Lokasi gedung maksimal 80 karakter.');
+            } else {
+                setFieldError(input, '');
+            }
+            return;
+        }
+
+        if (name === 'status_ketersediaan') {
+            var radios = form.querySelectorAll('input[name="status_ketersediaan"]');
+            var selected = form.querySelector('input[name="status_ketersediaan"]:checked');
+            var firstRadio = radios.length > 0 ? radios[0] : input;
+            var isValidStatus = selected && (selected.value === 'Ready' || selected.value === 'PO');
+
+            setGroupError(
+                form,
+                'status_ketersediaan',
+                firstRadio,
+                isValidStatus ? '' : 'Status ketersediaan hanya boleh Ready atau PO.'
+            );
+            return;
+        }
+
+        if (name === 'foto') {
+            var files = input.files;
+            var isRequired = input.hasAttribute('required');
+            var maxBytes = 2 * 1024 * 1024;
+            var allowedExts = ['jpg', 'jpeg', 'png'];
+            var allowedMimes = ['image/jpeg', 'image/png'];
+
+            if (!files || files.length === 0) {
+                if (isRequired) {
+                    setFieldError(input, 'Foto produk wajib diunggah (JPG, JPEG, atau PNG maksimal 2 MB).');
+                } else {
+                    setFieldError(input, '');
+                }
+                return;
+            }
+
+            var file = files[0];
+            var dotIdx = file.name.lastIndexOf('.');
+            var ext = dotIdx !== -1 ? file.name.slice(dotIdx + 1).toLowerCase() : '';
+
+            if (allowedExts.indexOf(ext) === -1 || (file.type && allowedMimes.indexOf(file.type) === -1)) {
+                setFieldError(input, 'Format foto hanya mendukung JPG, JPEG, atau PNG.');
+            } else if (file.size <= 0 || file.size > maxBytes) {
+                setFieldError(input, 'Ukuran foto produk maksimal 2 MB.');
+            } else {
+                setFieldError(input, '');
+            }
+            return;
+        }
+
+        if (name === 'deskripsi') {
+            if (trimmed.length > 2000) {
+                setFieldError(input, 'Deskripsi produk maksimal 2000 karakter.');
+            } else {
+                setFieldError(input, '');
+            }
+        }
+    }
+
+    /**
+     * Pasang Constraint Validation API & validasi real-time ke form produk [data-product-form].
+     */
+    function initProductFormValidation() {
+        var forms = document.querySelectorAll('[data-product-form]');
+
+        forms.forEach(function (form) {
+            form.noValidate = true;
+
+            var fields = form.querySelectorAll('input, select, textarea');
+            fields.forEach(function (field) {
+                if (field.type === 'hidden') {
+                    return;
+                }
+
+                var eventName = (field.tagName === 'SELECT' || field.type === 'file' || field.type === 'radio')
+                    ? 'change'
+                    : 'input';
+
+                field.addEventListener(eventName, function () {
+                    validateProductField(field, form);
+                });
+
+                field.addEventListener('blur', function () {
+                    validateProductField(field, form);
+                });
+            });
+
+            form.addEventListener('submit', function (event) {
+                fields.forEach(function (field) {
+                    if (field.type !== 'hidden') {
+                        validateProductField(field, form);
                     }
                 });
 

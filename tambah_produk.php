@@ -129,10 +129,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$csrfToken   = generate_csrf_token();
-$pageTitle   = 'Tambah Produk — DanusHub';
-$activeMenu  = 'tambah_produk';
-$headerTitle = 'Tambah Produk Baru';
+$csrfToken    = generate_csrf_token();
+$pageTitle    = 'Tambah Produk — DanusHub';
+$activeMenu   = 'tambah_produk';
+$headerTitle  = 'Tambah Produk Baru';
+$extraScripts = ['assets/js/validasi.js'];
 
 require_once __DIR__ . '/includes/header.php';
 ?>

@@ -196,10 +196,11 @@ if ($accessDenied) {
     http_response_code(403);
 }
 
-$csrfToken   = generate_csrf_token();
-$pageTitle   = 'Ubah Produk — DanusHub';
-$activeMenu  = 'katalog';
-$headerTitle = 'Ubah Produk Danus';
+$csrfToken    = generate_csrf_token();
+$pageTitle    = 'Ubah Produk — DanusHub';
+$activeMenu   = 'katalog';
+$headerTitle  = 'Ubah Produk Danus';
+$extraScripts = ['assets/js/validasi.js'];
 
 require_once __DIR__ . '/includes/header.php';
 ?>
