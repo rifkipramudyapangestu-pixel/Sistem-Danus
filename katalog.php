@@ -70,7 +70,7 @@ try {
 
 $hasActiveFilter = ($searchQuery !== '' || $filterKategori !== '' || $filterStatus !== '');
 
-$pageTitle   = 'Katalog Produk — DanusHub';
+$pageTitle   = 'Katalog Produk — DanusGo';
 $activeMenu  = 'katalog';
 $headerTitle = 'Katalog Produk Danus';
 

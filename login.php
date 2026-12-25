@@ -1,6 +1,6 @@
 <?php
 // login.php
-// Modul Autentikasi Penjual & Brute-Force Lockout DanusHub (F-WEB-02: SR-01, SR-02, AC-02)
+// Modul Autentikasi Penjual & Brute-Force Lockout DanusGo (F-WEB-02: SR-01, SR-02, AC-02)
 
 declare(strict_types=1);
 
@@ -109,11 +109,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $pdo,
                         (int) $user['id'],
                         (string) $user['role'],
-                        'LOGIN_LOCKED',
+                        'LOGIN_FAILED',
                         'users',
                         (int) $user['id'],
                         null,
-                        ['email' => $emailValue, 'remaining_seconds' => $remainingSeconds],
+                        [
+                            'email'             => $emailValue,
+                            'reason'            => 'account_locked',
+                            'remaining_seconds' => $remainingSeconds,
+                        ],
                         'DENIED'
                     );
                 } elseif (!password_verify($password, (string) $user['password_hash'])) {
@@ -237,7 +241,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $csrfToken      = generate_csrf_token();
-$pageTitle      = 'Masuk Penjual — DanusHub';
+$pageTitle      = 'Masuk Penjual — DanusGo';
 $isAuthPage     = true;
 $authLayoutMode = 'split';
 $extraScripts   = ['assets/js/validasi.js'];
@@ -277,7 +281,7 @@ require_once __DIR__ . '/includes/header.php';
                         name="email"
                         class="form-input"
                         value="<?php echo danusEscape($emailValue); ?>"
-                        placeholder="nama@danushub.ac.id"
+                        placeholder="nama@danusgo.ac.id"
                         maxlength="100"
                         required
                         autocomplete="email"

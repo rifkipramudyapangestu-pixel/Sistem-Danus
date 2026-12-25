@@ -91,7 +91,7 @@ if (!$accessDenied && $product && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $stmtLockRow = $pdo->prepare(
                 'SELECT id, seller_id, nama_produk, kategori, harga, lokasi_gedung,
-                        foto_path, status_ketersediaan
+                        foto_path, status_ketersediaan, deskripsi
                  FROM products
                  WHERE id = :id AND seller_id = :seller_id
                  LIMIT 1
@@ -142,7 +142,8 @@ if (!$accessDenied && $product && $_SERVER['REQUEST_METHOD'] === 'POST') {
                         $productId,
                         $oldSnapshot,
                         null,
-                        'ALLOWED'
+                        'ALLOWED',
+                        true
                     );
 
                     $pdo->commit();
@@ -176,7 +177,7 @@ if ($accessDenied) {
 }
 
 $csrfToken   = generate_csrf_token();
-$pageTitle   = 'Hapus Produk — DanusHub';
+$pageTitle   = 'Hapus Produk — DanusGo';
 $activeMenu  = 'katalog';
 $headerTitle = 'Konfirmasi Hapus Produk';
 

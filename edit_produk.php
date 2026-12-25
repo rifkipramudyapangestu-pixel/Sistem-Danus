@@ -80,113 +80,115 @@ $formData    = [
 ];
 
 if (!$accessDenied && $product && $_SERVER['REQUEST_METHOD'] === 'POST') {
-    $csrfToken = $_POST['csrf_token'] ?? null;
-
-    if (!verify_csrf_token(is_string($csrfToken) ? $csrfToken : null)) {
-        $errors[] = 'Permintaan tidak valid atau token keamanan kedaluwarsa. Silakan muat ulang halaman.';
-        catatLogAktivitas(
-            $pdo,
-            $sellerId,
-            'penjual',
-            'ACCESS_DENIED',
-            'products',
-            $productId,
-            null,
-            ['page' => 'edit_produk.php', 'reason' => 'invalid_csrf'],
-            'DENIED'
-        );
+    if (is_post_size_exceeded()) {
+        $fieldErrors['foto'] = 'Ukuran foto produk maksimal 2 MB.';
+        $errors[]            = $fieldErrors['foto'];
     } else {
-        $validation  = validate_product_input($_POST);
-        $cleanData   = $validation['data'];
-        $fieldErrors = $validation['fieldErrors'];
+        $csrfToken = $_POST['csrf_token'] ?? null;
 
-        $formData = [
-            'nama_produk'         => (string) $cleanData['nama_produk'],
-            'kategori'            => (string) $cleanData['kategori'],
-            'harga'               => (string) ($_POST['harga'] ?? ''),
-            'lokasi_gedung'       => (string) $cleanData['lokasi_gedung'],
-            'status_ketersediaan' => (string) ($cleanData['status_ketersediaan'] !== '' ? $cleanData['status_ketersediaan'] : 'Ready'),
-            'deskripsi'           => (string) ($cleanData['deskripsi'] ?? ''),
-        ];
-
-        $uploadResult = process_product_photo_upload($_FILES['foto'] ?? null, false);
-        if (!$uploadResult['ok']) {
-            $fieldErrors['foto'] = (string) $uploadResult['error'];
-        }
-
-        $errors = array_values($fieldErrors);
-
-        if (!empty($errors)) {
-            if ($uploadResult['uploaded'] && is_string($uploadResult['path'])) {
-                delete_product_photo($uploadResult['path']);
-            }
+        if (!verify_csrf_token(is_string($csrfToken) ? $csrfToken : null)) {
+            $errors[] = 'Permintaan tidak valid atau token keamanan kedaluwarsa. Silakan muat ulang halaman.';
+            catatLogAktivitas(
+                $pdo,
+                $sellerId,
+                'penjual',
+                'ACCESS_DENIED',
+                'products',
+                $productId,
+                null,
+                ['page' => 'edit_produk.php', 'reason' => 'invalid_csrf'],
+                'DENIED'
+            );
         } else {
-            $oldFotoPath = (string) $product['foto_path'];
-            $newFotoPath = ($uploadResult['uploaded'] && is_string($uploadResult['path']))
-                ? $uploadResult['path']
-                : $oldFotoPath;
+            $validation  = validate_product_input($_POST);
+            $cleanData   = $validation['data'];
+            $fieldErrors = $validation['fieldErrors'];
 
-            $oldSnapshot = build_product_audit_snapshot($product);
+            $formData = [
+                'nama_produk'         => (string) $cleanData['nama_produk'],
+                'kategori'            => (string) $cleanData['kategori'],
+                'harga'               => (string) ($_POST['harga'] ?? ''),
+                'lokasi_gedung'       => (string) $cleanData['lokasi_gedung'],
+                'status_ketersediaan' => (string) ($cleanData['status_ketersediaan'] !== '' ? $cleanData['status_ketersediaan'] : 'Ready'),
+                'deskripsi'           => (string) ($cleanData['deskripsi'] ?? ''),
+            ];
 
-            try {
-                $stmtUpdate = $pdo->prepare(
-                    'UPDATE products
-                     SET nama_produk         = :nama_produk,
-                         kategori            = :kategori,
-                         harga               = :harga,
-                         lokasi_gedung       = :lokasi_gedung,
-                         foto_path           = :foto_path,
-                         status_ketersediaan = :status_ketersediaan,
-                         deskripsi           = :deskripsi
-                     WHERE id = :id AND seller_id = :seller_id'
-                );
-                $stmtUpdate->execute([
-                    ':nama_produk'         => $cleanData['nama_produk'],
-                    ':kategori'            => $cleanData['kategori'],
-                    ':harga'               => (int) $cleanData['harga'],
-                    ':lokasi_gedung'       => $cleanData['lokasi_gedung'],
-                    ':foto_path'           => $newFotoPath,
-                    ':status_ketersediaan' => $cleanData['status_ketersediaan'],
-                    ':deskripsi'           => $cleanData['deskripsi'],
-                    ':id'                  => $productId,
-                    ':seller_id'           => $sellerId,
-                ]);
+            $uploadResult = process_product_photo_upload($_FILES['foto'] ?? null, false, !empty($fieldErrors));
+            if (!$uploadResult['ok']) {
+                $fieldErrors['foto'] = (string) $uploadResult['error'];
+            }
 
-                if ($uploadResult['uploaded'] && $newFotoPath !== $oldFotoPath) {
-                    delete_product_photo($oldFotoPath);
+            $errors = array_values($fieldErrors);
+
+            if (empty($errors)) {
+                $oldFotoPath = (string) $product['foto_path'];
+                $newFotoPath = ($uploadResult['uploaded'] && is_string($uploadResult['path']))
+                    ? $uploadResult['path']
+                    : $oldFotoPath;
+
+                $oldSnapshot = build_product_audit_snapshot($product);
+
+                try {
+                    $stmtUpdate = $pdo->prepare(
+                        'UPDATE products
+                         SET nama_produk         = :nama_produk,
+                             kategori            = :kategori,
+                             harga               = :harga,
+                             lokasi_gedung       = :lokasi_gedung,
+                             foto_path           = :foto_path,
+                             status_ketersediaan = :status_ketersediaan,
+                             deskripsi           = :deskripsi
+                         WHERE id = :id AND seller_id = :seller_id'
+                    );
+                    $stmtUpdate->execute([
+                        ':nama_produk'         => $cleanData['nama_produk'],
+                        ':kategori'            => $cleanData['kategori'],
+                        ':harga'               => (int) $cleanData['harga'],
+                        ':lokasi_gedung'       => $cleanData['lokasi_gedung'],
+                        ':foto_path'           => $newFotoPath,
+                        ':status_ketersediaan' => $cleanData['status_ketersediaan'],
+                        ':deskripsi'           => $cleanData['deskripsi'],
+                        ':id'                  => $productId,
+                        ':seller_id'           => $sellerId,
+                    ]);
+
+                    if ($uploadResult['uploaded'] && $newFotoPath !== $oldFotoPath) {
+                        delete_product_photo($oldFotoPath);
+                    }
+
+                    $newSnapshot = build_product_audit_snapshot([
+                        'nama_produk'         => $cleanData['nama_produk'],
+                        'kategori'            => $cleanData['kategori'],
+                        'harga'               => (int) $cleanData['harga'],
+                        'lokasi_gedung'       => $cleanData['lokasi_gedung'],
+                        'status_ketersediaan' => $cleanData['status_ketersediaan'],
+                        'foto_path'           => $newFotoPath,
+                        'deskripsi'           => $cleanData['deskripsi'],
+                    ]);
+
+                    catatLogAktivitas(
+                        $pdo,
+                        $sellerId,
+                        'penjual',
+                        'UPDATE_PRODUCT',
+                        'products',
+                        $productId,
+                        $oldSnapshot,
+                        $newSnapshot,
+                        'ALLOWED'
+                    );
+
+                    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+                    set_flash_message('success', 'Perubahan produk "' . $cleanData['nama_produk'] . '" berhasil disimpan.');
+                    header('Location: katalog.php');
+                    exit;
+                } catch (PDOException $e) {
+                    if ($uploadResult['uploaded'] && is_string($uploadResult['path'])) {
+                        delete_product_photo($uploadResult['path']);
+                    }
+                    error_log('Update product failed: ' . $e->getMessage());
+                    $errors[] = 'Terjadi kesalahan saat memperbarui produk. Silakan coba lagi.';
                 }
-
-                $newSnapshot = build_product_audit_snapshot([
-                    'nama_produk'         => $cleanData['nama_produk'],
-                    'kategori'            => $cleanData['kategori'],
-                    'harga'               => (int) $cleanData['harga'],
-                    'lokasi_gedung'       => $cleanData['lokasi_gedung'],
-                    'status_ketersediaan' => $cleanData['status_ketersediaan'],
-                    'foto_path'           => $newFotoPath,
-                ]);
-
-                catatLogAktivitas(
-                    $pdo,
-                    $sellerId,
-                    'penjual',
-                    'UPDATE_PRODUCT',
-                    'products',
-                    $productId,
-                    $oldSnapshot,
-                    $newSnapshot,
-                    'ALLOWED'
-                );
-
-                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-                set_flash_message('success', 'Perubahan produk "' . $cleanData['nama_produk'] . '" berhasil disimpan.');
-                header('Location: katalog.php');
-                exit;
-            } catch (PDOException $e) {
-                if ($uploadResult['uploaded'] && is_string($uploadResult['path'])) {
-                    delete_product_photo($uploadResult['path']);
-                }
-                error_log('Update product failed: ' . $e->getMessage());
-                $errors[] = 'Terjadi kesalahan saat memperbarui produk. Silakan coba lagi.';
             }
         }
     }
@@ -197,7 +199,7 @@ if ($accessDenied) {
 }
 
 $csrfToken    = generate_csrf_token();
-$pageTitle    = 'Ubah Produk — DanusHub';
+$pageTitle    = 'Ubah Produk — DanusGo';
 $activeMenu   = 'katalog';
 $headerTitle  = 'Ubah Produk Danus';
 $extraScripts = ['assets/js/validasi.js'];
@@ -381,6 +383,7 @@ require_once __DIR__ . '/includes/header.php';
                         name="deskripsi"
                         class="form-textarea"
                         maxlength="2000"
+                        placeholder="Tambahkan keterangan varian rasa, isi per kemasan, atau jadwal pengantaran COD..."
                     ><?php echo danusEscape($formData['deskripsi']); ?></textarea>
                     <span class="field-error" data-error-for="deskripsi"<?php echo empty($fieldErrors['deskripsi']) ? ' hidden' : ''; ?>>
                         <?php echo danusEscape($fieldErrors['deskripsi'] ?? ''); ?>

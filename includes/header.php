@@ -1,6 +1,6 @@
 <?php
 // includes/header.php
-// Template semantik HTML5 bergaya Stitch untuk DanusHub (sesuai PRD v2.0)
+// Template semantik HTML5 bergaya Stitch untuk DanusGo (sesuai PRD v2.0)
 
 declare(strict_types=1);
 
@@ -37,7 +37,7 @@ if (!function_exists('danusInitials')) {
             ? mb_strtoupper($initials, 'UTF-8')
             : strtoupper($initials);
 
-        return $initials !== '' ? $initials : 'DH';
+        return $initials !== '' ? $initials : 'DG';
     }
 }
 
@@ -59,7 +59,7 @@ if (!function_exists('danusNavIcon')) {
     }
 }
 
-$pageTitle      = $pageTitle ?? 'DanusHub — Dashboard Penjual';
+$pageTitle      = $pageTitle ?? 'DanusGo — Dashboard Penjual';
 $isAuthPage     = isset($isAuthPage) && (bool) $isAuthPage;
 $authLayoutMode = $authLayoutMode ?? 'split';
 
@@ -148,12 +148,12 @@ $navItems = [
                         <path d="M16 10a4 4 0 0 1-8 0"></path>
                     </svg>
                 </div>
-                <strong class="auth-brand">DanusHub</strong>
+                <strong class="auth-brand">DanusGo</strong>
                 <p class="auth-subtitle">Portal Penjual Dana Usaha Kemahasiswaan</p>
             </header>
 <?php elseif ($isAuthPage): ?>
     <main id="main-content" class="auth-split" tabindex="-1">
-        <aside class="auth-brand-panel" aria-label="Informasi DanusHub">
+        <aside class="auth-brand-panel" aria-label="Informasi DanusGo">
             <div class="auth-brand-top">
                 <div class="auth-brand-lockup">
                     <div class="auth-brand-mark" aria-hidden="true">
@@ -164,7 +164,7 @@ $navItems = [
                         </svg>
                     </div>
                     <div>
-                        <div class="auth-brand-title">DanusHub</div>
+                        <div class="auth-brand-title">DanusGo</div>
                         <div class="auth-brand-portal">Portal Penjual Dana Usaha Kampus</div>
                     </div>
                 </div>
@@ -217,7 +217,7 @@ $navItems = [
 <?php else: ?>
     <div class="dashboard-shell">
         <aside class="sidebar" id="sidebarNav" aria-label="Navigasi Utama">
-            <a class="sidebar-brand" href="dashboard.php">
+            <a class="sidebar-brand" href="<?php echo is_file(dirname(__DIR__) . '/dashboard.php') ? 'dashboard.php' : 'index.php'; ?>">
                 <div class="brand-mark" aria-hidden="true">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -226,7 +226,7 @@ $navItems = [
                     </svg>
                 </div>
                 <div class="brand-text">
-                    <span class="brand-name">DanusHub</span>
+                    <span class="brand-name">DanusGo</span>
                     <span class="brand-sub">Portal Penjual</span>
                 </div>
             </a>

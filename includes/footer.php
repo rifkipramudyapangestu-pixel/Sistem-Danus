@@ -1,6 +1,6 @@
 <?php
 // includes/footer.php
-// Template semantik <footer> dan penutup dokumen HTML5 bergaya Stitch untuk DanusHub
+// Template semantik <footer> dan penutup dokumen HTML5 bergaya Stitch untuk DanusGo
 
 declare(strict_types=1);
 
@@ -17,14 +17,14 @@ if (!function_exists('danusEscape')) {
 ?>
 <?php if ($isAuthPage && $authLayoutMode === 'centered'): ?>
             <footer class="auth-footer">
-                <p>&copy; <?php echo date('Y'); ?> DanusHub &mdash; Kelompok 4 D4 TRPL Politeknik Negeri Cilacap</p>
+                <p>&copy; <?php echo date('Y'); ?> DanusGo &mdash; Kelompok 4 D4 TRPL Politeknik Negeri Cilacap</p>
             </footer>
         </main>
     </div>
 <?php elseif ($isAuthPage): ?>
             </div>
             <footer class="auth-footer-bar">
-                <p>&copy; <?php echo date('Y'); ?> DanusHub &mdash; Kelompok 4 D4 TRPL Politeknik Negeri Cilacap</p>
+                <p>&copy; <?php echo date('Y'); ?> DanusGo &mdash; Kelompok 4 D4 TRPL Politeknik Negeri Cilacap</p>
             </footer>
         </section>
     </main>
@@ -32,7 +32,7 @@ if (!function_exists('danusEscape')) {
             </main>
 
             <footer class="site-footer">
-                <p>&copy; <?php echo date('Y'); ?> DanusHub &mdash; Platform Digital Sentralisasi Pemasaran Danus Kemahasiswaan</p>
+                <p>&copy; <?php echo date('Y'); ?> DanusGo &mdash; Platform Digital Sentralisasi Pemasaran Danus Kemahasiswaan</p>
                 <p class="footer-meta">Kelompok 4 &bull; D4 TRPL Politeknik Negeri Cilacap</p>
             </footer>
         </div>

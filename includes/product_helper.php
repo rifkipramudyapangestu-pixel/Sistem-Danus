@@ -112,11 +112,23 @@ function validate_product_input(array $post): array
 }
 
 /**
+ * Deteksi apakah payload POST melebihi batas post_max_size PHP sehingga $_POST dan $_FILES dikosongkan.
+ */
+function is_post_size_exceeded(): bool
+{
+    return (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST')
+        && empty($_POST)
+        && empty($_FILES)
+        && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0;
+}
+
+/**
  * Validasi file foto produk (jpg/jpeg/png, MIME valid, <= 2 MB) dan simpan dengan nama acak aman.
+ * Jika $dryRun = true, hanya melakukan validasi tanpa memindahkan file ke disk.
  *
  * @return array{ok: bool, path: ?string, error: ?string, uploaded: bool}
  */
-function process_product_photo_upload(?array $file, bool $isRequired): array
+function process_product_photo_upload(?array $file, bool $isRequired, bool $dryRun = false): array
 {
     if ($file === null || !isset($file['error']) || (int) $file['error'] === UPLOAD_ERR_NO_FILE) {
         if ($isRequired) {
@@ -192,8 +204,9 @@ function process_product_photo_upload(?array $file, bool $isRequired): array
         'image/png'  => 'png',
     ];
 
+    $hasFinfo     = function_exists('finfo_open');
     $detectedMime = null;
-    if (function_exists('finfo_open')) {
+    if ($hasFinfo) {
         $finfo = finfo_open(FILEINFO_MIME_TYPE);
         if ($finfo !== false) {
             $mime = finfo_file($finfo, $tmpPath);
@@ -207,13 +220,7 @@ function process_product_photo_upload(?array $file, bool $isRequired): array
     $imageInfo = @getimagesize($tmpPath);
     $imageMime = is_array($imageInfo) && isset($imageInfo['mime']) ? (string) $imageInfo['mime'] : null;
 
-    if (
-        $detectedMime === null
-        || !isset($allowedMimeMap[$detectedMime])
-        || $imageMime === null
-        || !isset($allowedMimeMap[$imageMime])
-        || $detectedMime !== $imageMime
-    ) {
+    if ($imageMime === null || !isset($allowedMimeMap[$imageMime])) {
         return [
             'ok'       => false,
             'path'     => null,
@@ -222,10 +229,44 @@ function process_product_photo_upload(?array $file, bool $isRequired): array
         ];
     }
 
+    if ($hasFinfo) {
+        if ($detectedMime === null || !isset($allowedMimeMap[$detectedMime]) || $detectedMime !== $imageMime) {
+            return [
+                'ok'       => false,
+                'path'     => null,
+                'error'    => 'Isi file bukan gambar JPG/PNG yang valid.',
+                'uploaded' => false,
+            ];
+        }
+    } elseif (function_exists('exif_imagetype')) {
+        $exifType = @exif_imagetype($tmpPath);
+        $validExif = ($imageMime === 'image/jpeg' && $exifType === IMAGETYPE_JPEG)
+            || ($imageMime === 'image/png' && $exifType === IMAGETYPE_PNG);
+        if (!$validExif) {
+            return [
+                'ok'       => false,
+                'path'     => null,
+                'error'    => 'Isi file bukan gambar JPG/PNG yang valid.',
+                'uploaded' => false,
+            ];
+        }
+    }
+
+    $verifiedMime = $detectedMime ?? $imageMime;
+
+    if ($dryRun) {
+        return [
+            'ok'       => true,
+            'path'     => null,
+            'error'    => null,
+            'uploaded' => false,
+        ];
+    }
+
     // Pastikan ekstensi file sesuai MIME sebenarnya
-    $safeExt = ($allowedMimeMap[$detectedMime] === 'jpg' && $ext === 'jpeg')
+    $safeExt = ($allowedMimeMap[$verifiedMime] === 'jpg' && $ext === 'jpeg')
         ? 'jpeg'
-        : $allowedMimeMap[$detectedMime];
+        : $allowedMimeMap[$verifiedMime];
 
     $uploadDirAbs = dirname(__DIR__) . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, DANUS_UPLOAD_DIR_REL);
     if (!is_dir($uploadDirAbs) && !mkdir($uploadDirAbs, 0755, true) && !is_dir($uploadDirAbs)) {
@@ -289,6 +330,10 @@ function delete_product_photo(?string $relativePath): void
  */
 function build_product_audit_snapshot(array $product): array
 {
+    $deskripsi = isset($product['deskripsi']) && $product['deskripsi'] !== null
+        ? trim((string) $product['deskripsi'])
+        : '';
+
     return [
         'nama_produk'         => (string) ($product['nama_produk'] ?? ''),
         'kategori'            => (string) ($product['kategori'] ?? ''),
@@ -296,6 +341,7 @@ function build_product_audit_snapshot(array $product): array
         'lokasi_gedung'       => (string) ($product['lokasi_gedung'] ?? ''),
         'status_ketersediaan' => (string) ($product['status_ketersediaan'] ?? ''),
         'foto_path'           => (string) ($product['foto_path'] ?? ''),
+        'deskripsi'           => $deskripsi !== '' ? danus_truncate($deskripsi, 255) : null,
     ];
 }
 

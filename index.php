@@ -14,7 +14,7 @@ if (is_file(__DIR__ . '/dashboard.php')) {
     exit;
 }
 
-$pageTitle   = 'Beranda Penjual — DanusHub';
+$pageTitle   = 'Beranda Penjual — DanusGo';
 $activeMenu  = 'dashboard';
 $headerTitle = 'Ringkasan Penjualan Danus';
 
@@ -29,7 +29,10 @@ require_once __DIR__ . '/includes/header.php';
                 (<?php echo danusEscape($_SESSION['nama_organisasi'] ?? 'ORMAWA / UKM'); ?>).
             </p>
         </div>
-        <a href="logout.php" class="btn btn--secondary btn--sm">Keluar</a>
+        <div class="action-group">
+            <a href="katalog.php" class="btn btn--primary btn--sm">Kelola Katalog Produk</a>
+            <a href="logout.php" class="btn btn--secondary btn--sm">Keluar</a>
+        </div>
     </div>
     <div class="panel-card-body">
         <div class="alert alert--info" role="status">

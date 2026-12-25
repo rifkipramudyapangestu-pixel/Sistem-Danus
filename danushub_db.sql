@@ -1,6 +1,6 @@
 -- ============================================================
 -- DATABASE: danushub_db
--- Deskripsi: Skema basis data relasional untuk platform DanusHub
+-- Deskripsi: Skema basis data relasional untuk platform DanusGo
 -- ============================================================
 
 CREATE DATABASE IF NOT EXISTS danushub_db
@@ -13,7 +13,7 @@ USE danushub_db;
 -- 8.1 TABEL users
 -- Diperluas untuk Lockout Keamanan (SR-02)
 -- ============================================================
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
   id                    INT UNSIGNED    NOT NULL AUTO_INCREMENT,
   nama_lengkap          VARCHAR(100)    NOT NULL,
   nama_organisasi       VARCHAR(100)    NULL,
@@ -31,7 +31,7 @@ CREATE TABLE users (
 -- ============================================================
 -- 8.2 TABEL products
 -- ============================================================
-CREATE TABLE products (
+CREATE TABLE IF NOT EXISTS products (
   id                    INT UNSIGNED    NOT NULL AUTO_INCREMENT,
   seller_id             INT UNSIGNED    NOT NULL,
   nama_produk           VARCHAR(120)    NOT NULL,
@@ -54,7 +54,7 @@ CREATE TABLE products (
 -- ============================================================
 -- 8.3 TABEL orders
 -- ============================================================
-CREATE TABLE orders (
+CREATE TABLE IF NOT EXISTS orders (
   id              INT UNSIGNED    NOT NULL AUTO_INCREMENT,
   kode_pesanan    VARCHAR(30)     NOT NULL,
   buyer_id        INT UNSIGNED    NOT NULL,
@@ -82,7 +82,7 @@ CREATE TABLE orders (
 -- ============================================================
 -- 8.3 TABEL order_items
 -- ============================================================
-CREATE TABLE order_items (
+CREATE TABLE IF NOT EXISTS order_items (
   id            INT UNSIGNED    NOT NULL AUTO_INCREMENT,
   order_id      INT UNSIGNED    NOT NULL,
   product_id    INT UNSIGNED    NOT NULL,
@@ -106,7 +106,7 @@ CREATE TABLE order_items (
 -- 8.4 TABEL activity_logs
 -- Mendukung Accountability (SR-06)
 -- ============================================================
-CREATE TABLE activity_logs (
+CREATE TABLE IF NOT EXISTS activity_logs (
   id             BIGINT UNSIGNED  NOT NULL AUTO_INCREMENT,
   user_id        INT UNSIGNED     NULL,
   user_role      VARCHAR(20)      NOT NULL,
@@ -126,3 +126,39 @@ CREATE TABLE activity_logs (
     ON UPDATE CASCADE
     ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================================
+-- DATA SEED AKUN UJI (PRD Bab 10 & Roadmap Tahap 1)
+-- Kata sandi seluruh akun uji: Danus#2026 (bcrypt salted hash)
+-- Catatan:
+--   - uji_penjual1@danusgo.ac.id : Akun penjual uji utama (TC-04, TC-07, TC-08, TC-09)
+--   - uji_penjual2@danusgo.ac.id : Akun penjual uji tanpa produk untuk uji Empty State (TC-06) & IDOR (TC-09)
+--   - uji_pembeli1@danusgo.ac.id : Akun pembeli uji untuk uji penolakan role Web Dashboard (TC-03)
+-- ============================================================
+INSERT IGNORE INTO users
+  (nama_lengkap, nama_organisasi, email, password_hash, no_wa, role)
+VALUES
+  (
+    'Uji Penjual 1',
+    'HMTI Politeknik Negeri Cilacap',
+    'uji_penjual1@danusgo.ac.id',
+    '$2y$10$y2g8dQRe3HFalGzVVIkK0eokaUQPNGO7Bk98xpWmOC4BZAT3ofOqy',
+    '081234560001',
+    'penjual'
+  ),
+  (
+    'Uji Penjual 2',
+    'BEM Politeknik Negeri Cilacap',
+    'uji_penjual2@danusgo.ac.id',
+    '$2y$10$9sn1bCb6FAtrLdyqM1ljWutCS.F9EwZ2c7mT31v7kYc8Y0LbIm.Ky',
+    '081234560002',
+    'penjual'
+  ),
+  (
+    'Uji Pembeli 1',
+    NULL,
+    'uji_pembeli1@danusgo.ac.id',
+    '$2y$10$Wj1GthPW1loBirJ2gFFdL.gp71YINCzBpb0r1E4J/SeLFC3tRfmSW',
+    '081234560003',
+    'pembeli'
+  );

@@ -1,6 +1,6 @@
 <?php
 // register.php
-// Modul Registrasi Penjual DanusHub (F-WEB-01: SR-02, SR-07, AC-01, AC-08)
+// Modul Registrasi Penjual DanusGo (F-WEB-01: SR-02, SR-07, AC-01, AC-08)
 
 declare(strict_types=1);
 
@@ -167,7 +167,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $csrfToken      = generate_csrf_token();
-$pageTitle      = 'Daftar Penjual — DanusHub';
+$pageTitle      = 'Daftar Penjual — DanusGo';
 $isAuthPage     = true;
 $authLayoutMode = 'split';
 $extraScripts   = ['assets/js/validasi.js'];
@@ -253,7 +253,7 @@ require_once __DIR__ . '/includes/header.php';
                         name="email"
                         class="form-input"
                         value="<?php echo danusEscape($formData['email']); ?>"
-                        placeholder="nama@danushub.ac.id"
+                        placeholder="nama@danusgo.ac.id"
                         maxlength="100"
                         required
                         autocomplete="email"
@@ -309,7 +309,7 @@ require_once __DIR__ . '/includes/header.php';
                             <?php echo $eyeIconSvg; ?>
                         </button>
                     </div>
-                    <span class="form-hint">Minimal 8 karakter dengan kombinasi huruf dan angka.</span>
+                    <span class="form-hint">Minimal 8 karakter.</span>
                     <span class="field-error" data-error-for="password"<?php echo empty($fieldErrors['password']) ? ' hidden' : ''; ?>>
                         <?php echo danusEscape($fieldErrors['password'] ?? ''); ?>
                     </span>

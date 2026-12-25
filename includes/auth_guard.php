@@ -83,15 +83,61 @@ function destroy_user_session(): void
 }
 
 /**
- * Wajibkan pengguna terautentikasi ber-role 'penjual' dengan idle timeout 30 menit.
+ * Kirim header anti-cache agar halaman terproteksi tidak tampil dari cache tombol Back pasca-logout (TC-05, SR-01).
  */
-function require_seller_auth(): void
+function send_no_cache_headers(): void
 {
-    if (!isset($_SESSION['user_id']) || (($_SESSION['role'] ?? '') !== 'penjual')) {
+    if (!headers_sent()) {
+        header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+        header('Pragma: no-cache');
+        header('Expires: 0');
+    }
+}
+
+/**
+ * Wajibkan pengguna terautentikasi ber-role 'penjual' dengan idle timeout 30 menit (AR-01, AR-02).
+ */
+function require_seller_auth(?PDO $pdo = null): void
+{
+    send_no_cache_headers();
+
+    // AR-01: Belum login -> arahkan ke halaman login
+    if (!isset($_SESSION['user_id'])) {
         header('Location: login.php');
         exit;
     }
 
+    // AR-02: Sudah login tetapi bukan peran 'penjual' -> HTTP 403 + catat ACCESS_DENIED
+    $currentRole = (string) ($_SESSION['role'] ?? 'guest');
+    if ($currentRole !== 'penjual') {
+        $db = $pdo ?? ($GLOBALS['pdo'] ?? null);
+        if ($db instanceof PDO) {
+            if (!function_exists('catatLogAktivitas') && is_file(__DIR__ . '/audit_logger.php')) {
+                require_once __DIR__ . '/audit_logger.php';
+            }
+            if (function_exists('catatLogAktivitas')) {
+                catatLogAktivitas(
+                    $db,
+                    (int) $_SESSION['user_id'],
+                    $currentRole,
+                    'ACCESS_DENIED',
+                    'users',
+                    (int) $_SESSION['user_id'],
+                    null,
+                    [
+                        'page'   => basename((string) ($_SERVER['SCRIPT_NAME'] ?? 'unknown')),
+                        'reason' => 'role_not_penjual',
+                    ],
+                    'DENIED'
+                );
+            }
+        }
+
+        http_response_code(403);
+        exit('<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>403 Akses Ditolak — DanusGo</title></head><body style="font-family:sans-serif;padding:2rem;"><h1>403 — Akses Ditolak</h1><p>Akses tidak diizinkan untuk peran Anda.</p><p><a href="login.php">Kembali ke Halaman Masuk</a></p></body></html>');
+    }
+
+    // SR-02 / AR-01: Idle session timeout 30 menit
     $lastActivity = $_SESSION['last_activity'] ?? null;
     if ($lastActivity === null || (time() - (int) $lastActivity) > DANUS_SESSION_IDLE_TIMEOUT) {
         destroy_user_session();

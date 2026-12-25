@@ -18,6 +18,7 @@ declare(strict_types=1);
  * @param array|null  $oldValue      snapshot lama (akan di-JSON-kan)
  * @param array|null  $newValue      snapshot baru (akan di-JSON-kan)
  * @param string      $resultStatus  'ALLOWED'|'DENIED'
+ * @param bool        $throwOnError  true jika dipanggil di dalam transaksi PDO atomik
  */
 function catatLogAktivitas(
     PDO $pdo,
@@ -28,7 +29,8 @@ function catatLogAktivitas(
     ?int $targetId = null,
     ?array $oldValue = null,
     ?array $newValue = null,
-    string $resultStatus = 'ALLOWED'
+    string $resultStatus = 'ALLOWED',
+    bool $throwOnError = false
 ): void {
     // Sanitasi: pastikan tidak ada field password yang bocor
     $oldValue = _sanitizeLogPayload($oldValue);
@@ -55,22 +57,33 @@ function catatLogAktivitas(
             ':result_status'=> $resultStatus,
         ]);
     } catch (PDOException $e) {
-        // Audit log gagal TIDAK boleh menggagalkan operasi utama,
-        // tapi WAJIB dicatat di error_log server
+        // Audit log gagal WAJIB dicatat di error_log server;
+        // jika di dalam transaksi atomik ($throwOnError = true), lempar ulang agar transaksi rollBack()
         error_log('Audit log failed: ' . $e->getMessage());
+        if ($throwOnError) {
+            throw $e;
+        }
     }
 }
 
 /**
- * Hapus field sensitif dari payload sebelum disimpan (SR-06: tanpa password).
+ * Hapus field sensitif secara rekursif dari payload sebelum disimpan (SR-06: tanpa password).
  */
 function _sanitizeLogPayload(?array $payload): ?array
 {
-    if ($payload === null) return null;
+    if ($payload === null) {
+        return null;
+    }
 
     $forbidden = ['password', 'password_hash', 'confirm_password', 'csrf_token'];
-    foreach ($forbidden as $key) {
-        unset($payload[$key]);
+    foreach ($payload as $key => $value) {
+        if (is_string($key) && in_array(strtolower($key), $forbidden, true)) {
+            unset($payload[$key]);
+            continue;
+        }
+        if (is_array($value)) {
+            $payload[$key] = _sanitizeLogPayload($value);
+        }
     }
     return $payload;
 }
