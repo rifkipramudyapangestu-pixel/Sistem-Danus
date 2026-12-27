@@ -1,14 +1,14 @@
 # Product Requirements Document (PRD)
 
-## Platform Digital Sentralisasi Pemasaran Dana Usaha (Danus) Kemahasiswaan — Modul Web Dashboard Penjual
+## Platform Digital Sentralisasi Pemasaran Dana Usaha (Danus) Kemahasiswaan — Modul Web Dashboard Penjual, Integrasi Mobile App Pembeli, & SOP Pengujian Tahap 6
 
 ## 1. Informasi Dokumen & Konteks Proyek
 
 | Komponen                           | Keterangan                                                                                                                                                                                                                                                                                                                                                                             |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Nama Produk**              | **DanusGo** — Platform Digital Sentralisasi Pemasaran Dana Usaha (Danus) Kemahasiswaan                                                                                                                                                                                                                                                                                                               |
-| **Fokus Modul PRD**          | **Web Dashboard Penjual** (`WBS 1.2` sebagai MVP Utama, terintegrasi dengan `WBS 1.1`, `WBS 1.4`, `WBS 2`, dan lapisan *Security by Design*)                                                                                                                                                                                                                           |
-| **Versi Dokumen**            | `v2.1` (Sinkronisasi Implementasi Tahap 1–5, Rebrand **DanusGo**, Redesign UI Cococart + DM Sans, & Pembaruan `AC-06`)                                                                                                                                                                                                                                                                                                                       |
+| **Nama Produk**              | **DanusGo** — Platform Digital Sentralisasi Pemasaran Dana Usaha (Danus) Kemahasiswaan                                                                                                                                                                                                                                                                                          |
+| **Fokus Modul PRD**          | **Web Dashboard Penjual** (`WBS 1.2` sebagai MVP Utama, terintegrasi dengan `WBS 1.1`, `WBS 1.4`, `WBS 2`, dan lapisan *Security by Design*), diperluas dengan **Kontrak REST API & Roadmap Mobile App Pembeli** (`WBS 1.3`, `WBS 3.2`) serta **Panduan Eksekusi Pengujian Tahap 6, UAT, & SUS** (`WBS 4`, `WBS 5`)                                                    |
+| **Versi Dokumen**            | `v2.2` (Integrasi Kontrak REST API & Roadmap Mobile App Pembeli `Tahap M-1`–`M-6` serta SOP Langkah-Langkah Tahap 6 untuk Dea & Afdila; melanjutkan `v2.1` Rebrand **DanusGo** & Redesign UI Cococart + DM Sans)                                                                                                                                                            |
 | **Tanggal Penyusunan**       | 25 November 2026                                                                                                                                                                                                                                                                                                                                                                       |
 | **Tim Pengembang**           | Kelompok Empat (4) — D4 Teknologi Rekayasa Perangkat Lunak, Politeknik Negeri Cilacap                                                                                                                                                                                                                                                                                                 |
 | **Dosen Pengampu / Sponsor** | Joko Purwanto, S.T., M.Kom. (MPPL & Keamanan Informasi)                                                                                                                                                                                                                                                                                                                                |
@@ -41,7 +41,7 @@ Membangun aplikasi web yang **fungsional sekaligus aman (*Security by Design*)**
 | -- | ----------------------- | --------- | ------------------------------------------------------------------------------------------------------------------- |
 | 1  | Rifki Pramudya Pangestu | 250215028 | Project Manager & System Analyst (Arsitektur DB, Kontrak API, Kueri Agregasi, Desain Otorisasi & Audit)             |
 | 2  | Tatag Wildan Baihaqy    | 250215031 | UI/UX Designer & Frontend Web Developer (Semantic HTML5, CSS Grid/Flexbox, Antarmuka Web)                           |
-| 3  | Hazel Ransy Krishna     | 250215018 | Backend Developer (Autentikasi PHP PDO, *Lockout & Session Timeout*, Logika CRUD, Upload File, API JSON)          |
+| 3  | Hazel Ransy Krishna     | 250215018 | Backend Developer (Autentikasi PHP PDO, *Lockout & Session Timeout*, Logika CRUD, Upload File, API JSON) & Mobile App Developer (Android) |
 | 4  | Dea Ameliana Saputri    | 250215011 | Business Analyst & QA Tester (Uji Fungsional `AC-01`–`AC-08`, *Security Testing Positive/Negative/Boundary*) |
 | 5  | Afdila Dwiyani          | 250215001 | Researcher & Documentation Officer (Dokumentasi Pengujian, Laporan *Security Testing*, Kuesioner SUS)             |
 
@@ -88,21 +88,21 @@ Mengacu pada *Scope Boundary* P5 MPPL:
 
 ## 5. Arsitektur Sistem & Keputusan Stack Teknologi
 
-| Lapisan                          | Teknologi                                                                                                                                          | Justifikasi Penyelarasan 3 Mata Kuliah                                                                                            |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| **Struktur Halaman**       | HTML5 Semantik (`<header>`, `<nav>`, `<aside>`, `<main>`, `<section>`, `<footer>`, `<table>`, `<form>`)                            | Memenuhi Modul Pemrograman Web P2–P3 & aksesibilitas UI (`R-09`).                                                              |
-| **Tata Letak & Styling**   | CSS3 Eksternal (`assets/css/style.css`): Box Model, **Flexbox**, **Grid**, pseudo-class `:valid`/`:invalid`                      | Memenuhi Modul Pemrograman Web P4–P5 & resolusi `AC-07` P12 MPPL.                                                              |
-| **Interaktivitas Klien**   | Vanilla JavaScript ES6+ (`DOM API`, `addEventListener`, *Constraint Validation API*, `Event Delegation`, `fetch()`)                      | Memenuhi Modul Pemrograman Web P6, P7, & P13 (konsumsi JSON API tanpa `innerHTML` berbahaya).                                   |
-| **Server-Side & Keamanan** | PHP Native 8.x (`$_POST`, `$_GET`, `$_FILES`, `$_SESSION`, `password_hash()`, `password_verify()`, `htmlspecialchars()`, CSRF Token) | Memenuhi Modul Pemrograman Web P8–P10 & kontrol keamanan Keamanan Informasi P5–P7.                                              |
+| Lapisan                          | Teknologi                                                                                                                                          | Justifikasi Penyelarasan 3 Mata Kuliah                                                                                                    |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **Struktur Halaman**       | HTML5 Semantik (`<header>`, `<nav>`, `<aside>`, `<main>`, `<section>`, `<footer>`, `<table>`, `<form>`)                            | Memenuhi Modul Pemrograman Web P2–P3 & aksesibilitas UI (`R-09`).                                                                      |
+| **Tata Letak & Styling**   | CSS3 Eksternal (`assets/css/style.css`): Box Model, **Flexbox**, **Grid**, pseudo-class `:valid`/`:invalid`                      | Memenuhi Modul Pemrograman Web P4–P5 & resolusi `AC-07` P12 MPPL.                                                                      |
+| **Interaktivitas Klien**   | Vanilla JavaScript ES6+ (`DOM API`, `addEventListener`, *Constraint Validation API*, `Event Delegation`, `fetch()`)                      | Memenuhi Modul Pemrograman Web P6, P7, & P13 (konsumsi JSON API tanpa `innerHTML` berbahaya).                                           |
+| **Server-Side & Keamanan** | PHP Native 8.x (`$_POST`, `$_GET`, `$_FILES`, `$_SESSION`, `password_hash()`, `password_verify()`, `htmlspecialchars()`, CSRF Token) | Memenuhi Modul Pemrograman Web P8–P10 & kontrol keamanan Keamanan Informasi P5–P7.                                                      |
 | **Basis Data & Akses**     | MySQL / MariaDB (5 tabel terpusat) via **PHP PDO** (*Prepared Statements* & *Transactions*)                                              | Memenuhi Modul Pemrograman Web P12 & baseline `R-10` / `WP 1.1.2` MPPL (siap *deploy* dari Laragon/XAMPP ke Hosting/VPS `N1` P9). |
 
 ### 5.1 Standar Identitas Visual, Logo, & Tipografi (**DanusGo**)
 
-| Elemen Desain | Keputusan Implementasi | Keterangan |
-| --- | --- | --- |
-| **Gaya Antarmuka (UI)** | *Warm Minimalist* terinspirasi **Cococart** + sentuhan *pill* status & `WA Pembeli` ala **Take App** | Kanvas `#F7F7F5`, sidebar terang `#F2F1ED`, menu aktif & tombol aksi utama *Pitch Black* `#111111`, kartu menu bergambar & kartu pesanan COD mengambang. |
-| **Logo Resmi** | **Konsep 3 — *Modern `dG` Smile Monogram*** | Monogram `dG` dengan lengkung senyum & aksen titik *Golden Amber* `#F59E0B`; tersedia 4 varian vektor SVG di `assets/img/` untuk Web (sidebar & favicon) maupun Mobile App. |
-| **Tipografi Resmi** | **DM Sans** (judul & isi) + **DM Mono** (kode pesanan & data teknis) | Dimuat melalui Google Fonts; judul menggunakan ketebalan `700` agar konsisten dan angka nominal menggunakan `font-variant-numeric: tabular-nums`. |
+| Elemen Desain                 | Keputusan Implementasi                                                                                                 | Keterangan                                                                                                                                                                          |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Gaya Antarmuka (UI)** | *Warm Minimalist* terinspirasi **Cococart** + sentuhan *pill* status & `WA Pembeli` ala **Take App** | Kanvas `#F7F7F5`, sidebar terang `#F2F1ED`, menu aktif & tombol aksi utama *Pitch Black* `#111111`, kartu menu bergambar & kartu pesanan COD mengambang.                    |
+| **Logo Resmi**          | **Konsep 3 — *Modern `dG` Smile Monogram***                                                                 | Monogram `dG` dengan lengkung senyum & aksen titik *Golden Amber* `#F59E0B`; tersedia 4 varian vektor SVG di `assets/img/` untuk Web (sidebar & favicon) maupun Mobile App. |
+| **Tipografi Resmi**     | **DM Sans** (judul & isi) + **DM Mono** (kode pesanan & data teknis)                                       | Dimuat melalui Google Fonts; judul menggunakan ketebalan `700` agar konsisten dan angka nominal menggunakan `font-variant-numeric: tabular-nums`.                               |
 
 ## 6. Arsitektur Keamanan Informasi (Security by Design — P1 s.d. P9 Keamanan Informasi)
 
@@ -286,18 +286,18 @@ Empat prinsip *Secure Software Design* diterapkan secara konsisten di seluruh ko
 
 ### 8.4 Tabel `activity_logs` *(Baru — Mendukung Accountability `SR-06`)*
 
-| Kolom             | Tipe Data                    | Constraint                                   | Keterangan                                                                                                                                  |
-| ----------------- | ---------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`            | `BIGINT UNSIGNED`          | `PRIMARY KEY, AUTO_INCREMENT`              | ID unik catatan audit                                                                                                                       |
-| `user_id`       | `INT UNSIGNED`             | `NULL, FK -> users(id) ON DELETE SET NULL` | ID pelaku (`NULL` jika email tak terdaftar saat `LOGIN_FAILED`)                                                                         |
-| `user_role`     | `VARCHAR(20)`              | `NOT NULL`                                 | Peran saat kejadian (`penjual`, `pembeli`, `guest`)                                                                                   |
+| Kolom             | Tipe Data                    | Constraint                                   | Keterangan                                                                                                                                                                   |
+| ----------------- | ---------------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`            | `BIGINT UNSIGNED`          | `PRIMARY KEY, AUTO_INCREMENT`              | ID unik catatan audit                                                                                                                                                        |
+| `user_id`       | `INT UNSIGNED`             | `NULL, FK -> users(id) ON DELETE SET NULL` | ID pelaku (`NULL` jika email tak terdaftar saat `LOGIN_FAILED`)                                                                                                          |
+| `user_role`     | `VARCHAR(20)`              | `NOT NULL`                                 | Peran saat kejadian (`penjual`, `pembeli`, `guest`)                                                                                                                    |
 | `action_type`   | `VARCHAR(50)`              | `NOT NULL`                                 | `REGISTER_SELLER`, `LOGIN_SUCCESS`, `LOGIN_FAILED`, `LOGOUT`, `ACCESS_DENIED`, `CREATE_PRODUCT`, `UPDATE_PRODUCT`, `DELETE_PRODUCT`, `UPDATE_ORDER_STATUS` |
-| `target_table`  | `VARCHAR(50)`              | `NULL`                                     | Nama tabel terdampak (`users`, `products`, `orders`)                                                                                  |
-| `target_id`     | `INT UNSIGNED`             | `NULL`                                     | ID baris data terdampak                                                                                                                     |
-| `old_value`     | `TEXT`                     | `NULL`                                     | Ringkasan JSON nilai sebelum perubahan (tidak pernah memuat password)                                                                       |
-| `new_value`     | `TEXT`                     | `NULL`                                     | Ringkasan JSON nilai sesudah perubahan (tidak pernah memuat password)                                                                       |
-| `result_status` | `ENUM('ALLOWED','DENIED')` | `NOT NULL`                                 | Hasil keputusan kontrol akses                                                                                                               |
-| `created_at`    | `TIMESTAMP`                | `DEFAULT CURRENT_TIMESTAMP`                | Waktu kejadian tercatat                                                                                                                     |
+| `target_table`  | `VARCHAR(50)`              | `NULL`                                     | Nama tabel terdampak (`users`, `products`, `orders`)                                                                                                                   |
+| `target_id`     | `INT UNSIGNED`             | `NULL`                                     | ID baris data terdampak                                                                                                                                                      |
+| `old_value`     | `TEXT`                     | `NULL`                                     | Ringkasan JSON nilai sebelum perubahan (tidak pernah memuat password)                                                                                                        |
+| `new_value`     | `TEXT`                     | `NULL`                                     | Ringkasan JSON nilai sesudah perubahan (tidak pernah memuat password)                                                                                                        |
+| `result_status` | `ENUM('ALLOWED','DENIED')` | `NOT NULL`                                 | Hasil keputusan kontrol akses                                                                                                                                                |
+| `created_at`    | `TIMESTAMP`                | `DEFAULT CURRENT_TIMESTAMP`                | Waktu kejadian tercatat                                                                                                                                                      |
 
 *Catatan Data Seed Akun Uji (`danusgo_db.sql`):* Berkas SQL menyertakan 3 akun uji default dengan kata sandi **`Danus#2026`** (*salted bcrypt hash*): `uji_penjual1@danusgo.ac.id` (`role: penjual`), `uji_penjual2@danusgo.ac.id` (`role: penjual`, tanpa produk untuk uji `TC-06` & `TC-09`), dan `uji_pembeli1@danusgo.ac.id` (`role: pembeli`, untuk uji penolakan akses Web Dashboard `TC-03`).
 
@@ -335,7 +335,7 @@ Sistem-Danus/
 │   ├── produk.php            # Endpoint GET JSON publik daftar produk E-Katalog (+ filter ?q=)
 │   └── rekap_pesanan.php     # Endpoint GET JSON terproteksi rekapitulasi pesanan harian
 ├── docs/
-│   └── PRD_Web_Dashboard_Penjual_Danus.md # Dokumen PRD v2.1
+│   └── PRD_Web_Dashboard_Penjual_Danus.md # Dokumen PRD v2.2 (Web Penjual + Roadmap Mobile + SOP Tahap 6)
 ├── danusgo_db.sql            # Skema DDL 5 tabel + data seed 3 akun uji (danusgo_db)
 ├── index.php                 # Pengarah awal ke dashboard.php atau login.php
 ├── register.php              # F-WEB-01: Registrasi akun penjual
@@ -348,8 +348,6 @@ Sistem-Danus/
 ├── hapus_produk.php          # F-WEB-06: Konfirmasi & hapus produk (transaksi PDO atomik)
 ├── pesanan.php               # F-WEB-07: Daftar pesanan masuk COD, tautan WA, & ubah status
 └── log_aktivitas.php         # F-WEB-07: Riwayat audit aktivitas akun (read-only)
-
-
 ```
 
 ## 10. Rencana Pengujian Terpadu (Acceptance Testing P12 + Security Testing P10)
@@ -357,7 +355,7 @@ Sistem-Danus/
 Matriks pengujian ini menyatukan **Acceptance Criteria MPPL (`AC-01`–`AC-08`)** dan **Security Testing Keamanan Informasi (`SR-01`–`SR-08`)** dengan cakupan skenario **Positive, Negative, dan Boundary** menggunakan akun uji fiktif (`uji_penjual1`, `uji_penjual2`, `uji_pembeli1`):
 
 | ID TC | Ref. AC / SR | Tipe Uji | Precondition & Skenario Uji | Expected Result (Dapat Diamati) | Bukti Uji |
-| --------------- | ------------------------------------------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| --------------- | ------------------------------------------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | **TC-01** | `AC-01`, `AC-08`, `SR-07` | *Positive* | Registrasi akun penjual baru (mis. `uji_penjual_baru@danusgo.ac.id`, karena `uji_penjual1@danusgo.ac.id` sudah tersedia sebagai *seed*) dengan sandi 8+ karakter (`Danus#2026`), lalu periksa tabel `users` di phpMyAdmin. | Registrasi sukses; baris tersimpan dengan `role = 'penjual'`; kolom `password_hash` berisi string hash (bukan `Danus#2026`). | Tangkapan layar UI & baris tabel `users` (disamarkan) |
 | **TC-02** | `SR-02` | *Boundary* | Registrasi dengan kata sandi $7$ karakter (di bawah batas $8$) lalu coba $8$ karakter. | Input $7$ karakter ditolak dengan pesan validasi; input $8$ karakter diterima. | Tangkapan layar pesan validasi |
 | **TC-03** | `AC-02`, `SR-01` | *Negative* | (a) Buka `katalog.php` tanpa login; (b) Login memakai `uji_pembeli1`; (c) Login dengan sandi salah. | (a) Dialihkan ke `login.php`; (b) Ditolak dengan pesan peran tidak berwenang & tercatat `ACCESS_DENIED`; (c) Muncul pesan generik (*"Email atau kata sandi salah."*), tercatat `LOGIN_FAILED` tanpa kata sandi. | Tangkapan layar penolakan & baris `activity_logs` |
@@ -371,19 +369,182 @@ Matriks pengujian ini menyatukan **Acceptance Criteria MPPL (`AC-01`–`AC-08`)*
 | **TC-11** | `AC-07` | *Positive* | Periksa `login.php`, `dashboard.php`, dan `katalog.php` pada resolusi layar laptop $1366 \times 768\text{ px}$. | Navigasi, *Stat Cards*, tabel produk, dan tombol aksi **Edit / Hapus** sejajar horizontal tanpa terpotong atau *wrapping*. | Tangkapan layar DevTools $1366 \times 768$ |
 | **TC-12** | `R-07`, `R-10`, `SR-06` | *Positive / Negative* | Isi data pesanan COD *dummy* untuk `uji_penjual1`, buka `dashboard.php`, panggil `api/rekap_pesanan.php` (dengan & tanpa sesi), dan cek `log_aktivitas.php`. | Stat cards & rekap per produk akurat; API mengembalikan `200 OK` JSON saat login dan `401` saat tanpa login; `log_aktivitas.php` tampil *read-only* tanpa kata sandi. | Tangkapan layar dashboard, Network DevTools, & log |
 
-## 11. Roadmap Eksekusi & Pembagian Kerja Tim
+## 11. Roadmap Eksekusi & Pembagian Kerja Tim (Web Dashboard & Mobile App)
 
-| Tahap | Estimasi | Fokus Pekerjaan & Deliverables Teknis | PIC Utama & Pendamping |
-| ----------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| **1** | Hari 1 | Inisialisasi repositori Git (`main`, `dev`, *feature branches*), bangun `danusgo_db.sql` (**5 tabel** termasuk `activity_logs` + data *seed* 3 akun uji), impor ke phpMyAdmin, buat `config/database.example.php` (`config/database.php` lokal diabaikan Git) & `includes/audit_logger.php`. | **Rifki** & **Hazel** |
-| **2** | Hari 1–2 | Bangun `includes/header.php`, `footer.php`, dan `assets/css/style.css` (CSS Grid *dashboard*, Flexbox autentikasi, tombol aksi sejajar anti-*wrapping* `AC-07`). | **Tatag** |
-| **3** | Hari 2–3 | Implementasi `register.php` (sandi $\ge 8$ karakter, `password_hash()`), `login.php` (pesan generik, *lockout* 5x gagal / 15 menit), `logout.php`, `includes/auth_guard.php` (*idle timeout* 30 menit + CSRF), dan `assets/js/validasi.js`. | **Hazel** & **Tatag** |
-| **4** | Hari 3–4 | Implementasi CRUD E-Katalog aman: `katalog.php` (+ *empty state* `AC-06`), `tambah_produk.php` (+ validasi upload $\le 2\text{ MB}$), `edit_produk.php` (+ *ownership check* & log nilai lama/baru), `hapus_produk.php` (+ transaksi PDO). | **Tatag** & **Hazel** |
-| **5** | Hari 5–7 | Implementasi Fase 2: `api/produk.php`, `api/rekap_pesanan.php`, `pesanan.php`, `dashboard.php` + `assets/js/dashboard.js` (`fetch()`), serta `log_aktivitas.php` (*read-only*). | **Rifki**, **Tatag**, & **Hazel** |
-| **6** | Hari 8 | Eksekusi pengujian aktual `TC-01` s.d. `TC-12` (mengganti bukti `SIMULASI` LK 12.5 MPPL menjadi bukti aktual sekaligus melengkapi *Security Testing Report* P10 Keamanan Informasi). | **Dea** & **Afdila** |
+### 11.1 Strategi Eksekusi Paralel (Sesuai Tailoring Plan Agile & RACI P10 MPPL)
 
-### Aturan Pengendalian Versi & Perubahan (MPPL P12 + Keamanan Informasi)
+Mengacu pada *Tailoring Plan* Agile/Hybrid (`Sprint 1–3`), jadwal jalur kritis CPM (`Lembar Praktikum 7`), serta keputusan *Cross-Functional Reassign* (`LK 10.8 Praktikum 10 MPPL`), penyelesaian proyek pasca-Tahap 5 dijalankan secara **paralel dalam dua jalur kerja**:
 
-1. **Workflow Git:** Setiap fitur dikerjakan di *branch* terpisah (`feature/db-audit`, `feature/ui-layout`, `feature/auth-hardening`, `feature/crud-katalog`, `feature/rekap-api`), dilakukan *code review* keamanan (cek PDO, `htmlspecialchars`, `seller_id`, CSRF), lalu di-*merge* ke `dev` sebelum `main`.
-2. **Keamanan Repositori:** Dilarang melakukan *commit* kredensial produksi atau berkas `.env` ke GitHub; gunakan `.gitignore` untuk melindungi berkas konfigurasi sensitif dan foto unggahan uji.
-3. **Pengendalian Ruang Lingkup:** Perubahan di luar PRD v2.1 wajib melalui persetujuan Project Manager & Project Owner sebelum dikodekan.
+1. **Jalur Developer (Hazel, Tatag, Rifki):** Membangun *endpoint* REST API Pembeli dan aplikasi **Mobile App Pembeli (`Android .apk`)** melalui `Tahap M-1` s.d. `Tahap M-5` (dengan dukungan Dea pada `Tahap M-5` sesuai *Reassign* P10).
+2. **Jalur QA & Dokumentasi (Dea & Afdila):** Langsung mengeksekusi **Tahap 6 Gelombang 1** secara bersamaan (pengujian aktual Web Dashboard `TC-01` s.d. `TC-11`, pembaruan dokumen `LK 12.5 MPPL` tanpa menunggu Mobile App selesai, serta penyiapan instrumen UAT & kuesioner SUS).
+3. **Titik Temu Integrasi (`Tahap M-6` & `Tahap 6 Gelombang 2`):** Begitu APK Mobile App rampung, kedua jalur menyatu untuk uji integrasi nyata Mobile $\leftrightarrow$ Web (`TC-12` aktual), uji keamanan *checkout* anti-manipulasi harga (`SR-08` / `TC-10` KI P10), pelaksanaan UAT lapangan ($\ge 5$ penjual aktif & $\ge 30$ transaksi COD), dan evaluasi skor SUS ($\ge 70\%$).
+
+```mermaid
+flowchart LR
+    subgraph Paralel["Fase Eksekusi Paralel Pasca-Tahap 5"]
+        Dev["Hazel, Tatag, Rifki: API Pembeli & Mobile App Android (Tahap M-1 s.d. M-5)"]
+        QA1["Dea & Afdila: Tahap 6 Gelombang 1 (Uji Web TC-01..TC-11 + LK 12.5 + Form SUS)"]
+    end
+    subgraph Penutup["Fase Integrasi & Penutupan (Tahap M-6 & Gelombang 2)"]
+        Int["Uji Integrasi Web-Mobile (TC-12 Nyata + Uji Keamanan Checkout SR-08)"]
+        UAT["UAT Lapangan (>= 5 Penjual, >= 30 Transaksi COD) & Laporan Akhir + Skor SUS"]
+    end
+    Dev --> Int
+    QA1 --> Int
+    Int --> UAT
+```
+
+### 11.2 Roadmap Modul Web Dashboard Penjual (`Tahap 1` s.d. `Tahap 6`)
+
+| Tahap | Estimasi | Fokus Pekerjaan & Deliverables Teknis | Status | PIC Utama & Pendamping |
+| :---: | :---: | :--- | :---: | :--- |
+| **1** | Hari 1 | Inisialisasi repositori Git (`main`, `dev`, *feature branches*), bangun `danusgo_db.sql` (**5 tabel** termasuk `activity_logs` + data *seed* 3 akun uji), impor ke phpMyAdmin, buat `config/database.example.php` (`config/database.php` lokal diabaikan Git) & `includes/audit_logger.php`. | Selesai | **Rifki** & **Hazel** |
+| **2** | Hari 1–2 | Bangun `includes/header.php`, `footer.php`, dan `assets/css/style.css` (CSS Grid *dashboard*, Flexbox autentikasi, gaya *Cococart*, logo Konsep 3 `dG`, font *DM Sans* + *DM Mono*, tombol aksi sejajar anti-*wrapping* `AC-07`). | Selesai | **Tatag** |
+| **3** | Hari 2–3 | Implementasi `register.php` (sandi $\ge 8$ karakter, `password_hash()`), `login.php` (pesan generik, *lockout* 5x gagal / 15 menit), `logout.php`, `includes/auth_guard.php` (*idle timeout* 30 menit + CSRF), dan `assets/js/validasi.js`. | Selesai | **Hazel** & **Tatag** |
+| **4** | Hari 3–4 | Implementasi CRUD E-Katalog aman: `katalog.php` (+ *empty state* `AC-06` ringkas `"Katalog Masih Kosong"`), `tambah_produk.php` (+ validasi upload $\le 2\text{ MB}$), `edit_produk.php` (+ *ownership check* & log nilai lama/baru), `hapus_produk.php` (+ transaksi PDO). | Selesai | **Tatag** & **Hazel** |
+| **5** | Hari 5–7 | Implementasi Fase 2: `api/produk.php`, `api/rekap_pesanan.php`, `pesanan.php`, `dashboard.php` + `assets/js/dashboard.js` (`fetch()`), serta `log_aktivitas.php` (*read-only*). | Selesai | **Rifki**, **Tatag**, & **Hazel** |
+| **6** | Hari 8+ | Eksekusi pengujian aktual `TC-01` s.d. `TC-12` dalam **2 Gelombang** (mengganti bukti `SIMULASI` LK 12.5 MPPL menjadi bukti aktual, melengkapi *Security Testing Report* P10 Keamanan Informasi, UAT $\ge 30$ transaksi, & evaluasi SUS — lihat rincian operasional pada **Bab 12**). | Berjalan | **Dea** & **Afdila** |
+
+### 11.3 Kontrak Endpoint REST API & Spesifikasi Teknis Mobile App Pembeli (`WBS 1.3`, `WBS 1.4`, `WBS 3.2`)
+
+#### A. Keputusan Baseline Platform & Ekosistem Mobile App (Acuan MPPL P4, P9, P10 & KI P7, P10, P12)
+
+| Komponen Teknis Mobile | Ketetapan pada Dokumen Baseline MPPL & KI | Rujukan Dokumen |
+| :--- | :--- | :--- |
+| **Target Sistem Operasi & Paket** | **Android OS** dengan luaran paket instalasi **`.apk`** (*Smartphone BYOD* untuk pengujian). | `MPPL P4` (WS 4.4), `MPPL P9` (`N5`), `MPPL P10` (`LK 10.2`–`10.5`) |
+| **Layanan Notifikasi & Distribusi** | **Firebase Cloud Messaging (FCM)** untuk *push notification* status pesanan (`R-08`) dan **Firebase App Distribution** untuk distribusi APK ke 30 penguji UAT (*free tier* `Rp0`). | `MPPL P9` (`N4`, `N5`), `MPPL P10` (`RBS 2.2`, `RBS 2.3`) |
+| **IDE & Framework UI Mobile** | IDE utama dikunci pada **VS Code** (`RBS 2.1`); pemilihan *framework/library* UI Mobile menjadi kewenangan teknis *Mobile App Developer* (**Hazel**, `LK 10.5 P10`) — direkomendasikan **Flutter (Dart)** atau **React Native (Expo)** di VS Code, wajib menerapkan identitas visual **DanusGo** (tema **Cococart** `#F7F7F5` / `#111111` / `#F59E0B`, aset SVG logo Konsep 3 `dG` dari `assets/img/`, serta font **DM Sans** + **DM Mono**). | `MPPL P9` (`N6`), `MPPL P10` (`RBS 2.1`, `LK 10.5`), PRD Bab 5.1 |
+| **Arsitektur Sesi & Keamanan API** | Komunikasi JSON REST API melalui HTTPS/TLS ke database terpusat `danusgo_db`; sesi Mobile memakai *Signed / Expiration-bound Bearer Token* yang disimpan di *Secure Storage* perangkat (`DD-06`), dicabut di server saat *logout* (`BARU-2`), anti-IDOR profil (`SR-03`), serta wajib hitung ulang harga di server saat *checkout* COD (`SR-08`). | `KI P7` (`DD-06`), `KI P10` (`TC-04`, `TC-10`, `BARU-1/2`), `KI P12` (Butir 27) |
+
+#### B. Kontrak Endpoint REST API Baru pada Folder `api/` & `includes/`
+
+Saat ini backend telah menyediakan `GET api/produk.php` (katalog publik + filter `?kategori=&lokasi_gedung=&status=&seller_id=&q=`) dan `GET api/rekap_pesanan.php` (rekap khusus penjual). Untuk melayani siklus penuh Mobile App Pembeli, tambahkan 7 berkas berikut:
+
+| Berkas / Endpoint Baru | Metode & Akses | Fungsi Utama & Aturan Keamanan Wajib | Ref. WBS & Keamanan |
+| :--- | :--- | :--- | :--- |
+| `includes/api_token.php` | Helper Internal | Pembuatan, verifikasi tanda tangan/hash, masa berlaku (*expiry*), dan pencabutan *Bearer Token* (`Authorization: Bearer <token>`) untuk autentikasi sesi Mobile App. | `DD-06`, `BARU-1`, `BARU-2` (`KI P7` & `P10`) |
+| `api/pembeli_register.php` | `POST` (Publik) | Registrasi akun mahasiswa (`nama_lengkap`, `email`, `no_wa`, `password` $\ge 8$ karakter); kunci `role = 'pembeli'` secara mutlak di server; simpan dengan `password_hash()`; catat ke `activity_logs`. | `WP 1.3.2`, `R-01`, `SR-02`, `SR-07` (`SR-05` KI P6) |
+| `api/pembeli_login.php` | `POST` (Publik) | Verifikasi `password_verify()`, tolak jika `role !== 'pembeli'`, pesan gagal generik, *lockout* 5x gagal selama 15 menit, kembalikan JSON profil ringkas + *Bearer Token* berbatas waktu. | `WP 1.3.2`, `R-01`, `SR-01`, `SR-02` |
+| `api/pembeli_logout.php` | `POST` (Token Pembeli) | Cabut/hapus *Bearer Token* aktif di sisi server agar token lama tidak dapat digunakan ulang pasca-*logout*, lalu catat `LOGOUT` ke `activity_logs`. | `BARU-2` (`KI P10`), `SR-06` |
+| `api/pembeli_profil.php` | `GET`, `POST` (Token Pembeli) | Baca & perbarui nama, nomor WhatsApp, atau kata sandi **hanya untuk `user_id` milik token aktif** (menolak manipulasi parameter `?id=` / proteksi anti-IDOR lintas akun). | `AR-03` (`KI P6`), `SR-03` (`TC-04` KI P10) |
+| `api/pesanan_checkout.php` | `POST` (Token Pembeli) | Terima `titik_cod` & daftar `items: [{product_id, qty}]`. **Wajib mengambil `harga` satuan resmi langsung dari tabel `products` di server** (mengabaikan nominal harga kiriman klien), memvalidasi `qty > 0`, menghitung `subtotal` & `total_harga`, menyimpan ke `orders` & `order_items` via transaksi PDO atomik (otomatis dikelompokkan per `seller_id`), menghasilkan `kode_pesanan` unik, serta mencatat `activity_logs`. | `WP 1.3.4`, `R-05`, **`SR-08` (`TC-10` KI P10)** |
+| `api/pesanan_riwayat.php` | `GET` (Token Pembeli) | Mengambil daftar pesanan + rincian item khusus `WHERE o.buyer_id = :auth_user_id` beserta `status_pesanan` terbaru (`Menunggu`, `Diproses`, `Selesai`) dan kontak WhatsApp penjual terkait untuk koordinasi COD. | `WP 1.3.5`, `R-06`, `R-08`, `SR-04` |
+
+### 11.4 Roadmap Eksekusi Pembuatan Mobile App Pembeli (`Tahap M-1` s.d. `Tahap M-6`)
+
+| Tahap | Estimasi | Fokus Pekerjaan & Deliverables Teknis | Ref. WBS & Keamanan | PIC Utama & Pendamping |
+| :---: | :---: | :--- | :---: | :--- |
+| **M-1** | Hari 1 | **Backend REST API Pembeli & Manajemen Token:** Siapkan skema penyimpanan token sesi API ter-hash/berbatas waktu, bangun `includes/api_token.php`, `api/pembeli_register.php`, `api/pembeli_login.php`, `api/pembeli_logout.php`, dan `api/pembeli_profil.php`. Uji seluruh kode status JSON (`200`, `400`, `401`, `403`, `429`/lockout) menggunakan Postman/cURL. | `WP 1.4.1`, `R-01`, `DD-06`, `SR-01`, `SR-03`, `BARU-2` | **Hazel** & **Rifki** |
+| **M-2** | Hari 2 | **Endpoint Checkout COD Anti-Manipulasi & Riwayat Pesanan:** Bangun `api/pesanan_checkout.php` (transaksi PDO + kalkulasi ulang harga dari DB resmi sesuai `SR-08` KI P10) dan `api/pesanan_riwayat.php` (`WHERE buyer_id = token_user_id`). Verifikasi pesanan dari API langsung masuk ke `pesanan.php` & `dashboard.php` Web Penjual. | `WP 1.3.4`, `WP 1.4.1`, `R-05`, `R-06`, `R-10`, **`SR-08` KI P10** | **Hazel** & **Rifki** |
+| **M-3** | Hari 2–3 | **Inisialisasi Project Mobile Android & Sistem Desain DanusGo:** Setup project Mobile App di VS Code, pasang aset resmi dari `assets/img/` (`icon-danusgo-dark.svg` sebagai Launcher Icon & `logo-danusgo.svg`), terapkan palet **Cococart** (`#F7F7F5`, `#111111`, `#F59E0B`) dan font **DM Sans** + **DM Mono**, serta konfigurasi HTTP client & *Secure Storage* token. | `WP 1.3.1`, `R-09`, Mitigasi Risiko `R-06` (layar responsif) | **Tatag** & **Hazel** |
+| **M-4** | Hari 3–4 | **Layar Autentikasi, Beranda E-Katalog, & Filter Hyper-Local:** Implementasi layar *Login*, *Register* (validasi sandi $\ge 8$ karakter & nomor WA 10–15 digit), *Beranda Daftar Katalog* (`GET /api/produk.php`), *Detail Produk*, serta komponen *Search Bar* + *Chips/Dropdown Filter* (`Kategori`, `Lokasi Gedung`, `Status Ready/PO`) dengan target waktu cari produk $< 1$ menit. | `WP 1.3.2`, `WP 1.3.3`, `WP 3.2.1`, `R-01`, `R-03`, `R-04` | **Hazel** & **Tatag** |
+| **M-5** | Hari 5–6 | **Keranjang Belanja, Checkout COD, Riwayat, Notifikasi & Profil:** Implementasi state *Keranjang Belanja* (tambah/kurang porsi), formulir *Checkout COD* (input titik temu gedung kampus + ringkasan pesanan $\to$ `POST /api/pesanan_checkout.php`), layar *Riwayat & Lacak Status Pesanan* (badge `Menunggu` / `Diproses` / `Selesai` + tombol *Hubungi WA Penjual* + notifikasi status `R-08` / FCM), dan layar *Profil Pembeli*. | `WP 1.3.4`, `WP 1.3.5`, `WP 1.4.2`, `R-05`, `R-06`, `R-08` | **Hazel**, **Dea** *(Reassign P10)*, & **Tatag** |
+| **M-6** | Hari 7 | **Integrasi Penuh Web $\leftrightarrow$ Mobile, Uji Lintas Layar, & Build APK:** Uji alur *end-to-end* pada jaringan lokal/hosting (perangkat Android akses API server `danusgo_db`), uji tata letak pada minimal 2 resolusi layar HP berbeda (mitigasi Risiko `R-06`), *build* installer `.apk`, dan distribusikan via *Firebase App Distribution* ke tim QA untuk Gelombang 2 Tahap 6. | `WP 1.4.2`, `R-09`, `R-10`, Milestone `M3` | **Hazel**, **Tatag**, & **Rifki** |
+
+### 11.5 Aturan Pengendalian Versi & Perubahan (MPPL P12 + Keamanan Informasi)
+
+1. **Workflow Git:** Setiap fitur dikerjakan di *branch* terpisah (`feature/db-audit`, `feature/ui-layout`, `feature/auth-hardening`, `feature/crud-katalog`, `feature/rekap-api`, `feature/api-pembeli`, `feature/mobile-app`), dilakukan *code review* keamanan (cek PDO, `htmlspecialchars`, `seller_id`/`buyer_id`, CSRF/Bearer Token, kalkulasi harga server), lalu di-*merge* ke `dev` sebelum `main`.
+2. **Keamanan Repositori:** Dilarang melakukan *commit* kredensial produksi, kunci Firebase/server rahasia, atau berkas `.env` ke GitHub; gunakan `.gitignore` untuk melindungi berkas konfigurasi sensitif dan foto unggahan uji.
+3. **Pengendalian Ruang Lingkup:** Perubahan di luar PRD `v2.2` wajib melalui persetujuan Project Manager & Project Owner sebelum dikodekan.
+
+---
+
+## 12. Panduan Operasional & Langkah-Langkah Eksekusi Tahap 6 (Khusus Dea & Afdila)
+
+### 12.1 Pembagian Tanggung Jawab Spesifik Dea vs Afdila
+
+| Nama Anggota | Peran Resmi (MPPL P10 & PRD) | Tugas Konkret pada Tahap 6 |
+| :--- | :--- | :--- |
+| **Dea Ameliana Saputri** | *Business Analyst & QA Tester* | Menyiapkan data uji, mengeksekusi langkah demi langkah skenario uji di peramban, DevTools, phpMyAdmin, Postman, dan Mobile App, menetapkan status *Pass / Fail* tiap kriteria (`AC-01`–`AC-08` & `SR-01`–`SR-08`), memandu sesi UAT lapangan (`R/A` pada `Aktivitas G` & `H`), serta melaporkan temuan *bug* kepada developer jika ada penyimpangan. |
+| **Afdila Dwiyani** | *Researcher (UX/Data) & Documentation Officer* | Mengambil, menata, dan menyensor *screenshot* bukti uji, memperbarui dokumen aktual **LK 12.5 MPPL** (menghapus label `SIMULASI`), menyusun **Laporan Security Testing KI P10**, mengekspor CSV log 30 transaksi UAT (`WP 4.2.2`), menyebarkan serta menghitung skor **Kuesioner SUS** (`R/A` pada `Aktivitas I`), dan merampungkan Laporan Akhir UAT & UX. |
+
+> [!CAUTION]
+> **Aturan Etika & Penyensoran Bukti Screenshot (Sesuai Pedoman KI P10 & P13):**  
+> Saat memotret tabel `users` di phpMyAdmin atau tab *Application / Network* di DevTools/Postman, **dilarang keras menampilkan kata sandi asli (*plaintext*), string `password_hash` utuh 60 karakter, maupun nilai penuh cookie `PHPSESSID` / `Bearer Token`**. Samarkan bagian tengahnya atau gunakan kueri proyeksi aman seperti pada Praktikum 13 Keamanan Informasi:  
+> `SELECT id, email, role, LEFT(password_hash, 7) AS awalan_hash, LENGTH(password_hash) AS panjang_hash FROM users;`
+
+### 12.2 Tahap 6 Gelombang 1 — Pengujian Aktual Web Dashboard & Penyiapan Instrumen *(Dikerjakan Paralel Saat Mobile App Dibangun)*
+
+#### Langkah 1: Persiapan Lingkungan Uji Web (15 Menit)
+
+1. Jalankan **Apache & MySQL di Laragon** (wajib menggunakan Apache Laragon, bukan `php -S`, agar aturan pemblokiran eksekusi skrip `.php` pada `uploads/products/.htaccess` ikut teruji secara nyata).
+2. Buka phpMyAdmin dan pastikan basis data `danusgo_db` berisi 5 tabel bersih beserta 3 akun *seed* bawaan `danusgo_db.sql` (`uji_penjual1@danusgo.ac.id`, `uji_penjual2@danusgo.ac.id`, dan `uji_pembeli1@danusgo.ac.id` dengan kata sandi uji `Danus#2026`).
+3. Buat struktur folder bukti uji di Google Drive tim (`Bukti_Uji_Tahap6/TC-01` s.d. `TC-12`) dengan penamaan berkas konsisten (mis. `TC01_registrasi_sukses.png`, `TC01_db_users_hash.png`).
+
+#### Langkah 2: Eksekusi Uji Autentikasi, Lockout, & Sesi (`TC-01` s.d. `TC-05`)
+
+1. **`TC-01` (`AC-01`, `AC-08`, `SR-07` — *Positive Registrasi & Hashing*):**
+   * Buka `register.php`, daftarkan akun penjual baru `uji_penjual_baru@danusgo.ac.id` dengan kata sandi `Danus#2026`.
+   * **Bukti yang dipotret:** (1) Banner hijau konfirmasi sukses registrasi di `login.php`; (2) hasil kueri `LEFT(password_hash, 7)` & `LENGTH(password_hash)` di phpMyAdmin yang menunjukkan `role = 'penjual'`, awalan `$2y$10$`, dan panjang `60`.
+2. **`TC-02` (`SR-02` — *Boundary Panjang Kata Sandi*):**
+   * Pada `register.php`, masukkan kata sandi **7 karakter** (`Danus26`) lalu kirim $\to$ pastikan ditolak. Ubah menjadi **8 karakter** (`Danus#26`) $\to$ pastikan diterima.
+   * **Bukti yang dipotret:** Tangkapan layar pesan penolakan validasi kata sandi $< 8$ karakter.
+3. **`TC-03` (`AC-02`, `SR-01` — *Negative Akses & Pesan Generik*):**
+   * *(a)* Buka jendela *Incognito* (belum login), akses langsung URL `katalog.php` $\to$ pastikan langsung dialihkan (*redirect*) ke `login.php`.
+   * *(b)* Login menggunakan akun pembeli `uji_pembeli1@danusgo.ac.id` (`Danus#2026`) $\to$ pastikan ditolak masuk ke Web Dashboard dengan pesan penolakan peran.
+   * *(c)* Login menggunakan `uji_penjual1@danusgo.ac.id` dengan sandi salah (`Salah1234`) $\to$ pastikan muncul pesan generik *"Email atau kata sandi salah."*
+   * **Bukti yang dipotret:** Tangkapan layar penolakan *(b)* & *(c)*, serta baris `ACCESS_DENIED` dan `LOGIN_FAILED` pada tabel `activity_logs` di phpMyAdmin (pastikan kolom JSON tidak memuat kata sandi).
+4. **`TC-04` (`SR-02` — *Boundary Lockout 5x Gagal*):**
+   * Pada akun `uji_penjual1@danusgo.ac.id`, masukkan kata sandi salah sampai **5 kali berturut-turut** hingga muncul pesan penguncian sementara 15 menit.
+   * Pada **percobaan ke-6**, masukkan kata sandi yang **benar** (`Danus#2026`) $\to$ pastikan **tetap ditolak** selama masa kunci aktif.
+   * **Bukti yang dipotret:** (1) Pesan akun dikunci 15 menit di `login.php`; (2) tampilan phpMyAdmin yang memperlihatkan `failed_login_attempts = 5` dan `locked_until` terisi waktu masa depan.
+   * *Tips Efisiensi QA:* Setelah bukti `TC-04` selesai dipotret, jalankan kueri `UPDATE users SET failed_login_attempts = 0, locked_until = NULL WHERE email = 'uji_penjual1@danusgo.ac.id';` di phpMyAdmin agar pengujian dapat langsung berlanjut ke `TC-05` tanpa menunggu 15 menit.
+5. **`TC-05` (`AC-02`, `SR-02` — *Negative / Boundary Sesi & Anti-Cache*):**
+   * Login sebagai `uji_penjual1@danusgo.ac.id`, buka `katalog.php`, klik tombol **Keluar** di sidebar, lalu tekan tombol **Back** pada peramban dan akses `katalog.php` $\to$ pastikan halaman terproteksi tidak terbuka dari *cache* dan langsung kembali ke `login.php`.
+   * Untuk bukti *idle timeout* 30 menit, biarkan sesi melewati batas diam $> 30$ menit (atau uji dengan penyesuaian konstanta `DANUS_SESSION_IDLE_TIMEOUT` sementara di lingkungan lokal) hingga dialihkan ke `login.php?timeout=1`.
+   * **Bukti yang dipotret:** Tangkapan layar pengalihan kembali / banner sesi kedaluwarsa di `login.php`.
+
+#### Langkah 3: Eksekusi Uji CRUD E-Katalog, Anti-IDOR, & Validasi Input (`TC-06` s.d. `TC-10`)
+
+1. **`TC-06` (`AC-06` — *Positive Empty State*):**
+   * Login sebagai `uji_penjual2@danusgo.ac.id` (akun penjual tanpa produk), lalu buka menu **Katalog Produk** (`katalog.php`).
+   * **Bukti yang dipotret:** Kartu *empty state* bersih bertuliskan **"Katalog Masih Kosong"** tanpa tombol tambah produk ganda di area konten katalog.
+2. **`TC-07` (`AC-03`, `AC-08`, `SR-05`, `SR-06` — *Positive Tambah Produk*):**
+   * Login sebagai `uji_penjual1@danusgo.ac.id`, buka menu **Tambah Produk** (`tambah_produk.php`), tambahkan 2 produk contoh (1 produk dipertahankan untuk uji lintas akun `TC-09`, 1 produk lagi digunakan untuk uji ubah & hapus `TC-08`) lengkap dengan foto JPG/PNG $\le 2\text{ MB}$.
+   * **Bukti yang dipotret:** Tampilan produk di `katalog.php`, berkas foto bernama acak `prd_*.jpg` di `uploads/products/`, baris data di tabel `products`, dan baris `CREATE_PRODUCT` di `activity_logs`.
+3. **`TC-08` (`AC-04`, `AC-05`, `AC-08`, `SR-06` — *Positive Ubah & Hapus Produk*):**
+   * Klik **Edit** pada produk uji ke-2 milik `uji_penjual1`, ubah harga (mis. `10000` $\to$ `12000`) dan status (`Ready` $\to$ `PO`), lalu simpan.
+   * Klik **Hapus** pada produk tersebut $\to$ pada halaman konfirmasi klik **Batal** terlebih dahulu (pastikan produk tetap utuh), kemudian klik **Hapus** kembali lalu tekan **Ya, Hapus** (pastikan produk terhapus dari katalog dan database).
+   * **Bukti yang dipotret:** Tampilan katalog pasca-edit, halaman konfirmasi hapus, serta catatan `UPDATE_PRODUCT` (memuat `old_value` & `new_value`) dan `DELETE_PRODUCT` pada `activity_logs` / `log_aktivitas.php`.
+4. **`TC-09` (`SR-03`, `SR-04`, `AR-03` — *Negative IDOR Lintas Penjual*):**
+   * Catat `id` produk ke-1 milik `uji_penjual1` (mis. `id=1`), lalu *logout* dan login sebagai **`uji_penjual2@danusgo.ac.id`**.
+   * Ketik langsung di bilah alamat peramban: `edit_produk.php?id=1` dan `hapus_produk.php?id=1`.
+   * **Bukti yang dipotret:** (1) Halaman penolakan akses (`HTTP 403`: *"Data tidak ditemukan atau Anda tidak memiliki akses"*); (2) tabel `products` di phpMyAdmin yang membuktikan data produk `id=1` milik `uji_penjual1` **tetap utuh tanpa perubahan**; (3) baris `ACCESS_DENIED` pada `activity_logs`.
+5. **`TC-10` (`SR-05` — *Negative & Boundary Validasi Input / XSS*):**
+   * Login kembali sebagai `uji_penjual1`, buka `tambah_produk.php`, lalu uji tiga skenario:
+     * *(a)* Masukkan harga `0` atau `-5000` $\to$ potret pesan penolakan harga tidak valid.
+     * *(b)* Unggah berkas `.php` / `.docx` serta gambar berukuran $> 2\text{ MB}$ (mis. $3\text{ MB}$) $\to$ potret pesan penolakan format/ukuran maksimal $2\text{ MB}$.
+     * *(c)* Simpan produk uji dengan nama `<script>alert('XSS')</script>` (beserta foto valid) $\to$ pastikan saat `katalog.php` dimuat **tidak muncul kotak dialog alert** dan string tampil sebagai teks biasa berkat `htmlspecialchars()` (potret hasilnya, lalu hapus produk uji XSS tersebut).
+
+#### Langkah 4: Inspeksi Responsivitas `1366 × 768 px` (`TC-11`) & Verifikasi API Tanpa Sesi
+
+1. **`TC-11` (`AC-07` — *Positive Tata Letak Laptop Standar*):**
+   * Buka Chrome/Edge DevTools (`F12`) $\to$ aktifkan *Device Toolbar* (`Ctrl + Shift + M`) $\to$ atur resolusi tepat pada **`1366 × 768`**.
+   * Potret 3 halaman utama: `login.php`, `dashboard.php`, dan `katalog.php` (pastikan tombol **Edit** dan **Hapus** sejajar horizontal satu baris tanpa terpotong atau turun baris/*wrapping*).
+2. **Cicilan Skenario Negatif `TC-12` (Akses API Tanpa Sesi):**
+   * Pada jendela *Incognito* tanpa sesi login, buka tab **Network** di DevTools lalu akses `api/rekap_pesanan.php` $\to$ potret status **`401 Unauthorized`** beserta respons JSON `{"status":"error","message":"Autentikasi diperlukan."}`.
+
+#### Langkah 5: Pembaruan Dokumen LK 12.5 MPPL (`WBS 1.2`) & Penyiapan Instrumen UAT/SUS (`Aktivitas G`)
+
+1. **Afdila** memperbarui dokumen **Acceptance Document (`LK 12.5 MPPL` — khusus deliverable `WBS 1.2` Modul Inti Web Dashboard Penjual)** dengan menghapus label `SIMULASI` dan melampirkan bukti tangkapan layar aktual dari Langkah 2–4 karena ke-8 kriteria `AC-01` s.d. `AC-08` seluruhnya berfokus pada modul Web Dashboard.
+2. **Dea & Afdila** menyiapkan Google Form **Kuesioner SUS (*System Usability Scale*)** berisi 10 pernyataan baku skala Likert 1–5 (`WP 5.1.1`) serta lembar panduan skenario tugas UAT (`WP 4.1.1`) agar siap dijalankan begitu Mobile App selesai di `Tahap M-6`.
+
+### 12.3 Tahap 6 Gelombang 2 — Uji Integrasi Web–Mobile, UAT Lapangan, & Skor SUS *(Dikerjakan Setelah Mobile App Selesai di `Tahap M-6`)*
+
+#### Langkah 6: Uji Integrasi Nyata Mobile $\leftrightarrow$ Web (`TC-12` Aktual & Security Testing Pembeli `KI P10`)
+
+1. **Alur End-to-End Pesanan COD (`TC-12` Aktual):**
+   * Login pada **Mobile App Pembeli** menggunakan `uji_pembeli1@danusgo.ac.id` $\to$ cari produk milik `uji_penjual1` memakai filter lokasi gedung (`R-04`) $\to$ masukkan ke keranjang dan kirim pesanan melalui **Checkout COD** (`R-05`).
+   * Buka **Web Dashboard Penjual** sebagai `uji_penjual1`:
+     * Potret `dashboard.php` (4 *Stat Cards*, kartu rekap porsi harian bergambar, dan daftar pesanan COD terbaru terbarui akurat) beserta tab **Network DevTools** yang menampilkan `GET api/rekap_pesanan.php` berstatus **`200 OK`**.
+     * Buka `pesanan.php`, perbarui status pesanan secara bertahap (`Menunggu` $\to$ `Diproses` $\to$ `Selesai`), lalu potret perubahan status di Web, sinkronisasi status pada layar *Riwayat Pesanan* di Mobile App, serta halaman `log_aktivitas.php` (*read-only* memuat `UPDATE_ORDER_STATUS` tanpa kebocoran kredensial).
+2. **Eksekusi Uji Keamanan Sisi Pembeli & Checkout (`TC-04` & `TC-10` pada `LK P10 Keamanan Informasi`):**
+   * **`TC-04` KI P10 (`SR-03` — Anti-IDOR Profil Pembeli):** Menggunakan *Bearer Token* milik `uji_pembeli1`, kirim permintaan ke `api/pembeli_profil.php?id={id_pengguna_lain}` via Postman/cURL $\to$ pastikan permintaan lintas ID ditolak atau dikunci hanya pada profil pemilik token aktif (potret bukti request & response).
+   * **`TC-10` KI P10 (`SR-08` — Anti-Manipulasi Harga Checkout):** Kirim permintaan `POST api/pesanan_checkout.php` via Postman dengan menyisipkan atribut palsu `"harga": 1000` atau `"total_harga": 1000` untuk produk yang harga resminya `Rp 10.000` dengan `qty: 2` $\to$ pastikan server mengabaikan harga kiriman klien dan tetap menyimpan `total_harga = 20000` di tabel `orders` sesuai harga resmi katalog `products` (potret bukti payload Postman vs baris tabel `orders`).
+
+#### Langkah 7: Pelaksanaan UAT Lapangan (`WP 4.2.1`–`4.3.1`) & Evaluasi Skor SUS (`WP 5.2.1`–`5.2.2`)
+
+1. **Uji Coba Lapangan Terpandu (`Aktivitas H` — Target `Milestone M4`):** Pandu minimal **$\ge 5$ akun penjual aktif** (perwakilan panitia Danus ORMAWA/UKM di Web Dashboard) dan mahasiswa pembeli di Mobile App hingga tercatat minimal **$\ge 30$ transaksi COD nyata** pada basis data `danusgo_db`.
+2. **Pengukuran Efisiensi Waktu Charter P4:** Catat waktu rata-rata pencarian produk hingga *checkout* di Mobile App (target $< 1$ menit) serta waktu peninjauan rekapitulasi pesanan harian oleh panitia di Web Dashboard (target $< 5$ menit, efisiensi $\ge 80\%$ dibanding rekap manual $30\text{–}60$ menit).
+3. **Ekstraksi Bukti Log Transaksi (`WP 4.2.2`):** **Afdila** mengekspor data tabel `orders` dan `activity_logs` dari phpMyAdmin ke format **CSV / Excel** (dengan penyensoran data sensitif sesuai aturan Bagian 12.1) sebagai lampiran bukti teknis laporan akhir.
+4. **Survei & Tabulasi Skor SUS (`Aktivitas I` — Target `Milestone M5`):** Sebarkan Google Form **Kuesioner SUS** kepada responden penjual dan pembeli pasca-UAT, hitung skor akhir menggunakan formula standar SUS (kontribusi item ganjil $= x - 1$, item genap $= 5 - x$, $\text{Skor SUS} = \sum \text{kontribusi} \times 2{,}5$ dengan target kelulusan **$\ge 70\%$** sesuai `R-09`), lalu susun **Laporan Akhir UAT, Security Testing, & Evaluasi UX**.

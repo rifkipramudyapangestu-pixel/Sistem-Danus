@@ -27,4 +27,4 @@ Tersedia dalam format vektor SVG tajam di `assets/img/` untuk Web Dashboard maup
 - Tipografi resmi: **DM Sans** (judul & isi) + **DM Mono** (kode pesanan & angka), dimuat dari Google Fonts.
 
 ## Dokumentasi
-- Spesifikasi lengkap (PRD) tersedia di `docs/PRD_Web_Dashboard_Penjual_Danus.md`.
+- Spesifikasi lengkap **PRD v2.2** (Web Dashboard Penjual, Kontrak API & Roadmap Mobile App Pembeli, serta SOP Pengujian Tahap 6) tersedia di `docs/PRD_Web_Dashboard_Penjual_Danus.md`.
