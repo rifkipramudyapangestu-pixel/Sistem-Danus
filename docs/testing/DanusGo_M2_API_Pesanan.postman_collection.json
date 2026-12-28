@@ -1,0 +1,748 @@
+{
+  "info": {
+    "_postman_id": "e8f9b2c3-7d4a-4e2f-9a8b-2039485766m2",
+    "name": "DanusGo — Tahap M-2 REST API Checkout COD & Riwayat Pesanan",
+    "description": "Koleksi pengujian kontrak, transaksi atomik, anti-manipulasi harga (SR-08 / TC-10 KI P10), multi-seller split, dan anti-IDOR riwayat pesanan (SR-04) untuk Tahap M-2 (WP 1.3.4, WP 1.3.5, WP 1.4.1, R-05, R-06, R-10). Jalankan docs/testing/seed_produk_uji_m2.sql terlebih dahulu jika tabel products masih kosong.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost/Sistem-Danus/api"
+    },
+    {
+      "key": "buyer1_email",
+      "value": "uji_pembeli1@danusgo.ac.id"
+    },
+    {
+      "key": "buyer1_password",
+      "value": "Danus#2026"
+    },
+    {
+      "key": "buyer1_token",
+      "value": ""
+    },
+    {
+      "key": "buyer1_id",
+      "value": ""
+    },
+    {
+      "key": "buyer2_email",
+      "value": ""
+    },
+    {
+      "key": "buyer2_token",
+      "value": ""
+    },
+    {
+      "key": "buyer2_id",
+      "value": ""
+    },
+    {
+      "key": "prod1_id",
+      "value": ""
+    },
+    {
+      "key": "prod1_harga",
+      "value": ""
+    },
+    {
+      "key": "prod1_seller_id",
+      "value": ""
+    },
+    {
+      "key": "prod2_id",
+      "value": ""
+    },
+    {
+      "key": "prod2_harga",
+      "value": ""
+    },
+    {
+      "key": "other_seller_prod_id",
+      "value": ""
+    },
+    {
+      "key": "other_seller_prod_harga",
+      "value": ""
+    },
+    {
+      "key": "buyer1_order_id",
+      "value": ""
+    },
+    {
+      "key": "buyer1_kode_pesanan",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "M2-01 Prasyarat Ambil Produk Katalog Lintas Penjual (200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK pada GET /produk.php', function () { pm.response.to.have.status(200); });",
+              "const json = pm.response.json();",
+              "const list = Array.isArray(json.data) ? json.data : [];",
+              "pm.test('Tersedia minimal 2 produk katalog (jalankan docs/testing/seed_produk_uji_m2.sql bila kosong)', function () {",
+              "  pm.expect(list.length).to.be.at.least(2);",
+              "});",
+              "if (list.length >= 2) {",
+              "  const first = list[0];",
+              "  pm.collectionVariables.set('prod1_id', String(first.id));",
+              "  pm.collectionVariables.set('prod1_harga', String(first.harga));",
+              "  pm.collectionVariables.set('prod1_seller_id', String(first.seller_id));",
+              "  const sameSellerSecond = list.find(p => p.id !== first.id && p.seller_id === first.seller_id) || first;",
+              "  pm.collectionVariables.set('prod2_id', String(sameSellerSecond.id));",
+              "  pm.collectionVariables.set('prod2_harga', String(sameSellerSecond.harga));",
+              "  const diffSeller = list.find(p => p.seller_id !== first.seller_id);",
+              "  pm.test('Tersedia produk dari minimal 2 penjual berbeda untuk uji Multi-Seller Split M2-06', function () {",
+              "    pm.expect(diffSeller, 'Jalankan seed_produk_uji_m2.sql agar ada produk dari 2 penjual berbeda').to.be.an('object');",
+              "  });",
+              "  if (diffSeller) {",
+              "    pm.collectionVariables.set('other_seller_prod_id', String(diffSeller.id));",
+              "    pm.collectionVariables.set('other_seller_prod_harga', String(diffSeller.harga));",
+              "  }",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/produk.php",
+          "host": ["{{base_url}}"],
+          "path": ["produk.php"]
+        }
+      }
+    },
+    {
+      "name": "M2-02 Prasyarat Siapkan Token Pembeli 1 & Pembeli 2 (Uji Isolasi)",
+      "item": [
+        {
+          "name": "M2-02a Login Pembeli 1 Seed (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login Pembeli 1 => 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('buyer1_token', json.data.access_token);",
+                  "pm.collectionVariables.set('buyer1_id', String(json.data.user.id));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{buyer1_email}}\",\n  \"password\": \"{{buyer1_password}}\",\n  \"device_name\": \"Postman M2 Buyer 1\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pembeli_login.php",
+              "host": ["{{base_url}}"],
+              "path": ["pembeli_login.php"]
+            }
+          }
+        },
+        {
+          "name": "M2-02b Register Pembeli 2 untuk Uji Anti-IDOR (201)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const email2 = 'uji_pembeli2_m2_' + Date.now() + '@danusgo.ac.id';",
+                  "pm.collectionVariables.set('buyer2_email', email2);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Register Pembeli 2 => 201 Created', function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_lengkap\": \"Uji Pembeli Kedua M2\",\n  \"email\": \"{{buyer2_email}}\",\n  \"no_wa\": \"081299887766\",\n  \"password\": \"Danus#2026\",\n  \"confirm_password\": \"Danus#2026\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pembeli_register.php",
+              "host": ["{{base_url}}"],
+              "path": ["pembeli_register.php"]
+            }
+          }
+        },
+        {
+          "name": "M2-02c Login Pembeli 2 & Simpan Token (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login Pembeli 2 => 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('buyer2_token', json.data.access_token);",
+                  "pm.collectionVariables.set('buyer2_id', String(json.data.user.id));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{buyer2_email}}\",\n  \"password\": \"Danus#2026\",\n  \"device_name\": \"Postman M2 Buyer 2\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pembeli_login.php",
+              "host": ["{{base_url}}"],
+              "path": ["pembeli_login.php"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "M2-03 Checkout Tanpa Bearer Token Ditolak (401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 401 Unauthorized', function () { pm.response.to.have.status(401); });",
+              "pm.test('Status error', function () { pm.expect(pm.response.json().status).to.eql('error'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titik_cod\": \"Gedung TI Lantai 2\",\n  \"items\": [{ \"product_id\": {{prod1_id}}, \"qty\": 1 }]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/pesanan_checkout.php",
+          "host": ["{{base_url}}"],
+          "path": ["pesanan_checkout.php"]
+        }
+      }
+    },
+    {
+      "name": "M2-04 Checkout Valid 1 Penjual + Penggabungan Item Duplikat (201)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 201 Created', function () { pm.response.to.have.status(201); });",
+              "const json = pm.response.json();",
+              "const p1Harga = Number(pm.collectionVariables.get('prod1_harga'));",
+              "const expectedTotal = p1Harga * 3;",
+              "pm.test('Format kode_pesanan DNG-YYYYMMDD-XXXXXX, status Menunggu, & penggabungan qty akurat', function () {",
+              "  pm.expect(json.status).to.eql('success');",
+              "  pm.expect(json.data.orders).to.be.an('array').with.lengthOf(1);",
+              "  const ord = json.data.orders[0];",
+              "  pm.expect(ord.kode_pesanan).to.match(/^DNG-\\d{8}-[A-F0-9]{6}$/);",
+              "  pm.expect(ord.status_pesanan).to.eql('Menunggu');",
+              "  pm.expect(ord.metode_bayar).to.eql('COD');",
+              "  pm.expect(ord.total_harga).to.eql(expectedTotal);",
+              "  pm.expect(ord.items).to.be.an('array').with.lengthOf(1);",
+              "  pm.expect(ord.items[0].qty).to.eql(3);",
+              "  pm.expect(ord.items[0].subtotal).to.eql(expectedTotal);",
+              "  pm.expect(ord.seller.wa_url).to.include('https://wa.me/');",
+              "});",
+              "if (json.data && Array.isArray(json.data.orders) && json.data.orders[0]) {",
+              "  pm.collectionVariables.set('buyer1_order_id', String(json.data.orders[0].id));",
+              "  pm.collectionVariables.set('buyer1_kode_pesanan', json.data.orders[0].kode_pesanan);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{buyer1_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titik_cod\": \"Gedung TI Lantai 2 - Depan Lab RPL\",\n  \"items\": [\n    { \"product_id\": {{prod1_id}}, \"qty\": 2 },\n    { \"product_id\": {{prod1_id}}, \"qty\": 1 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/pesanan_checkout.php",
+          "host": ["{{base_url}}"],
+          "path": ["pesanan_checkout.php"]
+        }
+      }
+    },
+    {
+      "name": "M2-05 Uji Keamanan SR-08 (TC-10 KI P10) Anti-Manipulasi Harga & Status (201)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 201 Created (server mengabaikan harga palsu, bukan percaya klien)', function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "const json = pm.response.json();",
+              "const officialPrice = Number(pm.collectionVariables.get('prod1_harga'));",
+              "const expectedOfficialTotal = officialPrice * 2;",
+              "pm.test('SR-08 / TC-10 KI P10: total_harga wajib dihitung dari DB resmi & status tetap Menunggu', function () {",
+              "  const ord = json.data.orders[0];",
+              "  pm.expect(ord.items[0].harga_satuan).to.eql(officialPrice);",
+              "  pm.expect(ord.total_harga).to.eql(expectedOfficialTotal);",
+              "  pm.expect(ord.total_harga).to.not.eql(100);",
+              "  pm.expect(ord.status_pesanan).to.eql('Menunggu');",
+              "  pm.expect(ord.metode_bayar).to.eql('COD');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{buyer1_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titik_cod\": \"Lobby Gedung Utama PNC\",\n  \"total_harga\": 100,\n  \"status_pesanan\": \"Selesai\",\n  \"metode_bayar\": \"GRATIS\",\n  \"items\": [\n    {\n      \"product_id\": {{prod1_id}},\n      \"qty\": 2,\n      \"harga\": 50,\n      \"harga_satuan\": 50,\n      \"subtotal\": 100\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/pesanan_checkout.php",
+          "host": ["{{base_url}}"],
+          "path": ["pesanan_checkout.php"]
+        }
+      }
+    },
+    {
+      "name": "M2-06 Checkout Keranjang Lintas 2 Penjual / Multi-Seller Split (201)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 201 Created', function () { pm.response.to.have.status(201); });",
+              "const json = pm.response.json();",
+              "const h1 = Number(pm.collectionVariables.get('prod1_harga'));",
+              "const hOther = Number(pm.collectionVariables.get('other_seller_prod_harga'));",
+              "pm.test('Otomatis memecah menjadi 2 pesanan terpisah per seller_id dengan kode unik', function () {",
+              "  pm.expect(json.data.summary.jumlah_pesanan).to.eql(2);",
+              "  pm.expect(json.data.summary.grand_total_harga).to.eql(h1 + hOther);",
+              "  pm.expect(json.data.orders).to.be.an('array').with.lengthOf(2);",
+              "  pm.expect(json.data.orders[0].kode_pesanan).to.not.eql(json.data.orders[1].kode_pesanan);",
+              "  pm.expect(json.data.orders[0].seller.id).to.not.eql(json.data.orders[1].seller.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{buyer1_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titik_cod\": \"Kantin Kampus PNC\",\n  \"items\": [\n    { \"product_id\": {{prod1_id}}, \"qty\": 1 },\n    { \"product_id\": {{other_seller_prod_id}}, \"qty\": 1 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/pesanan_checkout.php",
+          "host": ["{{base_url}}"],
+          "path": ["pesanan_checkout.php"]
+        }
+      }
+    },
+    {
+      "name": "M2-07 Checkout Gagal Validasi Boundary titik_cod & qty <= 0 (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 400 Bad Request', function () { pm.response.to.have.status(400); });",
+              "const json = pm.response.json();",
+              "pm.test('Mengembalikan objek errors validasi', function () {",
+              "  pm.expect(json.status).to.eql('error');",
+              "  pm.expect(json.errors).to.be.an('object');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{buyer1_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titik_cod\": \"GD\",\n  \"items\": [\n    { \"product_id\": {{prod1_id}}, \"qty\": 0 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/pesanan_checkout.php",
+          "host": ["{{base_url}}"],
+          "path": ["pesanan_checkout.php"]
+        }
+      }
+    },
+    {
+      "name": "M2-08 Checkout Produk Tidak Terdaftar Ditolak Atomik (404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 404 Not Found', function () { pm.response.to.have.status(404); });",
+              "pm.test('Status error tanpa menyimpan pesanan parsial', function () {",
+              "  pm.expect(pm.response.json().status).to.eql('error');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{buyer1_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titik_cod\": \"Gedung TI Lantai 2\",\n  \"items\": [\n    { \"product_id\": {{prod1_id}}, \"qty\": 1 },\n    { \"product_id\": 999999, \"qty\": 1 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/pesanan_checkout.php",
+          "host": ["{{base_url}}"],
+          "path": ["pesanan_checkout.php"]
+        }
+      }
+    },
+    {
+      "name": "M2-09 Checkout Spoofing buyer_id Pengguna Lain Ditolak (403)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 403 Forbidden (Anti-Spoofing buyer_id)', function () { pm.response.to.have.status(403); });",
+              "pm.test('Status error', function () { pm.expect(pm.response.json().status).to.eql('error'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{buyer1_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"buyer_id\": {{buyer2_id}},\n  \"titik_cod\": \"Gedung TI Lantai 2\",\n  \"items\": [\n    { \"product_id\": {{prod1_id}}, \"qty\": 1 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/pesanan_checkout.php",
+          "host": ["{{base_url}}"],
+          "path": ["pesanan_checkout.php"]
+        }
+      }
+    },
+    {
+      "name": "M2-10 Metode HTTP Salah di Checkout (405)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 405 Method Not Allowed', function () { pm.response.to.have.status(405); });",
+              "pm.test('Header Allow berisi POST', function () { pm.expect(pm.response.headers.get('Allow')).to.include('POST'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/pesanan_checkout.php",
+          "host": ["{{base_url}}"],
+          "path": ["pesanan_checkout.php"]
+        }
+      }
+    },
+    {
+      "name": "M2-11 Riwayat Pesanan Tanpa Bearer Token Ditolak (401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 401 Unauthorized', function () { pm.response.to.have.status(401); });",
+              "pm.test('Status error', function () { pm.expect(pm.response.json().status).to.eql('error'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/pesanan_riwayat.php",
+          "host": ["{{base_url}}"],
+          "path": ["pesanan_riwayat.php"]
+        }
+      }
+    },
+    {
+      "name": "M2-12 Baca Riwayat Pesanan Milik Sendiri & Verifikasi Struktur (200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+              "const json = pm.response.json();",
+              "const b1Id = Number(pm.collectionVariables.get('buyer1_id'));",
+              "const targetOrderId = Number(pm.collectionVariables.get('buyer1_order_id'));",
+              "pm.test('Memuat counts status, rincian items, kontak WA penjual, & hanya pesanan milik Pembeli 1', function () {",
+              "  pm.expect(json.status).to.eql('success');",
+              "  pm.expect(json.data.counts).to.be.an('object');",
+              "  pm.expect(json.data.counts.semua).to.be.at.least(3);",
+              "  pm.expect(json.data.orders).to.be.an('array');",
+              "  json.data.orders.forEach(function (ord) {",
+              "    pm.expect(ord.buyer_id).to.eql(b1Id);",
+              "    pm.expect(ord.seller).to.not.have.property('password_hash');",
+              "    pm.expect(ord.seller.wa_url).to.include('https://wa.me/');",
+              "    pm.expect(ord.items).to.be.an('array').that.is.not.empty;",
+              "  });",
+              "  const found = json.data.orders.find(o => o.id === targetOrderId);",
+              "  pm.expect(found).to.be.an('object');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{buyer1_token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/pesanan_riwayat.php",
+          "host": ["{{base_url}}"],
+          "path": ["pesanan_riwayat.php"]
+        }
+      }
+    },
+    {
+      "name": "M2-13 Filter Status Riwayat Valid (200) & Status Tidak Valid (400)",
+      "item": [
+        {
+          "name": "M2-13a Filter ?status=Menunggu Valid (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Seluruh baris hasil filter memiliki status_pesanan === Menunggu', function () {",
+                  "  pm.expect(json.data.filters.status).to.eql('Menunggu');",
+                  "  json.data.orders.forEach(o => pm.expect(o.status_pesanan).to.eql('Menunggu'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{buyer1_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pesanan_riwayat.php?status=Menunggu",
+              "host": ["{{base_url}}"],
+              "path": ["pesanan_riwayat.php"],
+              "query": [{ "key": "status", "value": "Menunggu" }]
+            }
+          }
+        },
+        {
+          "name": "M2-13b Filter ?status=BatalPalsu Ditolak (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request untuk status di luar ENUM', function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{buyer1_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pesanan_riwayat.php?status=BatalPalsu",
+              "host": ["{{base_url}}"],
+              "path": ["pesanan_riwayat.php"],
+              "query": [{ "key": "status", "value": "BatalPalsu" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "M2-14 Uji Anti-IDOR Riwayat Pesanan Lintas Pembeli (403 — SR-04)",
+      "item": [
+        {
+          "name": "M2-14a Pembeli 2 Mengakses ?order_id Milik Pembeli 1 Ditolak (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403 Forbidden saat mengakses order_id pembeli lain', function () { pm.response.to.have.status(403); });",
+                  "pm.test('Status error', function () { pm.expect(pm.response.json().status).to.eql('error'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{buyer2_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pesanan_riwayat.php?order_id={{buyer1_order_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["pesanan_riwayat.php"],
+              "query": [{ "key": "order_id", "value": "{{buyer1_order_id}}" }]
+            }
+          }
+        },
+        {
+          "name": "M2-14b Pembeli 2 Menyisipkan ?buyer_id Milik Pembeli 1 Ditolak (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403 Forbidden saat menyisipkan buyer_id pembeli lain', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{buyer2_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pesanan_riwayat.php?buyer_id={{buyer1_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["pesanan_riwayat.php"],
+              "query": [{ "key": "buyer_id", "value": "{{buyer1_id}}" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "M2-15 Filter order_id Tidak Terdaftar di Database (404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 404 Not Found', function () { pm.response.to.have.status(404); });",
+              "pm.test('Status error', function () { pm.expect(pm.response.json().status).to.eql('error'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{buyer1_token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/pesanan_riwayat.php?order_id=999999",
+          "host": ["{{base_url}}"],
+          "path": ["pesanan_riwayat.php"],
+          "query": [{ "key": "order_id", "value": "999999" }]
+        }
+      }
+    },
+    {
+      "name": "M2-16 Metode HTTP Salah di Riwayat Pesanan (405)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 405 Method Not Allowed', function () { pm.response.to.have.status(405); });",
+              "pm.test('Header Allow berisi GET', function () { pm.expect(pm.response.headers.get('Allow')).to.include('GET'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/pesanan_riwayat.php",
+          "host": ["{{base_url}}"],
+          "path": ["pesanan_riwayat.php"]
+        }
+      }
+    }
+  ]
+}
