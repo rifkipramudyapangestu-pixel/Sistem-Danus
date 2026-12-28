@@ -5,15 +5,17 @@
 declare(strict_types=1);
 
 /**
- * Catat aktivitas ke activity_logs. TIDAK PERNAH menyimpan password.
+ * Catat aktivitas ke activity_logs. TIDAK PERNAH menyimpan password maupun Bearer Token.
  *
  * @param PDO         $pdo
  * @param int|null    $userId        null jika guest / email tak terdaftar
  * @param string      $userRole      'penjual' | 'pembeli' | 'guest'
- * @param string      $actionType    LOGIN_SUCCESS|LOGIN_FAILED|ACCESS_DENIED|
+ * @param string      $actionType    REGISTER_SELLER|REGISTER_BUYER|LOGIN_SUCCESS|
+ *                                   LOGIN_FAILED|LOGOUT|ACCESS_DENIED|
+ *                                   UPDATE_BUYER_PROFILE|CHANGE_PASSWORD|
  *                                   CREATE_PRODUCT|UPDATE_PRODUCT|DELETE_PRODUCT|
- *                                   UPDATE_ORDER_STATUS
- * @param string|null $targetTable   'users'|'products'|'orders'|null
+ *                                   CREATE_ORDER|UPDATE_ORDER_STATUS
+ * @param string|null $targetTable   'users'|'api_tokens'|'products'|'orders'|null
  * @param int|null    $targetId
  * @param array|null  $oldValue      snapshot lama (akan di-JSON-kan)
  * @param array|null  $newValue      snapshot baru (akan di-JSON-kan)
@@ -67,7 +69,7 @@ function catatLogAktivitas(
 }
 
 /**
- * Hapus field sensitif secara rekursif dari payload sebelum disimpan (SR-06: tanpa password).
+ * Hapus field sensitif secara rekursif dari payload sebelum disimpan (SR-06 & DD-06: tanpa password/token).
  */
 function _sanitizeLogPayload(?array $payload): ?array
 {
@@ -75,7 +77,22 @@ function _sanitizeLogPayload(?array $payload): ?array
         return null;
     }
 
-    $forbidden = ['password', 'password_hash', 'confirm_password', 'csrf_token'];
+    $forbidden = [
+        'password',
+        'password_hash',
+        'confirm_password',
+        'current_password',
+        'old_password',
+        'new_password',
+        'confirm_new_password',
+        'csrf_token',
+        'token',
+        'access_token',
+        'bearer_token',
+        'refresh_token',
+        'token_hash',
+        'authorization',
+    ];
     foreach ($payload as $key => $value) {
         if (is_string($key) && in_array(strtolower($key), $forbidden, true)) {
             unset($payload[$key]);

@@ -1,0 +1,658 @@
+{
+  "info": {
+    "_postman_id": "d4e5a1b2-9c3f-4d1e-8b7a-1029384756m1",
+    "name": "DanusGo — Tahap M-1 REST API Pembeli & Token",
+    "description": "Koleksi pengujian kontrak dan keamanan Tahap M-1 (WP 1.4.1, DD-06, SR-01, SR-02, SR-03, SR-06, SR-07, BARU-2). Mencakup verifikasi HTTP 200, 201, 400, 401, 403, 405, 409, dan 429.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost/Sistem-Danus/api"
+    },
+    {
+      "key": "buyer_seed_email",
+      "value": "uji_pembeli1@danusgo.ac.id"
+    },
+    {
+      "key": "buyer_seed_password",
+      "value": "Danus#2026"
+    },
+    {
+      "key": "seller_seed_email",
+      "value": "uji_penjual1@danusgo.ac.id"
+    },
+    {
+      "key": "seller_seed_password",
+      "value": "Danus#2026"
+    },
+    {
+      "key": "buyer_token",
+      "value": ""
+    },
+    {
+      "key": "new_buyer_email",
+      "value": ""
+    },
+    {
+      "key": "other_user_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "M1-01 Register Pembeli Valid + Uji Secure Defaults (201)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const uniqueEmail = 'uji_pembeli_' + Date.now() + '@danusgo.ac.id';",
+              "pm.collectionVariables.set('new_buyer_email', uniqueEmail);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 201 Created', function () { pm.response.to.have.status(201); });",
+              "const json = pm.response.json();",
+              "pm.test('Status success & role dikunci sebagai pembeli (abaikan role penjual dari klien)', function () {",
+              "  pm.expect(json.status).to.eql('success');",
+              "  pm.expect(json.data.user.role).to.eql('pembeli');",
+              "  pm.expect(json.data.user).to.not.have.property('password_hash');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_lengkap\": \"Uji Pembeli Baru\",\n  \"email\": \"{{new_buyer_email}}\",\n  \"no_wa\": \"081234567899\",\n  \"password\": \"Danus#2026\",\n  \"confirm_password\": \"Danus#2026\",\n  \"role\": \"penjual\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/pembeli_register.php",
+          "host": ["{{base_url}}"],
+          "path": ["pembeli_register.php"]
+        }
+      }
+    },
+    {
+      "name": "M1-02 Register Gagal Validasi Boundary Sandi 7 Karakter (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 400 Bad Request', function () { pm.response.to.have.status(400); });",
+              "const json = pm.response.json();",
+              "pm.test('Memuat status error dan detail field errors', function () {",
+              "  pm.expect(json.status).to.eql('error');",
+              "  pm.expect(json.errors).to.be.an('object');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_lengkap\": \"AB\",\n  \"email\": \"bukan-email\",\n  \"no_wa\": \"123\",\n  \"password\": \"Danus26\",\n  \"confirm_password\": \"Danus26\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/pembeli_register.php",
+          "host": ["{{base_url}}"],
+          "path": ["pembeli_register.php"]
+        }
+      }
+    },
+    {
+      "name": "M1-03 Register Email Duplikat (409)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 409 Conflict', function () { pm.response.to.have.status(409); });",
+              "pm.test('Status error', function () { pm.expect(pm.response.json().status).to.eql('error'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_lengkap\": \"Duplikat Pembeli\",\n  \"email\": \"{{buyer_seed_email}}\",\n  \"no_wa\": \"081234560003\",\n  \"password\": \"Danus#2026\",\n  \"confirm_password\": \"Danus#2026\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/pembeli_register.php",
+          "host": ["{{base_url}}"],
+          "path": ["pembeli_register.php"]
+        }
+      }
+    },
+    {
+      "name": "M1-04 Login Akun Penjual Ditolak di API Pembeli (403)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 403 Forbidden', function () { pm.response.to.have.status(403); });",
+              "const json = pm.response.json();",
+              "pm.test('Tidak menerbitkan access_token untuk role penjual', function () {",
+              "  pm.expect(json.status).to.eql('error');",
+              "  pm.expect(json.data).to.be.undefined;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{seller_seed_email}}\",\n  \"password\": \"{{seller_seed_password}}\",\n  \"device_name\": \"Postman QA\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/pembeli_login.php",
+          "host": ["{{base_url}}"],
+          "path": ["pembeli_login.php"]
+        }
+      }
+    },
+    {
+      "name": "M1-05 Login Sandi Salah Pesan Generik (401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 401 Unauthorized', function () { pm.response.to.have.status(401); });",
+              "const json = pm.response.json();",
+              "pm.test('Pesan generik tanpa membocorkan komponen salah', function () {",
+              "  pm.expect(json.status).to.eql('error');",
+              "  pm.expect(json.message).to.eql('Email atau kata sandi salah.');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{buyer_seed_email}}\",\n  \"password\": \"SandiSalah#999\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/pembeli_login.php",
+          "host": ["{{base_url}}"],
+          "path": ["pembeli_login.php"]
+        }
+      }
+    },
+    {
+      "name": "M1-06 Login Pembeli Valid & Simpan Bearer Token (200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+              "const json = pm.response.json();",
+              "pm.test('Mengembalikan Bearer Token 64 hex & profil tanpa password_hash', function () {",
+              "  pm.expect(json.status).to.eql('success');",
+              "  pm.expect(json.data.token_type).to.eql('Bearer');",
+              "  pm.expect(json.data.access_token).to.match(/^[a-f0-9]{64}$/i);",
+              "  pm.expect(json.data.expires_at).to.be.a('string');",
+              "  pm.expect(json.data.user.role).to.eql('pembeli');",
+              "  pm.expect(json.data.user).to.not.have.property('password_hash');",
+              "});",
+              "pm.collectionVariables.set('buyer_token', json.data.access_token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{buyer_seed_email}}\",\n  \"password\": \"{{buyer_seed_password}}\",\n  \"device_name\": \"Postman QA Client\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/pembeli_login.php",
+          "host": ["{{base_url}}"],
+          "path": ["pembeli_login.php"]
+        }
+      }
+    },
+    {
+      "name": "M1-07 Akses Profil Tanpa Bearer Token (401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 401 Unauthorized', function () { pm.response.to.have.status(401); });",
+              "pm.test('Status error', function () { pm.expect(pm.response.json().status).to.eql('error'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/pembeli_profil.php",
+          "host": ["{{base_url}}"],
+          "path": ["pembeli_profil.php"]
+        }
+      }
+    },
+    {
+      "name": "M1-08 Baca Profil Pembeli Sendiri Dengan Token Valid (200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+              "const json = pm.response.json();",
+              "pm.test('Profil sesuai pembeli aktif tanpa password_hash', function () {",
+              "  pm.expect(json.status).to.eql('success');",
+              "  pm.expect(json.data.user.email).to.eql(pm.collectionVariables.get('buyer_seed_email'));",
+              "  pm.expect(json.data.user).to.not.have.property('password_hash');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/pembeli_profil.php",
+          "host": ["{{base_url}}"],
+          "path": ["pembeli_profil.php"]
+        }
+      }
+    },
+    {
+      "name": "M1-09 Uji Anti-IDOR Profil Lintas Akun ?id=1 (403)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 403 Forbidden (Anti-IDOR SR-03 / TC-04 KI P10)', function () { pm.response.to.have.status(403); });",
+              "pm.test('Status error', function () { pm.expect(pm.response.json().status).to.eql('error'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/pembeli_profil.php?id={{other_user_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["pembeli_profil.php"],
+          "query": [
+            { "key": "id", "value": "{{other_user_id}}" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "M1-10 Update Profil Pembeli Valid (200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+              "const json = pm.response.json();",
+              "pm.test('Nama & no_wa terbarui dengan aman', function () {",
+              "  pm.expect(json.status).to.eql('success');",
+              "  pm.expect(json.data.user.nama_lengkap).to.eql('Uji Pembeli 1');",
+              "  pm.expect(json.data.user.no_wa).to.eql('081234560003');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_lengkap\": \"Uji Pembeli 1\",\n  \"no_wa\": \"081234560003\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/pembeli_profil.php",
+          "host": ["{{base_url}}"],
+          "path": ["pembeli_profil.php"]
+        }
+      }
+    },
+    {
+      "name": "M1-11 Update Profil Gagal Validasi no_wa (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 400 Bad Request', function () { pm.response.to.have.status(400); });",
+              "pm.test('Mengembalikan errors validasi', function () { pm.expect(pm.response.json().status).to.eql('error'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_lengkap\": \"Uji Pembeli 1\",\n  \"no_wa\": \"bukan-nomor-wa\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/pembeli_profil.php",
+          "host": ["{{base_url}}"],
+          "path": ["pembeli_profil.php"]
+        }
+      }
+    },
+    {
+      "name": "M1-12 Logout Pembeli & Cabut Token di Server (200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('Status success', function () { pm.expect(pm.response.json().status).to.eql('success'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/pembeli_logout.php",
+          "host": ["{{base_url}}"],
+          "path": ["pembeli_logout.php"]
+        }
+      }
+    },
+    {
+      "name": "M1-13 Pakai Ulang Token Pasca-Logout Ditolak (401 — BARU-2)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 401 Unauthorized setelah logout (BARU-2)', function () { pm.response.to.have.status(401); });",
+              "pm.test('Status error', function () { pm.expect(pm.response.json().status).to.eql('error'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{buyer_token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/pembeli_profil.php",
+          "host": ["{{base_url}}"],
+          "path": ["pembeli_profil.php"]
+        }
+      }
+    },
+    {
+      "name": "M1-14 Uji Lockout 5x Gagal Login + Percobaan ke-6 Sandi Benar (429)",
+      "item": [
+        {
+          "name": "M1-14a Gagal Login ke-1 (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Gagal ke-1 => 401 Unauthorized', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{new_buyer_email}}\",\n  \"password\": \"SalahKe1#\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pembeli_login.php",
+              "host": ["{{base_url}}"],
+              "path": ["pembeli_login.php"]
+            }
+          }
+        },
+        {
+          "name": "M1-14b Gagal Login ke-2 (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Gagal ke-2 => 401 Unauthorized', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{new_buyer_email}}\",\n  \"password\": \"SalahKe2#\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pembeli_login.php",
+              "host": ["{{base_url}}"],
+              "path": ["pembeli_login.php"]
+            }
+          }
+        },
+        {
+          "name": "M1-14c Gagal Login ke-3 (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Gagal ke-3 => 401 Unauthorized', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{new_buyer_email}}\",\n  \"password\": \"SalahKe3#\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pembeli_login.php",
+              "host": ["{{base_url}}"],
+              "path": ["pembeli_login.php"]
+            }
+          }
+        },
+        {
+          "name": "M1-14d Gagal Login ke-4 (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Gagal ke-4 => 401 Unauthorized', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{new_buyer_email}}\",\n  \"password\": \"SalahKe4#\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pembeli_login.php",
+              "host": ["{{base_url}}"],
+              "path": ["pembeli_login.php"]
+            }
+          }
+        },
+        {
+          "name": "M1-14e Gagal Login ke-5 Memicu Lockout 15 Menit (429)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Gagal ke-5 => 429 Too Many Requests (Lockout)', function () { pm.response.to.have.status(429); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Memuat retry_after_seconds > 0', function () { pm.expect(json.retry_after_seconds).to.be.above(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{new_buyer_email}}\",\n  \"password\": \"SalahKe5#\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pembeli_login.php",
+              "host": ["{{base_url}}"],
+              "path": ["pembeli_login.php"]
+            }
+          }
+        },
+        {
+          "name": "M1-14f Percobaan ke-6 Sandi BENAR Saat Terkunci Tetap Ditolak (429)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Percobaan ke-6 sandi benar saat terkunci tetap 429', function () { pm.response.to.have.status(429); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Tidak menerbitkan token saat terkunci', function () { pm.expect(json.data).to.be.undefined; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{new_buyer_email}}\",\n  \"password\": \"Danus#2026\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pembeli_login.php",
+              "host": ["{{base_url}}"],
+              "path": ["pembeli_login.php"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "M1-15 Metode HTTP Salah di Login (405)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 405 Method Not Allowed', function () { pm.response.to.have.status(405); });",
+              "pm.test('Header Allow berisi POST', function () { pm.expect(pm.response.headers.get('Allow')).to.include('POST'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/pembeli_login.php",
+          "host": ["{{base_url}}"],
+          "path": ["pembeli_login.php"]
+        }
+      }
+    }
+  ]
+}

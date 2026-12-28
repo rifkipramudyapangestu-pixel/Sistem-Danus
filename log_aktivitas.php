@@ -56,7 +56,22 @@ function danus_decode_audit_json(?string $rawJson): ?array
     }
 
     $sanitize = static function (array $data) use (&$sanitize): array {
-        $forbidden = ['password', 'password_hash', 'confirm_password', 'csrf_token'];
+        $forbidden = [
+            'password',
+            'password_hash',
+            'confirm_password',
+            'current_password',
+            'old_password',
+            'new_password',
+            'confirm_new_password',
+            'csrf_token',
+            'token',
+            'access_token',
+            'bearer_token',
+            'refresh_token',
+            'token_hash',
+            'authorization',
+        ];
         foreach ($data as $key => $val) {
             if (is_string($key) && in_array(strtolower($key), $forbidden, true)) {
                 unset($data[$key]);
