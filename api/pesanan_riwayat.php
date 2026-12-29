@@ -48,6 +48,12 @@ foreach (['buyer_id', 'user_id'] as $identityParam) {
 }
 
 // 2. Validasi parameter filter opsional: status, order_id (alias id), kode_pesanan
+if (array_key_exists('status', $_GET) && !is_string($_GET['status'])) {
+    danus_api_send_json(400, [
+        'status'  => 'error',
+        'message' => 'Parameter status hanya boleh Menunggu, Diproses, atau Selesai.',
+    ]);
+}
 $statusFilter = trim((string) ($_GET['status'] ?? ''));
 if ($statusFilter !== '' && !in_array($statusFilter, DANUS_ORDER_STATUSES, true)) {
     danus_api_send_json(400, [
@@ -75,6 +81,12 @@ if ($rawOrderId !== null && (!is_string($rawOrderId) || trim($rawOrderId) !== ''
     $orderIdFilter = (int) $validatedOrderId;
 }
 
+if (array_key_exists('kode_pesanan', $_GET) && !is_string($_GET['kode_pesanan'])) {
+    danus_api_send_json(400, [
+        'status'  => 'error',
+        'message' => 'Parameter kode_pesanan tidak valid.',
+    ]);
+}
 $kodePesananFilter = trim((string) ($_GET['kode_pesanan'] ?? ''));
 if ($kodePesananFilter !== '' && strlen($kodePesananFilter) > 30) {
     danus_api_send_json(400, [
