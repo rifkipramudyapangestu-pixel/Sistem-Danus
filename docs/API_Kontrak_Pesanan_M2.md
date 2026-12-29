@@ -6,7 +6,7 @@
 | **Tahap Roadmap** | **Tahap M-2** — *Endpoint Checkout COD Anti-Manipulasi & Riwayat Pesanan* (`PRD v2.2` Bab 11.3 & 11.4) |
 | **Branch Git** | `feature/api-pesanan` (dibuat dari `dev` pasca-merge Tahap M-1) |
 | **Penyusun Kontrak** | Rifki Pramudya Pangestu *(Project Manager & System Analyst — Kontrak API, Arsitektur Transaksi DB, Otorisasi & Audit)* |
-| **Implementor Utama** | Tatag Wildan Baihaqy *(Developer Implementor Tahap M-2 — menggantikan Hazel sesuai pembaruan PRD `v2.2`)* |
+| **Implementor Utama** | Hazel Ransy Krishna *(Backend Developer & Mobile App Developer)* |
 | **Acuan WBS & Keamanan** | `WP 1.3.4`, `WP 1.3.5`, `WP 1.4.1`, `R-05`, `R-06`, `R-08`, `R-10`, **`SR-08` (`TC-10` KI P10)**, `SR-04`, `SR-06`, `AR-03`, `DD-02`, `DD-04` |
 
 ---
@@ -19,7 +19,7 @@ Tahap M-2 menghubungkan transaksi keranjang belanja **Mobile App Pembeli** secar
 > **Tidak Ada Perubahan Skema DDL pada Tahap M-2:**  
 > Tabel `orders`, `order_items`, `products`, `users`, `activity_logs`, dan `api_tokens` yang ada di `danusgo_db.sql` sudah 100% mengakomodasi kebutuhan Tahap M-2. Untuk keperluan pengujian Postman lokal jika tabel `products` masih kosong, tersedia fixture opsional idempotent di `docs/testing/seed_produk_uji_m2.sql` (yang sengaja **tidak** mengisi produk ke `uji_penjual2` agar skenario *Empty State* `TC-06` tetap terjaga).
 
-### Berkas yang Dibangun oleh Tatag pada Tahap M-2
+### Berkas yang Dibangun oleh Hazel pada Tahap M-2
 1. `api/pesanan_checkout.php` — Endpoint `POST` terproteksi Bearer Token Pembeli untuk membuat pesanan COD baru secara atomik dengan kalkulasi ulang harga resmi dari database (`SR-08` / `TC-10` KI P10) dan pengelompokan otomatis per `seller_id`.
 2. `api/pesanan_riwayat.php` — Endpoint `GET` terproteksi Bearer Token Pembeli untuk membaca daftar & detail riwayat pesanan khusus milik pemilik token aktif (`WHERE o.buyer_id = :auth_user_id`, anti-IDOR `SR-04`) beserta kontak WhatsApp penjual untuk koordinasi COD.
 
@@ -362,16 +362,16 @@ Rifki telah menyiapkan fixture produk uji idempotent di `docs/testing/seed_produ
 | **M2-16** | `POST /pesanan_riwayat.php` | Metode HTTP salah pada endpoint riwayat | `405` | Mengembalikan `405` + header `Allow: GET` |
 
 ### Checklist Security Code Review Gate (Sebelum Merge `feature/api-pesanan` $\to$ `dev`)
-- [ ] 100% kueri SQL memakai **PDO Prepared Statement** (`$pdo->prepare()` + `execute()`).
-- [ ] **Kalkulasi harga 100% di sisi server (`SR-08` / `TC-10` KI P10):** `harga_satuan` selalu diambil dari `products.harga`, bukan dari payload request klien.
-- [ ] **Transaksi PDO atomik:** `orders`, `order_items`, dan `catatLogAktivitas(..., 'CREATE_ORDER', ..., true)` berada dalam satu `beginTransaction()` / `commit()` dengan `rollBack()` saat gagal.
-- [ ] **Anti-IDOR ketat (`SR-04`):** `buyer_id` selalu berasal dari `$auth['user']['id']`; percobaan akses `?order_id=` / `?id=` / `?kode_pesanan=` / `?buyer_id=` milik pengguna lain ditolak `403` + `ACCESS_DENIED`.
-- [ ] **Sinkronisasi Web Dashboard terverifikasi:** Pesanan hasil checkout API tampil akurat di `pesanan.php`, `dashboard.php`, dan `api/rekap_pesanan.php`.
-- [ ] Seluruh 16 skenario koleksi Postman `DanusGo_M2_API_Pesanan.postman_collection.json` berstatus **PASS**.
+- [x] 100% kueri SQL memakai **PDO Prepared Statement** (`$pdo->prepare()` + `execute()`).
+- [x] **Kalkulasi harga 100% di sisi server (`SR-08` / `TC-10` KI P10):** `harga_satuan` selalu diambil dari `products.harga`, bukan dari payload request klien.
+- [x] **Transaksi PDO atomik:** `orders`, `order_items`, dan `catatLogAktivitas(..., 'CREATE_ORDER', ..., true)` berada dalam satu `beginTransaction()` / `commit()` dengan `rollBack()` saat gagal.
+- [x] **Anti-IDOR ketat (`SR-04`):** `buyer_id` selalu berasal dari `$auth['user']['id']`; percobaan akses `?order_id=` / `?id=` / `?kode_pesanan=` / `?buyer_id=` milik pengguna lain ditolak `403` + `ACCESS_DENIED`.
+- [x] **Sinkronisasi Web Dashboard terverifikasi:** Pesanan hasil checkout API tampil akurat di `pesanan.php`, `dashboard.php`, dan `api/rekap_pesanan.php`.
+- [x] Seluruh 16 skenario koleksi Postman `DanusGo_M2_API_Pesanan.postman_collection.json` berstatus **PASS**.
 
 ---
 
-## 7. Panduan Langkah-Langkah Pengerjaan untuk Tatag (Implementor Tahap M-2)
+## 7. Panduan Langkah-Langkah Pengerjaan Implementor Tahap M-2 (Hazel)
 
 1. **Sinkronisasi Branch Ruang Kerja M-2:**
    ```powershell
