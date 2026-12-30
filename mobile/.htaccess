@@ -1,0 +1,8 @@
+# Blokir seluruh akses HTTP/Browser ke direktori source code Mobile App (SR-08 Security by Design)
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

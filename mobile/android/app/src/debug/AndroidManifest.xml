@@ -1,0 +1,11 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- The INTERNET permission is required for development (hot reload & local REST API). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- Izinkan HTTP lokal (http://10.0.2.2 atau IP Wi-Fi Laragon) HANYA pada build Debug.
+         Build Release tetap terkunci usesCleartextTraffic="false" (wajib HTTPS sesuai SR-08). -->
+    <application
+        android:usesCleartextTraffic="true"
+        tools:replace="android:usesCleartextTraffic"/>
+</manifest>
