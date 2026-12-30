@@ -16,3 +16,37 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# ============================================================
+# Artefak Build, Cache, & Kunci Rahasia Mobile App (mobile/)
+# ============================================================
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+mobile/.pub-cache/
+mobile/.pub/
+mobile/build/
+mobile/coverage/
+mobile/.env
+mobile/node_modules/
+mobile/.expo/
+
+# Android / Gradle build & local SDK config
+mobile/android/.gradle/
+mobile/android/app/build/
+mobile/android/build/
+mobile/android/captures/
+mobile/android/gradlew
+mobile/android/gradlew.bat
+mobile/android/local.properties
+mobile/android/key.properties
+mobile/android/**/GeneratedPluginRegistrant.java
+
+# Paket installer & kunci signing Android (dilarang masuk Git!)
+*.apk
+*.aab
+*.ap_
+*.dex
+*.jks
+*.keystore

@@ -1,11 +1,22 @@
-# DanusGo — Web Dashboard Penjual Sistem Danus Kemahasiswaan
+# DanusGo — Platform Digital Sentralisasi Pemasaran Danus Kemahasiswaan
 
-Platform Digital Sentralisasi Pemasaran Dana Usaha (Danus) Kemahasiswaan (Kelompok 4 — D4 TRPL Politeknik Negeri Cilacap).
+Repositori terpadu (*Monorepo*) untuk **Web Dashboard Penjual**, **REST API Terpusat**, dan **Mobile App Pembeli (Android)** pada proyek **DanusGo** (Kelompok 4 — D4 TRPL Politeknik Negeri Cilacap).
+
+## Peta Struktur Modul Repositori (Web vs API vs Mobile)
+
+| Area / Direktori | Platform | Keterangan Fungsi Utama |
+| :--- | :--- | :--- |
+| Root `*.php`, `includes/`, `assets/`, `uploads/` | **Web Dashboard Penjual** | Portal manajemen E-Katalog (CRUD), pemantauan pesanan COD, rekap otomatis harian, & log aktivitas khusus `role: penjual`. |
+| `api/` & `includes/api_token.php` | **Backend REST API Bersama** | Endpoint JSON terpusat yang melayani sinkronisasi `fetch()` Web Dashboard sekaligus autentikasi Bearer Token, katalog, checkout COD (`SR-08`), & riwayat pesanan Mobile App Pembeli. |
+| `mobile/` | **Mobile App Pembeli (Android)** | Proyek aplikasi Android (**Flutter / Dart**) khusus mahasiswa pembeli (`role: pembeli`). Dilindungi `mobile/.htaccess` agar kode sumber tidak dapat diakses melalui browser web server. Lihat `mobile/README.md`. |
+| `danusgo_db.sql` & `docs/migrations/` | **Basis Data Terpusat** | Skema MySQL `danusgo_db` (6 tabel: `users`, `products`, `orders`, `order_items`, `activity_logs`, `api_tokens`) + 3 akun *seed* uji. |
+| `docs/` | **Dokumentasi & Pengujian** | Dokumen spesifikasi **PRD v2.2**, kontrak REST API M-1 & M-2, koleksi uji otomatis Postman, dan dokumen penerimaan aktual Tahap 6. |
 
 ## Tech Stack
-- **Frontend:** Semantic HTML5, CSS3 (Flexbox & Grid), Vanilla JavaScript (DOM, Constraint Validation API, Fetch API)
-- **Backend:** PHP Native 8.x (PDO Prepared Statements, ekstensi `pdo_mysql` & `fileinfo`)
-- **Database:** MySQL (via Laragon / XAMPP)
+- **Web Penjual:** Semantic HTML5, CSS3 (Flexbox & Grid, gaya *Cococart*), Vanilla JavaScript (`fetch()`, DOM API)
+- **Backend & API:** PHP Native 8.x (PDO Prepared Statements & Transactions, SHA-256 Bearer Token, Audit Logger)
+- **Mobile Pembeli (`mobile/`):** Flutter 3.x (Dart, Android `.apk`, `http`, `flutter_secure_storage` untuk `DD-06`)
+- **Database:** MySQL / MariaDB (`danusgo_db` via Laragon / XAMPP)
 
 ## Setup Lokal untuk Anggota Tim
 1. Clone repositori ke folder web root (`C:\laragon\www\` atau `C:\xampp\htdocs\`).
