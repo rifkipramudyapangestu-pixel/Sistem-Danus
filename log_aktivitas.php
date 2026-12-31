@@ -208,7 +208,7 @@ require_once __DIR__ . '/includes/header.php';
     <div class="catalog-toolbar">
         <div>
             <h2 id="auditLogTitle" class="table-card-title">Riwayat Audit Aktivitas (Read-Only)</h2>
-            <p class="table-card-subtitle">Jejak autentikasi, pengelolaan katalog, pembaruan pesanan COD, dan penolakan akses.</p>
+            <p class="table-card-subtitle">Jejak autentikasi, pengelolaan katalog, pembaruan pesanan, dan penolakan akses.</p>
         </div>
 
         <form method="GET" action="log_aktivitas.php" class="table-toolbar" role="search" aria-label="Filter Log Aktivitas">

@@ -255,7 +255,7 @@ require_once __DIR__ . '/includes/header.php';
 
             <div class="auth-panel-head">
                 <h2 class="auth-panel-title">Masuk ke Portal Penjual</h2>
-                <p class="auth-panel-desc">Gunakan akun penjual ORMAWA/UKM untuk mengelola katalog dan pesanan COD.</p>
+                <p class="auth-panel-desc">Gunakan akun penjual ORMAWA/UKM untuk mengelola katalog dan pesanan masuk.</p>
             </div>
 
             <?php if ($statusBanner !== null): ?>

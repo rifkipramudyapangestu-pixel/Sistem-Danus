@@ -246,23 +246,23 @@ try {
     }
 } catch (PDOException $e) {
     error_log('Fetch orders failed: ' . $e->getMessage());
-    $loadError = 'Gagal memuat daftar pesanan COD. Silakan muat ulang halaman.';
+    $loadError = 'Gagal memuat daftar pesanan masuk. Silakan muat ulang halaman.';
 }
 
 $hasActiveFilter    = ($filterStatus !== '' || $searchQuery !== '');
 $pendingOrdersCount = $statusCounts['Menunggu'];
 $csrfToken          = generate_csrf_token();
 
-$pageTitle   = 'Pesanan COD — DanusGo';
+$pageTitle   = 'Pesanan Masuk — DanusGo';
 $activeMenu  = 'pesanan';
-$headerTitle = 'Pesanan Masuk & Rekap COD';
+$headerTitle = 'Pesanan Masuk';
 
 require_once __DIR__ . '/includes/header.php';
 ?>
-<section class="page-header" aria-label="Ringkasan Pesanan COD">
+<section class="page-header" aria-label="Ringkasan Pesanan Masuk">
     <div>
         <p class="page-subtitle">
-            Kelola pesanan masuk COD milik <strong><?php echo danusEscape($_SESSION['nama_organisasi'] ?: 'toko Anda'); ?></strong>.
+            Kelola pesanan masuk milik <strong><?php echo danusEscape($_SESSION['nama_organisasi'] ?: 'toko Anda'); ?></strong>.
             Total pesanan: <strong><?php echo danusEscape($statusCounts['Semua']); ?></strong>
             (<?php echo danusEscape($statusCounts['Menunggu']); ?> Menunggu).
         </p>
@@ -286,7 +286,7 @@ require_once __DIR__ . '/includes/header.php';
     <div class="orders-filter-bar">
         <div class="orders-filter-top">
             <div>
-                <h2 id="ordersTableTitle" class="table-card-title">Daftar Pesanan Masuk COD</h2>
+                <h2 id="ordersTableTitle" class="table-card-title">Daftar Pesanan Masuk</h2>
                 <p class="table-card-subtitle">Hanya transaksi dan kontak pembeli yang terkait pesanan Anda yang ditampilkan (SR-04).</p>
             </div>
 
@@ -312,7 +312,7 @@ require_once __DIR__ . '/includes/header.php';
             </nav>
         </div>
 
-        <form method="GET" action="pesanan.php" class="orders-filter-controls" role="search" aria-label="Pencarian Pesanan COD">
+        <form method="GET" action="pesanan.php" class="orders-filter-controls" role="search" aria-label="Pencarian Pesanan Masuk">
             <?php if ($filterStatus !== ''): ?>
                 <input type="hidden" name="status" value="<?php echo danusEscape($filterStatus); ?>">
             <?php endif; ?>
@@ -322,8 +322,8 @@ require_once __DIR__ . '/includes/header.php';
                     name="q"
                     class="search-input"
                     value="<?php echo danusEscape($searchQuery); ?>"
-                    placeholder="Cari kode, pembeli, atau titik COD..."
-                    aria-label="Cari kode pesanan, nama pembeli, atau titik COD"
+                    placeholder="Cari kode, pembeli, atau titik temu..."
+                    aria-label="Cari kode pesanan, nama pembeli, atau titik temu"
                 >
                 <button type="submit" class="btn btn--secondary">Cari</button>
                 <?php if ($hasActiveFilter): ?>
@@ -335,9 +335,9 @@ require_once __DIR__ . '/includes/header.php';
 
     <?php if ($statusCounts['Semua'] === 0 && $loadError === ''): ?>
         <div class="empty-state" role="status">
-            <h3 class="empty-state-title">Belum Ada Pesanan COD Masuk</h3>
+            <h3 class="empty-state-title">Belum Ada Pesanan Masuk</h3>
             <p class="empty-state-desc">
-                Pesanan COD dari mahasiswa untuk produk Anda akan muncul di halaman ini agar Anda dapat memproses dan memperbarui statusnya.
+                Pesanan dari mahasiswa untuk produk Anda akan muncul di halaman ini agar Anda dapat memproses dan memperbarui statusnya.
             </p>
             <a href="katalog.php" class="btn btn--primary">Periksa Katalog Produk</a>
         </div>
@@ -345,7 +345,7 @@ require_once __DIR__ . '/includes/header.php';
         <div class="empty-state" role="status">
             <h3 class="empty-state-title">Pesanan Tidak Ditemukan</h3>
             <p class="empty-state-desc">
-                Tidak ada pesanan COD yang cocok dengan filter status atau kata kunci pencarian saat ini.
+                Tidak ada pesanan yang cocok dengan filter status atau kata kunci pencarian saat ini.
             </p>
             <a href="pesanan.php" class="btn btn--secondary">Tampilkan Semua Pesanan</a>
         </div>
@@ -357,8 +357,8 @@ require_once __DIR__ . '/includes/header.php';
                         <th>Kode &amp; Waktu</th>
                         <th>Pembeli &amp; WhatsApp</th>
                         <th>Rincian Item</th>
-                        <th>Titik COD</th>
-                        <th>Total COD</th>
+                        <th>Titik Temu</th>
+                        <th>Total Harga</th>
                         <th>Status</th>
                         <th class="col-actions">Perbarui Status</th>
                     </tr>
@@ -409,7 +409,6 @@ require_once __DIR__ . '/includes/header.php';
                             <td><?php echo danusEscape($order['titik_cod']); ?></td>
                             <td class="total-cod-cell">
                                 <span class="total-cod-amount"><?php echo danusEscape(danus_format_rupiah((int) $order['total_harga'])); ?></span>
-                                <div class="product-meta"><?php echo danusEscape($order['metode_bayar']); ?></div>
                             </td>
                             <td>
                                 <span class="status-badge <?php echo danusEscape($classes['badge']); ?>">

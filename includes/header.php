@@ -107,7 +107,7 @@ $defaultHeaderTitles = [
     'tambah_produk.php' => 'Tambah Produk Baru',
     'edit_produk.php'   => 'Ubah Produk Danus',
     'hapus_produk.php'  => 'Konfirmasi Hapus Produk',
-    'pesanan.php'       => 'Pesanan Masuk & Rekap COD',
+    'pesanan.php'       => 'Pesanan Masuk',
     'log_aktivitas.php' => 'Log Aktivitas & Audit Sistem',
 ];
 
@@ -141,7 +141,7 @@ $navItems = [
     ['key' => 'dashboard',     'href' => 'dashboard.php',     'label' => 'Dasbor Ringkasan'],
     ['key' => 'katalog',       'href' => 'katalog.php',       'label' => 'Katalog Produk'],
     ['key' => 'tambah_produk', 'href' => 'tambah_produk.php', 'label' => 'Tambah Produk'],
-    ['key' => 'pesanan',       'href' => 'pesanan.php',       'label' => 'Pesanan COD', 'badge' => $pendingOrdersCount],
+    ['key' => 'pesanan',       'href' => 'pesanan.php',       'label' => 'Pesanan Masuk', 'badge' => $pendingOrdersCount],
     ['key' => 'log_aktivitas', 'href' => 'log_aktivitas.php', 'label' => 'Log Aktivitas'],
 ];
 
@@ -207,7 +207,7 @@ $todayLabel     = date('j') . ' ' . $bulanIndonesia[(int) date('n')] . ' ' . dat
                             </svg>
                         </span>
                         <div>
-                            <div class="auth-feature-title">Antrean Pesanan COD Gedung</div>
+                            <div class="auth-feature-title">Antrean Pesanan Masuk</div>
                             <p class="auth-feature-desc">Pantau titik pengantaran kampus, hubungi WhatsApp pembeli, dan perbarui status pesanan.</p>
                         </div>
                     </li>

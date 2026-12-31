@@ -224,7 +224,7 @@ class _AuthGateScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: AppSpacing.sm),
                           Text(
-                            'Cari makanan, camilan, minuman, dan merchandise ORMAWA/UKM berdasarkan gedung kampus lalu pesan COD dengan mudah.',
+                            'Temukan produk danus favorit di lingkungan kampus—pilih produknya, tentukan titik temu, lalu bayar saat COD.',
                             textAlign: TextAlign.center,
                             style: textTheme.bodyMedium,
                           ),

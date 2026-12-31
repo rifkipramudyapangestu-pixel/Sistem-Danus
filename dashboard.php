@@ -55,7 +55,7 @@ require_once __DIR__ . '/includes/header.php';
 <section class="page-header" aria-label="Header Ringkasan Dashboard">
     <div>
         <p class="page-subtitle">
-            Kelola pesanan COD dan rekap menu <strong><?php echo danusEscape($_SESSION['nama_organisasi'] ?: 'ORMAWA / UKM'); ?></strong>.
+            Kelola pesanan masuk dan rekap menu <strong><?php echo danusEscape($_SESSION['nama_organisasi'] ?: 'ORMAWA / UKM'); ?></strong>.
             Diperbarui: <span id="rekapLastUpdated"><?php echo danusEscape($rekap['updated_at']); ?></span>
         </p>
     </div>
@@ -89,10 +89,10 @@ require_once __DIR__ . '/includes/header.php';
 <!-- 4 Stat Cards Minimalis Gaya Cococart (Tanpa Kotak Ikon AI Klise) -->
 <section class="kpi-grid" aria-label="Statistik Penjualan Harian">
     <article class="kpi-card kpi-card--hero">
-        <span class="kpi-label">Omzet COD Hari Ini</span>
+        <span class="kpi-label">Omzet Hari Ini</span>
         <div class="kpi-value kpi-value--mono" id="statOmzetHariIni"><?php echo danusEscape(danus_format_rupiah((int) $summary['omzet_hari_ini'])); ?></div>
         <p class="kpi-caption" id="statOmzetCaption">
-            <span class="kpi-pill">COD Kampus</span>
+            <span class="kpi-pill">Rekap Otomatis</span>
             <span>Akumulasi hari ini</span>
         </p>
     </article>
@@ -125,12 +125,12 @@ require_once __DIR__ . '/includes/header.php';
 </section>
 
 <!-- Panel Split Gaya Cococart: Rekap Menu Visual (58%) + Floating COD Order Cards (42%) -->
-<section class="dashboard-split" aria-label="Rekapitulasi Menu dan Pesanan COD Terbaru">
+<section class="dashboard-split" aria-label="Rekapitulasi Menu dan Pesanan Terbaru">
     <div class="dashboard-section">
         <div class="section-head">
             <div>
                 <h2 class="section-title">Rekap Menu &amp; Porsi Hari Ini</h2>
-                <p class="section-subtitle">Agregasi otomatis per produk berdasarkan pesanan COD hari ini.</p>
+                <p class="section-subtitle">Agregasi otomatis per produk berdasarkan pesanan hari ini.</p>
             </div>
             <a href="katalog.php" class="text-link">Lihat Katalog &rarr;</a>
         </div>
@@ -178,7 +178,7 @@ require_once __DIR__ . '/includes/header.php';
         <div id="rekapEmptyState" class="empty-state empty-state--bordered" role="status"<?php echo !empty($rekapProdukHariIni) ? ' hidden' : ''; ?>>
             <h3 class="empty-state-title">Belum Ada Rekap Penjualan Hari Ini</h3>
             <p class="empty-state-desc">
-                Pesanan COD yang masuk hari ini akan otomatis direkap berdasarkan jumlah porsi dan omzet tiap produk.
+                Pesanan yang masuk hari ini akan otomatis direkap berdasarkan jumlah porsi dan omzet tiap produk.
             </p>
             <a href="pesanan.php" class="btn btn--secondary btn--sm">Periksa Daftar Pesanan</a>
         </div>
@@ -187,7 +187,7 @@ require_once __DIR__ . '/includes/header.php';
     <div class="dashboard-section">
         <div class="section-head">
             <div>
-                <h2 class="section-title">Pesanan COD Terbaru</h2>
+                <h2 class="section-title">Pesanan Terbaru</h2>
                 <p class="section-subtitle">5 transaksi terakhir untuk organisasi Anda.</p>
             </div>
             <a href="pesanan.php" class="text-link">Kelola Semua &rarr;</a>
@@ -230,7 +230,7 @@ require_once __DIR__ . '/includes/header.php';
 
         <div id="recentOrdersEmpty" class="empty-state empty-state--bordered" role="status"<?php echo !empty($pesananTerbaru) ? ' hidden' : ''; ?>>
             <h3 class="empty-state-title">Belum Ada Pesanan Masuk</h3>
-            <p class="empty-state-desc">Pesanan COD dari pembeli akan tampil sebagai kartu antrean di sini.</p>
+            <p class="empty-state-desc">Pesanan dari pembeli akan tampil sebagai kartu antrean di sini.</p>
         </div>
 
         <div>

@@ -163,7 +163,7 @@ if (!$accessDenied && $product && $_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             if ((string) $e->getCode() === '23000') {
-                $errorMessage = 'Produk tidak dapat dihapus karena sudah memiliki riwayat pesanan COD.';
+                $errorMessage = 'Produk tidak dapat dihapus karena sudah memiliki riwayat pesanan.';
             } else {
                 error_log('Delete product transaction failed: ' . $e->getMessage());
                 $errorMessage = 'Terjadi kesalahan saat menghapus produk. Silakan coba lagi.';

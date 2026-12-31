@@ -383,7 +383,7 @@ require_once __DIR__ . '/includes/header.php';
                         name="deskripsi"
                         class="form-textarea"
                         maxlength="2000"
-                        placeholder="Tambahkan keterangan varian rasa, isi per kemasan, atau jadwal pengantaran COD..."
+                        placeholder="Tambahkan keterangan varian rasa, isi per kemasan, atau jadwal pengambilan pesanan..."
                     ><?php echo danusEscape($formData['deskripsi']); ?></textarea>
                     <span class="field-error" data-error-for="deskripsi"<?php echo empty($fieldErrors['deskripsi']) ? ' hidden' : ''; ?>>
                         <?php echo danusEscape($fieldErrors['deskripsi'] ?? ''); ?>

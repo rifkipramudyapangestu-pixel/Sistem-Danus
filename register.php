@@ -183,7 +183,7 @@ require_once __DIR__ . '/includes/header.php';
 
             <div class="auth-panel-head">
                 <h2 class="auth-panel-title">Buat Akun Penjual Danus</h2>
-                <p class="auth-panel-desc">Daftarkan akun panitia ORMAWA/UKM untuk mengelola katalog dan pesanan COD.</p>
+                <p class="auth-panel-desc">Daftarkan akun panitia ORMAWA/UKM untuk mengelola katalog dan pesanan masuk.</p>
             </div>
 
             <?php if (!empty($errors)): ?>
@@ -264,7 +264,7 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
 
                 <div class="form-group">
-                    <label for="no_wa" class="form-label">Nomor WhatsApp Koordinasi COD</label>
+                    <label for="no_wa" class="form-label">Nomor WhatsApp Koordinasi</label>
                     <input
                         type="tel"
                         id="no_wa"
