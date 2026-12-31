@@ -7,47 +7,124 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 void main() {
-  testWidgets(
-    'Halaman diagnostik Fase 1 menampilkan hasil uji panggil GET /api/produk.php',
-    (WidgetTester tester) async {
-      final mockHttp = MockClient((_) async {
-        return http.Response(
-          jsonEncode(<String, dynamic>{
-            'status': 'success',
-            'total': 1,
-            'data': <Map<String, dynamic>>[
-              <String, dynamic>{
-                'id': 1,
-                'nama_produk': 'Nasi Ayam Geprek Danus',
-                'nama_organisasi_penjual': 'BEM PNC',
-                'harga': 12000,
-                'lokasi_gedung': 'Gedung Kuliah Bersama',
-                'status_ketersediaan': 'Ready',
-              },
-            ],
-          }),
-          200,
-        );
-      });
+  setUpAll(() {
+    AppTypography.useGoogleFonts = false;
+  });
 
+  tearDownAll(() {
+    AppTypography.useGoogleFonts = true;
+  });
+
+  MockClient createCatalogMockClient() {
+    return MockClient((_) async {
+      return http.Response(
+        jsonEncode(<String, dynamic>{
+          'status': 'success',
+          'total': 1,
+          'data': <Map<String, dynamic>>[
+            <String, dynamic>{
+              'id': 1,
+              'nama_produk': 'Nasi Ayam Geprek Danus',
+              'nama_organisasi_penjual': 'BEM PNC',
+              'kategori': 'Makanan Berat',
+              'harga': 12000,
+              'lokasi_gedung': 'Gedung Kuliah Bersama',
+              'status_ketersediaan': 'Ready',
+            },
+          ],
+        }),
+        200,
+      );
+    });
+  }
+
+  test('AppTheme menerapkan token warna Cococart & format Rupiah DM Mono', () {
+    final theme = AppTheme.lightTheme;
+
+    expect(theme.scaffoldBackgroundColor, AppColors.canvas);
+    expect(theme.colorScheme.primary, AppColors.primary);
+    expect(theme.colorScheme.secondary, AppColors.accent);
+    expect(theme.colorScheme.tertiary, AppColors.success);
+    expect(theme.colorScheme.error, AppColors.danger);
+    expect(AppTypography.formatRupiah(12000), 'Rp 12.000');
+    expect(AppTypography.formatRupiah(1500000), 'Rp 1.500.000');
+  });
+
+  testWidgets(
+    'AuthWrapper menampilkan Auth Gate saat belum login dan dapat menjelajahi katalog publik',
+    (WidgetTester tester) async {
+      final tokenStorage = TokenStorage(store: InMemorySecureKeyValueStore());
       final apiClient = ApiClient(
         baseUrl: 'http://10.0.2.2/Sistem-Danus/api',
-        httpClient: mockHttp,
-        tokenStorage: TokenStorage(store: InMemorySecureKeyValueStore()),
+        httpClient: createCatalogMockClient(),
+        tokenStorage: tokenStorage,
       );
 
       await tester.pumpWidget(
-        DanusGoApp(apiClient: apiClient),
+        DanusGoApp(
+          apiClient: apiClient,
+          tokenStorage: tokenStorage,
+        ),
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('DanusGo Mobile — Fondasi M-3'), findsOneWidget);
+      expect(find.text('Belanja Danus Kampus Lebih Cepat'), findsOneWidget);
+      expect(find.text('Masuk Akun Pembeli'), findsOneWidget);
+      expect(find.text('Jelajahi Katalog Publik'), findsOneWidget);
+
+      await tester.tap(find.text('Jelajahi Katalog Publik'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Katalog'), findsOneWidget);
+      expect(find.text('Keranjang'), findsOneWidget);
+      expect(find.text('Pesanan Saya'), findsOneWidget);
+      expect(find.text('Profil'), findsOneWidget);
       expect(find.text('Nasi Ayam Geprek Danus'), findsOneWidget);
-      expect(
-        find.text('BEM PNC • Gedung Kuliah Bersama'),
-        findsOneWidget,
+      expect(find.text('Rp 12.000'), findsOneWidget);
+      expect(find.text('Ready'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'AuthWrapper langsung membuka MainShell saat sesi Bearer Token aktif tersedia',
+    (WidgetTester tester) async {
+      final tokenStorage = TokenStorage(store: InMemorySecureKeyValueStore());
+      await tokenStorage.saveSession(
+        accessToken: 'a' * 64,
+        expiresAt: '2099-12-31 23:59:59',
+        user: const BuyerSessionUser(
+          id: 7,
+          namaLengkap: 'Tatag Wildan',
+          email: 'tatag@danusgo.ac.id',
+          noWa: '081234567890',
+          role: 'pembeli',
+        ),
       );
-      expect(find.text('Rp 12000 (Ready)'), findsOneWidget);
+
+      final apiClient = ApiClient(
+        baseUrl: 'http://10.0.2.2/Sistem-Danus/api',
+        httpClient: createCatalogMockClient(),
+        tokenStorage: tokenStorage,
+      );
+
+      await tester.pumpWidget(
+        DanusGoApp(
+          apiClient: apiClient,
+          tokenStorage: tokenStorage,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Halo, Tatag Wildan'), findsOneWidget);
+      expect(find.text('Nasi Ayam Geprek Danus'), findsOneWidget);
+
+      await tester.tap(find.text('Profil'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Tatag Wildan'), findsOneWidget);
+      expect(find.text('tatag@danusgo.ac.id'), findsOneWidget);
+      expect(find.text('081234567890'), findsOneWidget);
+      expect(find.text('Keluar dari Akun'), findsOneWidget);
     },
   );
 }

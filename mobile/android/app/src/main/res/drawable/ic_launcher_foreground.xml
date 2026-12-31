@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- dG Smile Monogram (Konsep 3) centered inside 66dp safe zone -->
+    <group
+        android:translateX="22"
+        android:translateY="22">
+        <!-- Letter d circle -->
+        <path
+            android:pathData="M13.3,28.5a7.2,7.2 0 1,0 14.4,0a7.2,7.2 0 1,0 -14.4,0"
+            android:strokeWidth="4"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <!-- Letter d stem -->
+        <path
+            android:pathData="M27.7,13.5V35.7"
+            android:strokeWidth="4"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <!-- Letter G -->
+        <path
+            android:pathData="M49.5,19.6A10.2,10.2 0 1,0 50.6,32.4H42.6"
+            android:strokeWidth="4"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <!-- Golden Amber dot accent -->
+        <path
+            android:pathData="M47.9,25a3.1,3.1 0 1,0 6.2,0a3.1,3.1 0 1,0 -6.2,0"
+            android:fillColor="#F59E0B" />
+        <!-- Smile arc -->
+        <path
+            android:pathData="M18.2,42.2C24.2,50.6 41.8,50.6 48.8,40.4"
+            android:strokeWidth="4"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>
