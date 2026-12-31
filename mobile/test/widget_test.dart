@@ -21,16 +21,40 @@ void main() {
       return http.Response(
         jsonEncode(<String, dynamic>{
           'status': 'success',
-          'total': 1,
+          'total': 3,
           'data': <Map<String, dynamic>>[
             <String, dynamic>{
               'id': 1,
+              'seller_id': 1,
               'nama_produk': 'Nasi Ayam Geprek Danus',
               'nama_organisasi_penjual': 'BEM PNC',
               'kategori': 'Makanan Berat',
               'harga': 12000,
               'lokasi_gedung': 'Gedung Kuliah Bersama',
+              'foto_path': '',
               'status_ketersediaan': 'Ready',
+            },
+            <String, dynamic>{
+              'id': 2,
+              'seller_id': 2,
+              'nama_produk': 'Es Kopi Susu Aren Kekinian Super Segar',
+              'nama_organisasi_penjual': 'HIMATIK PNC',
+              'kategori': 'Minuman',
+              'harga': 10000,
+              'lokasi_gedung': 'Gedung TI Lantai 1',
+              'foto_path': '',
+              'status_ketersediaan': 'Ready',
+            },
+            <String, dynamic>{
+              'id': 3,
+              'seller_id': 2,
+              'nama_produk': 'Stiker Pack Kampus',
+              'nama_organisasi_penjual': 'UKM Desain',
+              'kategori': 'Merchandise',
+              'harga': 8000,
+              'lokasi_gedung': 'Gedung Utama Lantai 1',
+              'foto_path': '',
+              'status_ketersediaan': 'PO',
             },
           ],
         }),
@@ -82,7 +106,9 @@ void main() {
       expect(find.text('Profil'), findsOneWidget);
       expect(find.text('Nasi Ayam Geprek Danus'), findsOneWidget);
       expect(find.text('Rp 12.000'), findsOneWidget);
-      expect(find.text('Ready'), findsOneWidget);
+      expect(find.text('Ready'), findsNWidgets(2));
+      expect(find.text('PO'), findsOneWidget);
+      expect(find.text('Bisa COD'), findsNWidgets(3));
     },
   );
 

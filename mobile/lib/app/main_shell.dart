@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/danus_core.dart';
+import '../features/catalog/models/product_model.dart';
+import '../features/catalog/services/product_repository.dart';
+import '../features/catalog/widgets/product_card.dart';
 import '../shared/widgets/danus_brand_logo.dart';
 import '../shared/widgets/status_pill.dart';
 
@@ -33,11 +36,13 @@ class _MainShellState extends State<MainShell> {
   bool _isLoadingCatalog = false;
   bool _isLoggingOut = false;
   String? _catalogError;
-  List<Map<String, dynamic>> _products = const <Map<String, dynamic>>[];
+  List<ProductModel> _products = const <ProductModel>[];
+  late final ProductRepository _productRepository;
 
   @override
   void initState() {
     super.initState();
+    _productRepository = ProductRepository(apiClient: widget.apiClient);
     if (widget.autoFetchCatalog) {
       _loadPublicCatalog();
     }
@@ -50,12 +55,12 @@ class _MainShellState extends State<MainShell> {
     });
 
     try {
-      final response = await widget.apiClient.fetchPublicCatalog();
+      final result = await _productRepository.fetchCatalog();
       if (!mounted) {
         return;
       }
       setState(() {
-        _products = response.dataAsMapList;
+        _products = result.products;
         _isLoadingCatalog = false;
       });
     } on ApiException catch (e) {
@@ -222,9 +227,55 @@ class _MainShellState extends State<MainShell> {
               onAction: _loadPublicCatalog,
             )
           else
-            ..._products.map(_buildProductPreviewCard),
+            _buildResponsiveProductGrid(),
         ],
       ),
+    );
+  }
+
+  Widget _buildResponsiveProductGrid() {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final crossAxisCount = width >= 720
+            ? 4
+            : width >= 500
+                ? 3
+                : 2;
+        const spacing = 10.0;
+        final rows = <Widget>[];
+
+        for (var i = 0; i < _products.length; i += crossAxisCount) {
+          rows.add(
+            Padding(
+              padding: const EdgeInsets.only(bottom: spacing),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    for (var col = 0; col < crossAxisCount; col++) ...<Widget>[
+                      if (col > 0) const SizedBox(width: spacing),
+                      Expanded(
+                        child: (i + col < _products.length)
+                            ? ProductCard(
+                                product: _products[i + col],
+                                apiBaseUrl: widget.apiClient.baseUrl,
+                              )
+                            : const SizedBox.shrink(),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: rows,
+        );
+      },
     );
   }
 
@@ -276,89 +327,6 @@ class _MainShellState extends State<MainShell> {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildProductPreviewCard(Map<String, dynamic> item) {
-    final namaProduk = (item['nama_produk'] ?? 'Produk Danus').toString();
-    final organisasi = (item['nama_organisasi_penjual'] ?? 'ORMAWA / UKM')
-        .toString();
-    final lokasi = (item['lokasi_gedung'] ?? 'Area Kampus').toString();
-    final kategori = (item['kategori'] ?? 'Danus').toString();
-    final status = (item['status_ketersediaan'] ?? 'Ready').toString();
-    final rawHarga = item['harga'];
-    final num harga = switch (rawHarga) {
-      final num value => value,
-      final String value => num.tryParse(value) ?? 0,
-      _ => 0,
-    };
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.md),
-      child: Card(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Text(
-                          namaProduk,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                        const SizedBox(height: AppSpacing.xs),
-                        Text(
-                          '$organisasi • $kategori',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  StatusPill.fromStatus(status),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.md),
-              const Divider(),
-              const SizedBox(height: AppSpacing.md),
-              Row(
-                children: <Widget>[
-                  const Icon(
-                    Icons.location_on_outlined,
-                    size: 16,
-                    color: AppColors.textMuted,
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
-                  Expanded(
-                    child: Text(
-                      lokasi,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Text(
-                    AppTypography.formatRupiah(harga),
-                    style: AppTypography.mono(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.primary,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
         ),
       ),
     );
