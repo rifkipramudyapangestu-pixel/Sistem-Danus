@@ -250,6 +250,7 @@ class _MainShellState extends State<MainShell> {
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
+                const SizedBox(width: AppSpacing.sm),
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 10,
@@ -481,22 +482,33 @@ class _MainShellState extends State<MainShell> {
                   const Divider(),
                   const SizedBox(height: AppSpacing.md),
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      const Icon(
-                        Icons.phone_outlined,
-                        size: 16,
-                        color: AppColors.textMuted,
+                      const Padding(
+                        padding: EdgeInsets.only(top: 2),
+                        child: Icon(
+                          Icons.phone_outlined,
+                          size: 16,
+                          color: AppColors.textMuted,
+                        ),
                       ),
                       const SizedBox(width: AppSpacing.sm),
-                      Text(
-                        'WhatsApp COD: ',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                      Text(
-                        user!.noWa,
-                        style: AppTypography.mono(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
+                      Expanded(
+                        child: Wrap(
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: <Widget>[
+                            Text(
+                              'WhatsApp COD: ',
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                            Text(
+                              user!.noWa,
+                              style: AppTypography.mono(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
