@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:danusgo_mobile/core/danus_core.dart';
 import 'package:danusgo_mobile/main.dart';
+import 'package:danusgo_mobile/shared/widgets/status_pill.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -82,7 +83,13 @@ void main() {
       expect(find.text('Profil'), findsOneWidget);
       expect(find.text('Nasi Ayam Geprek Danus'), findsOneWidget);
       expect(find.text('Rp 12.000'), findsOneWidget);
-      expect(find.text('Ready'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(StatusPill),
+          matching: find.text('Ready'),
+        ),
+        findsOneWidget,
+      );
     },
   );
 

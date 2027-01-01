@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/danus_core.dart';
+import '../features/auth/login_screen.dart';
+import '../features/auth/register_screen.dart';
 import '../shared/widgets/danus_brand_logo.dart';
 import 'main_shell.dart';
 
@@ -116,11 +118,53 @@ class _AuthWrapperState extends State<AuthWrapper> {
     });
   }
 
-  void _showStageM4Notice(String screenName) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Halaman $screenName siap dihubungkan pada Tahap M-4.',
+  Future<void> _handleLoginSuccess(BuyerSessionUser? user) async {
+    if (!mounted) {
+      return;
+    }
+
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    setState(() {
+      _isAuthenticated = true;
+      _browseAsGuest = false;
+      _currentUser = user;
+    });
+  }
+
+  void _openLoginScreen({String? initialEmail, String? infoMessage}) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (routeContext) => LoginScreen(
+          apiClient: _apiClient,
+          initialEmail: initialEmail,
+          infoMessage: infoMessage,
+          onLoginSuccess: _handleLoginSuccess,
+          onNavigateToRegister: () {
+            Navigator.of(routeContext).pop();
+            _openRegisterScreen();
+          },
+          onBrowseAsGuest: () {
+            Navigator.of(routeContext).popUntil((route) => route.isFirst);
+            _continueAsGuest();
+          },
+        ),
+      ),
+    );
+  }
+
+  void _openRegisterScreen() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (routeContext) => RegisterScreen(
+          apiClient: _apiClient,
+          onRegisterSuccess: (email, message) {
+            Navigator.of(routeContext).pop();
+            _openLoginScreen(initialEmail: email, infoMessage: message);
+          },
+          onNavigateToLogin: () {
+            Navigator.of(routeContext).pop();
+            _openLoginScreen();
+          },
         ),
       ),
     );
@@ -144,8 +188,8 @@ class _AuthWrapperState extends State<AuthWrapper> {
     }
 
     return _AuthGateScreen(
-      onLoginPressed: () => _showStageM4Notice('Login Pembeli'),
-      onRegisterPressed: () => _showStageM4Notice('Registrasi Pembeli'),
+      onLoginPressed: _openLoginScreen,
+      onRegisterPressed: _openRegisterScreen,
       onBrowseCatalogPressed: _continueAsGuest,
     );
   }

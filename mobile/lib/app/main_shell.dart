@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/danus_core.dart';
+import '../features/katalog/katalog_tab.dart';
 import '../shared/widgets/danus_brand_logo.dart';
 import '../shared/widgets/status_pill.dart';
 
@@ -30,44 +31,7 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   int _selectedIndex = 0;
-  bool _isLoadingCatalog = false;
   bool _isLoggingOut = false;
-  String? _catalogError;
-  List<Map<String, dynamic>> _products = const <Map<String, dynamic>>[];
-
-  @override
-  void initState() {
-    super.initState();
-    if (widget.autoFetchCatalog) {
-      _loadPublicCatalog();
-    }
-  }
-
-  Future<void> _loadPublicCatalog() async {
-    setState(() {
-      _isLoadingCatalog = true;
-      _catalogError = null;
-    });
-
-    try {
-      final response = await widget.apiClient.fetchPublicCatalog();
-      if (!mounted) {
-        return;
-      }
-      setState(() {
-        _products = response.dataAsMapList;
-        _isLoadingCatalog = false;
-      });
-    } on ApiException catch (e) {
-      if (!mounted) {
-        return;
-      }
-      setState(() {
-        _catalogError = e.message;
-        _isLoadingCatalog = false;
-      });
-    }
-  }
 
   Future<void> _handleLogout() async {
     if (_isLoggingOut) {
@@ -124,7 +88,13 @@ class _MainShellState extends State<MainShell> {
       body: IndexedStack(
         index: _selectedIndex,
         children: <Widget>[
-          _buildKatalogTab(),
+          KatalogTab(
+            apiClient: widget.apiClient,
+            isAuthenticated: widget.isAuthenticated,
+            currentUser: widget.currentUser,
+            onRequestLogin: widget.onRequestLogin,
+            autoFetchOnInit: widget.autoFetchCatalog,
+          ),
           _buildKeranjangTab(),
           _buildPesananTab(),
           _buildProfilTab(),
@@ -184,184 +154,6 @@ class _MainShellState extends State<MainShell> {
     };
 
     return AppBar(title: Text(title));
-  }
-
-  Widget _buildKatalogTab() {
-    return RefreshIndicator(
-      color: AppColors.primary,
-      onRefresh: _loadPublicCatalog,
-      child: ListView(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        children: <Widget>[
-          _buildCatalogHeaderCard(),
-          const SizedBox(height: AppSpacing.lg),
-          if (_isLoadingCatalog)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 48),
-              child: Center(
-                child: CircularProgressIndicator(color: AppColors.primary),
-              ),
-            )
-          else if (_catalogError != null)
-            _buildFeedbackCard(
-              icon: Icons.wifi_off_rounded,
-              iconColor: AppColors.danger,
-              title: 'Gagal Memuat Katalog',
-              description: _catalogError!,
-              actionLabel: 'Coba Lagi',
-              onAction: _loadPublicCatalog,
-            )
-          else if (_products.isEmpty)
-            _buildFeedbackCard(
-              icon: Icons.storefront_outlined,
-              iconColor: AppColors.textMuted,
-              title: 'Katalog Masih Kosong',
-              description:
-                  'Belum ada produk danus aktif yang tersedia saat ini. Tarik ke bawah untuk memuat ulang.',
-              actionLabel: 'Muat Ulang',
-              onAction: _loadPublicCatalog,
-            )
-          else
-            ..._products.map(_buildProductPreviewCard),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildCatalogHeaderCard() {
-    final userName = widget.currentUser?.namaLengkap.trim();
-    final greeting = (widget.isAuthenticated &&
-            userName != null &&
-            userName.isNotEmpty)
-        ? 'Halo, $userName'
-        : 'Jelajahi Danus Kampus';
-
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Row(
-              children: <Widget>[
-                Expanded(
-                  child: Text(
-                    greeting,
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.accentSoft,
-                    borderRadius: AppRadii.pill,
-                  ),
-                  child: Text(
-                    'COD Kampus',
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: AppColors.warning,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              'Temukan makanan, camilan, minuman, dan merchandise dari ORMAWA & UKM Politeknik Negeri Cilacap.',
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildProductPreviewCard(Map<String, dynamic> item) {
-    final namaProduk = (item['nama_produk'] ?? 'Produk Danus').toString();
-    final organisasi = (item['nama_organisasi_penjual'] ?? 'ORMAWA / UKM')
-        .toString();
-    final lokasi = (item['lokasi_gedung'] ?? 'Area Kampus').toString();
-    final kategori = (item['kategori'] ?? 'Danus').toString();
-    final status = (item['status_ketersediaan'] ?? 'Ready').toString();
-    final rawHarga = item['harga'];
-    final num harga = switch (rawHarga) {
-      final num value => value,
-      final String value => num.tryParse(value) ?? 0,
-      _ => 0,
-    };
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.md),
-      child: Card(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Text(
-                          namaProduk,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                        const SizedBox(height: AppSpacing.xs),
-                        Text(
-                          '$organisasi • $kategori',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  StatusPill.fromStatus(status),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.md),
-              const Divider(),
-              const SizedBox(height: AppSpacing.md),
-              Row(
-                children: <Widget>[
-                  const Icon(
-                    Icons.location_on_outlined,
-                    size: 16,
-                    color: AppColors.textMuted,
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
-                  Expanded(
-                    child: Text(
-                      lokasi,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Text(
-                    AppTypography.formatRupiah(harga),
-                    style: AppTypography.mono(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.primary,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
   }
 
   Widget _buildKeranjangTab() {
